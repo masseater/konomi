@@ -1,22 +1,19 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServicesLayer } from "@effect/platform-node/NodeServices";
+import { runMainWith } from "@r_masseater/node-main";
+import type { Option } from "effect";
 import {
   Array as Arr,
-  Cause,
   Config,
   Effect,
-  Exit,
   FileSystem,
   Function as Fn,
   Layer,
-  Option,
   Path,
   Schema,
   Stdio,
   Stream,
   pipe,
 } from "effect";
-import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { HookPlatform } from "./platform.ts";
@@ -32,7 +29,6 @@ class HookBlocked extends taggedError<HookBlocked, { readonly brand: unique symb
 const isHookBlocked = Schema.is(HookBlocked);
 
 const EXIT_SUCCESS = 0;
-const EXIT_FAILURE = 1;
 const EXIT_BLOCKING = 2;
 const DATA_FIRST_ARITY = 2;
 
@@ -145,10 +141,6 @@ const platformLayer = Layer.effect(
   }),
 );
 
-const hookLayer = platformLayer.pipe(
-  Layer.provideMerge(Layer.mergeAll(nodeServicesLayer, FetchHttpClient.layer)),
-);
-
 export const runCommand: {
   (args: readonly string[]): (command: string) => Effect.Effect<CommandResult, never, HookPlatform>;
   (command: string, args: readonly string[]): Effect.Effect<CommandResult, never, HookPlatform>;
@@ -176,46 +168,27 @@ export const getJson: {
   }),
 );
 
-const findBlocked = <Failure>(cause: Cause.Cause<Failure>): Option.Option<HookBlocked> =>
-  Cause.findErrorOption(cause).pipe(
-    Option.filter((error): error is Failure & HookBlocked => isHookBlocked(error)),
-  );
-
-const exitCodeOf = <Value, Failure>(exit: Exit.Exit<Value, Failure>): number => {
-  if (Exit.isSuccess(exit)) {
-    return EXIT_SUCCESS;
-  }
-  if (exit.cause.pipe(findBlocked, Option.isSome)) {
-    return EXIT_BLOCKING;
-  }
-  return EXIT_FAILURE;
-};
-
-const reportFailure = <Failure>(
-  cause: Cause.Cause<Failure>,
-): Effect.Effect<void, never, HookPlatform> =>
-  writeTo(
-    "stderr",
-    `${Option.match(findBlocked(cause), {
-      onNone: () => Cause.pretty(cause),
-      onSome: (blocked) => blocked.reason,
-    })}\n`,
+const reportBlocked = (blocked: HookBlocked): Effect.Effect<void, never, HookPlatform> =>
+  writeTo("stderr", `${blocked.reason}\n`).pipe(
+    Effect.andThen(
+      Effect.sync(() => {
+        globalThis.process.exitCode = EXIT_BLOCKING;
+      }),
+    ),
   );
 
 export const runHookWith =
   <Provided, LayerFailure>(layer: Layer.Layer<Provided, LayerFailure, HookPlatform>) =>
   <Value, Failure>(program: Effect.Effect<Value, Failure, HookPlatform | Provided>): void => {
-    const reported = program.pipe(Effect.tapCause(reportFailure));
-    const main = Layer.build(Layer.provideMerge(layer, hookLayer)).pipe(
-      Effect.flatMap((context) => Effect.provideContext(reported, context)),
-      Effect.scoped,
+    const blockedHandled = Effect.catchIf(
+      program,
+      (error: Failure): error is Failure & HookBlocked => isHookBlocked(error),
+      reportBlocked,
     );
-    runMain(main, {
-      disableErrorReporting: true,
-      teardown: (exit, onExit) => {
-        onExit(exitCodeOf(exit));
-      },
-    });
+    runMainWith({
+      serviceName: "claude-harness",
+      services: Layer.provideMerge(layer, platformLayer),
+    })(blockedHandled);
   };
 
 export const runHook = runHookWith(Layer.empty);
