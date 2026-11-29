@@ -320,8 +320,8 @@ catalogs:
       specifier: 4.1.7
       version: 4.1.7
     '@effect/tsgo':
-      specifier: 0.73.4
-      version: 0.73.4
+      specifier: 0.74.1
+      version: 0.74.1
     '@elysiajs/eden':
       specifier: 1.4.9
       version: 1.4.9
@@ -356,8 +356,8 @@ catalogs:
       specifier: 3.48.0
       version: 3.48.0
     fallow-similar-code:
-      specifier: 3.48.0
-      version: 3.48.0
+      specifier: 3.49.0
+      version: 3.49.0
     fallow-type-aware:
       specifier: 3.48.0
       version: 3.48.0
@@ -365,8 +365,8 @@ catalogs:
       specifier: 1.8.1
       version: 1.8.1
     renovate:
-      specifier: 44.263.5
-      version: 44.263.5
+      specifier: 44.263.6
+      version: 44.263.6
     tailwindcss:
       specifier: 4.3.5
       version: 4.3.5
@@ -396,10 +396,10 @@ importers:
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/tsgo':
         specifier: catalog:stack
-        version: 0.73.4
+        version: 0.74.1
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.85.0(6fa11af70593e00af223afb63e7fd708)
+        version: 0.85.0(f3aede56c6ae7b28dbfc7e17dd7c1b03)
       '@r_masseater/workers-tracing':
         specifier: 'catalog:'
         version: 0.7.1(c2b295584f656758788e9710ff8bfa08)
@@ -417,13 +417,13 @@ importers:
         version: 3.48.0
       fallow-similar-code:
         specifier: catalog:stack
-        version: 3.48.0
+        version: 3.49.0
       fallow-type-aware:
         specifier: catalog:stack
         version: 3.48.0(tsrs@7.1.0-beta.tsrs5)
       renovate:
         specifier: catalog:stack
-        version: 44.263.5(supports-color@8.1.1)(typanion@3.14.0)
+        version: 44.263.6(supports-color@8.1.1)(typanion@3.14.0)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(vitest@5.1.1)(yaml@2.9.1)
@@ -633,7 +633,7 @@ importers:
         version: 5.20261125.1
       '@effect/tsgo':
         specifier: catalog:stack
-        version: 0.73.4
+        version: 0.74.1
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -1427,43 +1427,43 @@ packages:
     peerDependencies:
       effect: ^4.1.4
 
-  '@effect/tsgo-darwin-arm64@0.73.4':
-    resolution: {integrity: sha512-ssm9LJHOn+m/Q74iCwBPOYEwRirZ+47+kEjdfOOLy8RIBt03zYBtHcrcDzQZMZSCehhmvIeHRrWCIUiMkjsCzw==}
+  '@effect/tsgo-darwin-arm64@0.74.1':
+    resolution: {integrity: sha512-t4+bXeD8Fzesm2achI/SX3N5K3bId6SFXpOc3fxdmXBASLu0pPAuZlOK6hsI3bsUvezrf3UmixU7Q718Tllveg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@effect/tsgo-darwin-x64@0.73.4':
-    resolution: {integrity: sha512-OJi7bBXn1T/7Vic/WP0N3CjKHjy0SU29z+ggZcazPQFpZkZsTLVU3DtQyPpr4aH1Q0/PWo+/IK++BlVumqNbxw==}
+  '@effect/tsgo-darwin-x64@0.74.1':
+    resolution: {integrity: sha512-+3D6yNaIfJHG/6c61uWZFO7251NUoJ0bDWr/sC3r0bxJMF1UvejRKszpyaFtHx7cMUCzMiD9sYOR9ZZYxm6NOg==}
     cpu: [x64]
     os: [darwin]
 
-  '@effect/tsgo-linux-arm64@0.73.4':
-    resolution: {integrity: sha512-Wu6fraJ5tN8gqKGD11rndALB7XA9s5/XKNYOyBbeENy7zvO4YF8LMD04h5BxInSstZYacQcixqM9VmGMk0fn3w==}
+  '@effect/tsgo-linux-arm64@0.74.1':
+    resolution: {integrity: sha512-OVoAOPJM9owq6Jiq73iS5FqDN+iZDoslSvwJVeRq5r3YY+l6KyCstcQUCB+UD0lSJNp70KG1Homp//Q0k0slig==}
     cpu: [arm64]
     os: [linux]
 
-  '@effect/tsgo-linux-arm@0.73.4':
-    resolution: {integrity: sha512-TDyhIVaW8HQ1Y0a9SVcZ0dlsjYv2mPmNVOx/66aDKhAkFb9BiPnXPUpMKfj8MV8NeB/EHJxXm+7KDjs4OeC8xA==}
+  '@effect/tsgo-linux-arm@0.74.1':
+    resolution: {integrity: sha512-zBsN6/14tqRngM1VTouEmbf7GzoOCZfyWKxl43MoZ7wvXHPWhgg9aShWUSAHRBtATrCGun7CYoRCjCHs1tBPgA==}
     cpu: [arm]
     os: [linux]
 
-  '@effect/tsgo-linux-x64@0.73.4':
-    resolution: {integrity: sha512-/E7g/Dm9+WvYxkN4cfZSybJ+/qpoYU69W5OtRPTzBPEIAR85qbBaLvFO+JWtiKtMdidgDNbbqdwooSFH1duc8A==}
+  '@effect/tsgo-linux-x64@0.74.1':
+    resolution: {integrity: sha512-XeFR22rFGNkHX7IEJOqML99J/MvwLzcxrpPtkU049LjAdeuCzf9ELBm6hxXPoT711YQ3p4rGP1blv0gOUfBCog==}
     cpu: [x64]
     os: [linux]
 
-  '@effect/tsgo-win32-arm64@0.73.4':
-    resolution: {integrity: sha512-Xm+ZiDb1RIZ6Qs1JiC6A/v/NDxwSfEscaMe6r6u7oZ2nixploTEzcFGBd0/6efjxBgoMMT4CDDVyknRQjstoeg==}
+  '@effect/tsgo-win32-arm64@0.74.1':
+    resolution: {integrity: sha512-et6/D25yBf+emYWRRxZeIqYtSAhMr1Z924UqbbQmLXhIGl5fW0kAviMrjs6y8vnp2D4mxAQv/jNSzBK2ISNFdw==}
     cpu: [arm64]
     os: [win32]
 
-  '@effect/tsgo-win32-x64@0.73.4':
-    resolution: {integrity: sha512-pMBxITcRw6Ryb6wikntzd/GK8hVpltHZC23Z3vB+oprx8EVe5TAf3sM2GN8EYOF6y1JbX5rN8G7oJMsLUiPqvg==}
+  '@effect/tsgo-win32-x64@0.74.1':
+    resolution: {integrity: sha512-QK/FVrXElIXQlVyQFxFPFly2bobOZEfUILhoesyQf5xc4eHlxszD6JdskSjA1pLZYsFmcE+EH5uND//+J0Yn8g==}
     cpu: [x64]
     os: [win32]
 
-  '@effect/tsgo@0.73.4':
-    resolution: {integrity: sha512-geduC9fV5lEU14M7xo1av2wZx7zNbSslyAAxob3UMGUh3wUGJLme5emsjXULSILBbByt3HpMPaI0HaRFVPJBhg==}
+  '@effect/tsgo@0.74.1':
+    resolution: {integrity: sha512-SGfx5zK3mMRDxe5Meli8saW07eQPJTwPhUgFsZ+8uNqWLuHoCHK7Xc2Mv0VWc2X0Z/0YDgwdvwx6bgAsxqxPtw==}
     hasBin: true
 
   '@electric-sql/pglite@0.3.15':
@@ -1839,47 +1839,47 @@ packages:
     cpu: [x64]
     os: [darwin]
 
-  '@fallow-cli/fallow-similar-code-darwin-arm64@3.48.0':
-    resolution: {integrity: sha512-QPWDJtc/jyzTf6JzkaZzySINAhvIF2A08c1Yp2cgWoH7BeTX2U/4A7sgSV8Yayza1+jaVibHrWCu01Mxko9abg==}
+  '@fallow-cli/fallow-similar-code-darwin-arm64@3.49.0':
+    resolution: {integrity: sha512-V9krgzbvOKwXMWiCMIfk413naC3XM0qmqWIRHwTPxzf81NqSOlHK4WA2TUOIztuH3Uh3oIq0HL+7sAWSK9ESZg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@fallow-cli/fallow-similar-code-darwin-x64@3.48.0':
-    resolution: {integrity: sha512-ptZIUvldJB5bvjmF6EQsyIgw/sfjber79htaFGxr/hXO96LU3qqB0bke8UEUoiXwFXfxTQWe+Asi+HlIc9emjQ==}
+  '@fallow-cli/fallow-similar-code-darwin-x64@3.49.0':
+    resolution: {integrity: sha512-WLwQldx/Ccpt1vkeJotrtLPcAQF6fiWTA3uajPkhYd/sDJiLx/y6GQO2yY6/hDZOZPeA7All69fDGdhVURthTw==}
     cpu: [x64]
     os: [darwin]
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.48.0':
-    resolution: {integrity: sha512-rlG8f40LKeD8bPuv+E1xHoJJAdYOvwoiJRI+Hp+D7RBCENVP04IMHDsQb1y6/FrN7w6zPrpdMvCPkV9cEt76DQ==}
+  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.49.0':
+    resolution: {integrity: sha512-Z7WEFCWV9Zpqzp+8WBJUAsG+1rjBPpk3B/MARPOwdayHq41uo79iJEGbnAgb4lgPplaXbjQpt8by09aOVS6iYA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.48.0':
-    resolution: {integrity: sha512-JhbQPQlunvm4Q1JAbIkvO5JJnUefFLcMzCJTYgaL3KdSpvq6lqW6S4E5ul/1afKdRv8aP5pOOD0UwDaTSp+WpA==}
+  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.49.0':
+    resolution: {integrity: sha512-ouleSejIoXIIILlmmctvoBiiyPC9faZCyEukjY9Kp8mrPVIRlqZW/JvgvTaX4IXAD4q2WFG2FzUhQPnTrbDcVQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.48.0':
-    resolution: {integrity: sha512-FEsksyOqV9UNwywGOKY5FdCJCEHnQI3SxpD1xBUirhjwBrskGAyXMIK7H1P//GImRy/71yU66RjrFLD1GiZbyQ==}
+  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.49.0':
+    resolution: {integrity: sha512-qGtSVhdynm0opWMOc6saos9Q7cldy/roBJ+AA1HRhz5wXOiEpeSEhgGW7JmIAdG+ApnfoVms1GBg09F03MCbow==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.48.0':
-    resolution: {integrity: sha512-XSoDQlQWxNp4edGq4VLGiZ0SiNzWklQZ96UGn8cnJNbJCEqg2XUThSY0rbobqSgQgKwtw2Re/UJoyQsJx2s/Vw==}
+  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.49.0':
+    resolution: {integrity: sha512-sCvNjcwtlhRI1xynj+lT9Fa9n8zbyripSElt3Cj9y7+ZVICnsa65rXhtNX7G1sda1XkDLWVdr8DHJ4oovIbiDA==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.48.0':
-    resolution: {integrity: sha512-kXSGyTXVT4SU9/8Vsr6zmpn29JrUNn6apnPdkltENat2aVIGNDf4iAedYPeiv5eyopGyvgVqCAr6LBKwk0TEbQ==}
+  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.49.0':
+    resolution: {integrity: sha512-ppPG0Gvou1Btd4I1wmnsfaBRCy44zXIukyqqsrVhT/UNZuwBwFDvZNxwhXC1uDHtyDEyH5h0uVxrnoY9yFIQDA==}
     cpu: [arm64]
     os: [win32]
 
-  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.48.0':
-    resolution: {integrity: sha512-6f13rkCXxdP3PUceOShgwgT9YTQcBi7Cf/16VIyy7vt5nKXpiGDNQyimqBchfyz4xAW3ViG6BQ+WF0fM8d9nCw==}
+  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.49.0':
+    resolution: {integrity: sha512-kss/aX/HK0sN9y+ngd0Bv8k5q2BlIfkgONOyE7hiNfLc2lsUwKcDdhxxA1qaXI13QHsChyuSCVcYaf9ejwpyRQ==}
     cpu: [x64]
     os: [win32]
 
@@ -7371,8 +7371,8 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  fallow-similar-code@3.48.0:
-    resolution: {integrity: sha512-BBUNo/1dbvkNm6dy1+KkadaSN5EyjX9fTAoehQnL7JBuYzBEcIyuHU7LFAc0WkzNxvQBUjNbFO9/Rf+07CV7cw==}
+  fallow-similar-code@3.49.0:
+    resolution: {integrity: sha512-4E84iMzOgjvKWe6DXnvWrwpBVdUh7yB1qNS+DEHrQ5uPmuEbS5qh9a5p2sVZlWmQiFOAAlYEojZaUEKyL0Av/A==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -9346,8 +9346,8 @@ packages:
   remove-accents@0.5.0:
     resolution: {integrity: sha512-8g3/Otx1eJaVD12e31UbJj1YzdtVvzH85HV7t+9MJYk/u3XmkOUJ5Ys9wQrf9PCPK8+xn4ymzqYCiZl6QWKn+A==}
 
-  renovate@44.263.5:
-    resolution: {integrity: sha512-QGc4Q7/7Iu3E/FOQtjZ7euSYgECeIEyTwf3xVzOouat4akZLn55QwMIpvZoi53/ul+MdENFfBdy7+193VJaxig==}
+  renovate@44.263.6:
+    resolution: {integrity: sha512-oBtsO8aO+j1a63tnfs4BTtfvgSP81hlMCrSCyLj9RPRgN+xlkTyW3ZZV8XpIr7QgnKIu9jWN76pvj6DjSILxQg==}
     engines: {node: ^24.11.0 || ^26.13.0, pnpm: ^11.0.0}
     hasBin: true
 
@@ -10052,10 +10052,6 @@ packages:
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
-
-  undici@8.12.4:
-    resolution: {integrity: sha512-8Mx+uNKKER2bA4AdtedkqRbwUCIJFr2nJckXRe5yrDqzePqwLP7VNcctN8/XdmDSbF7mS+jJKIszlL+vbam1VA==}
-    engines: {node: '>=22.19.0'}
 
   undici@8.14.0:
     resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
@@ -11581,36 +11577,36 @@ snapshots:
       '@cloudflare/workers-types': 5.20261125.1
       effect: 4.1.7
 
-  '@effect/tsgo-darwin-arm64@0.73.4':
+  '@effect/tsgo-darwin-arm64@0.74.1':
     optional: true
 
-  '@effect/tsgo-darwin-x64@0.73.4':
+  '@effect/tsgo-darwin-x64@0.74.1':
     optional: true
 
-  '@effect/tsgo-linux-arm64@0.73.4':
+  '@effect/tsgo-linux-arm64@0.74.1':
     optional: true
 
-  '@effect/tsgo-linux-arm@0.73.4':
+  '@effect/tsgo-linux-arm@0.74.1':
     optional: true
 
-  '@effect/tsgo-linux-x64@0.73.4':
+  '@effect/tsgo-linux-x64@0.74.1':
     optional: true
 
-  '@effect/tsgo-win32-arm64@0.73.4':
+  '@effect/tsgo-win32-arm64@0.74.1':
     optional: true
 
-  '@effect/tsgo-win32-x64@0.73.4':
+  '@effect/tsgo-win32-x64@0.74.1':
     optional: true
 
-  '@effect/tsgo@0.73.4':
+  '@effect/tsgo@0.74.1':
     optionalDependencies:
-      '@effect/tsgo-darwin-arm64': 0.73.4
-      '@effect/tsgo-darwin-x64': 0.73.4
-      '@effect/tsgo-linux-arm': 0.73.4
-      '@effect/tsgo-linux-arm64': 0.73.4
-      '@effect/tsgo-linux-x64': 0.73.4
-      '@effect/tsgo-win32-arm64': 0.73.4
-      '@effect/tsgo-win32-x64': 0.73.4
+      '@effect/tsgo-darwin-arm64': 0.74.1
+      '@effect/tsgo-darwin-x64': 0.74.1
+      '@effect/tsgo-linux-arm': 0.74.1
+      '@effect/tsgo-linux-arm64': 0.74.1
+      '@effect/tsgo-linux-x64': 0.74.1
+      '@effect/tsgo-win32-arm64': 0.74.1
+      '@effect/tsgo-win32-x64': 0.74.1
 
   '@electric-sql/pglite@0.3.15':
     optional: true
@@ -11831,28 +11827,28 @@ snapshots:
   '@fallow-cli/darwin-x64@3.48.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-darwin-arm64@3.48.0':
+  '@fallow-cli/fallow-similar-code-darwin-arm64@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-darwin-x64@3.48.0':
+  '@fallow-cli/fallow-similar-code-darwin-x64@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.48.0':
+  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.48.0':
+  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.49.0':
     optional: true
 
   '@fallow-cli/linux-arm64-gnu@3.48.0':
@@ -13261,12 +13257,12 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
       '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
 
-  '@r_masseater/msch@0.85.0(6fa11af70593e00af223afb63e7fd708)':
+  '@r_masseater/msch@0.85.0(f3aede56c6ae7b28dbfc7e17dd7c1b03)':
     dependencies:
       '@commitlint/config-conventional': 21.2.4
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/platform-node-shared': 4.1.6(effect@4.1.7)
-      '@effect/tsgo': 0.73.4
+      '@effect/tsgo': 0.74.1
       '@html-eslint/eslint-plugin-react': 0.69.0(eslint@10.14.0(jiti@2.7.0)(supports-color@8.1.1))
       '@npmcli/package-json': 8.0.1
       '@pnpm/deps.path': 1101.0.11
@@ -17462,18 +17458,18 @@ snapshots:
 
   extend@3.0.2: {}
 
-  fallow-similar-code@3.48.0:
+  fallow-similar-code@3.49.0:
     dependencies:
       detect-libc: 2.1.2
     optionalDependencies:
-      '@fallow-cli/fallow-similar-code-darwin-arm64': 3.48.0
-      '@fallow-cli/fallow-similar-code-darwin-x64': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-arm64-gnu': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-arm64-musl': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-x64-gnu': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-x64-musl': 3.48.0
-      '@fallow-cli/fallow-similar-code-win32-arm64-msvc': 3.48.0
-      '@fallow-cli/fallow-similar-code-win32-x64-msvc': 3.48.0
+      '@fallow-cli/fallow-similar-code-darwin-arm64': 3.49.0
+      '@fallow-cli/fallow-similar-code-darwin-x64': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-arm64-gnu': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-arm64-musl': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-x64-gnu': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-x64-musl': 3.49.0
+      '@fallow-cli/fallow-similar-code-win32-arm64-msvc': 3.49.0
+      '@fallow-cli/fallow-similar-code-win32-x64-msvc': 3.49.0
 
   fallow-type-aware@3.48.0(tsrs@7.1.0-beta.tsrs5):
     dependencies:
@@ -19173,7 +19169,7 @@ snapshots:
       semver: 7.8.6
       tar: 7.5.23
       tinyglobby: 0.2.17
-      undici: 8.12.4
+      undici: 8.14.0
       which: 7.0.0
     optional: true
 
@@ -19959,7 +19955,7 @@ snapshots:
 
   remove-accents@0.5.0: {}
 
-  renovate@44.263.5(supports-color@8.1.1)(typanion@3.14.0):
+  renovate@44.263.6(supports-color@8.1.1)(typanion@3.14.0):
     dependencies:
       '@aws-sdk/client-codecommit': 3.1139.0
       '@aws-sdk/client-ec2': 3.1139.0
@@ -21033,9 +21029,6 @@ snapshots:
   underscore@1.13.8: {}
 
   undici-types@8.9.0: {}
-
-  undici@8.12.4:
-    optional: true
 
   undici@8.14.0: {}
 
