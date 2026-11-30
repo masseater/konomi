@@ -1,4 +1,4 @@
-import { run } from "@r_masseater/workers-tracing/effect";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect } from "effect";
 import { Base64 } from "effect/encoding";
 import { decodeProtectedHeader, exportSPKI, importSPKI, jwtVerify } from "jose";
