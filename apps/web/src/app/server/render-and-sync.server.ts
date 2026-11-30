@@ -1,4 +1,4 @@
-import { run } from "@r_masseater/workers-tracing/effect";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect } from "effect";
 
 import { embedPendingSubjects } from "#/entities/signal/index.server";

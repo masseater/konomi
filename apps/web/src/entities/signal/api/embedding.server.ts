@@ -1,4 +1,4 @@
-import { runWorkersAi } from "@r_masseater/workers-tracing/workers-ai";
+import { runWorkersAi } from "@r_masseater/masseater-utils/workers-tracing/workers-ai";
 import { env } from "cloudflare:workers";
 import { eq, isNull } from "drizzle-orm";
 import { Array as Arr, Effect, Option, Schedule, Schema, String as Str, pipe } from "effect";
