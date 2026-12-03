@@ -12,11 +12,8 @@ const workspace = await workspaceSettings({
 export default defineConfig({
   ...repositoryConfig({
     workspace,
-    secrets: {
-      lines: [String.raw`\bconst FIELD = \{ identifier: "identifier", \w+: "\w+" \} as const`],
-    },
     textlint: {
-      kanji: [
+      properNouns: [
         "外国電子決済手段",
         "電子決済手段等取引業",
         "前払式支払手段",

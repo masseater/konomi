@@ -1,6 +1,6 @@
 # claude-harness
 
-The Claude Code hooks and gates that keep agent work in this repository within its rules.
+The Claude Code settings of this repository.
 
-- Write a hook as TypeScript under `src/` and register it in `settings.json`.
+- `src/app/agent-gates` holds the headers helper that `.mcp.json` runs for the Cloudflare MCP servers. Only the SessionStart setup stays in `settings.json`; put any other hook in a plugin.
 - Skills managed in the repository go in this workspace's `skills/`.
