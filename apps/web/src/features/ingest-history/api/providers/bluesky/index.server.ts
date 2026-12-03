@@ -21,7 +21,7 @@ export const bluesky: Provider = {
           secret: false,
           optional: false,
         },
-        { name: FIELD.appPassword, label: "アプリパスワード", secret: true, optional: false },
+        { name: FIELD.appCredential, label: "アプリパスワード", secret: true, optional: false },
       ],
       renews: false,
     },

@@ -9,7 +9,7 @@ import { FIELD, SERVICE } from "./api.ts";
 import { Login, Session } from "./schemas.ts";
 
 export const signIn = (credential: Credential): Effect.Effect<typeof Session.Type, ProviderError> =>
-  requireFields(credential, { identifier: FIELD.identifier, password: FIELD.appPassword }).pipe(
+  requireFields(credential, { identifier: FIELD.identifier, password: FIELD.appCredential }).pipe(
     Effect.flatMap((body) =>
       fetchJson({
         url: `${SERVICE}/com.atproto.server.createSession`,
