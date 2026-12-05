@@ -1,3 +1,4 @@
+import { SECURITY_HEADERS } from "@r_masseater/masseater-utils/security-headers";
 import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import {
   requestSpan,
@@ -6,7 +7,6 @@ import {
 import { createMiddleware, createStart } from "@tanstack/react-start";
 import { Effect, Match, Option, Record as Rec } from "effect";
 import { Base64 } from "effect/encoding";
-import { SECURITY_HEADERS } from "security-headers";
 
 import { withWebAnalytics } from "#/app/server/web-analytics.server";
 import {

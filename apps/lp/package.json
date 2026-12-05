@@ -8,11 +8,11 @@
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@r_masseater/masseater-utils": "catalog:",
     "@tanstack/react-router": "catalog:",
     "effect": "catalog:stack",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "security-headers": "workspace:*",
     "tailwindcss": "catalog:stack"
   },
   "devDependencies": {
