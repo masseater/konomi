@@ -1,6 +1,5 @@
+import { beaconScripts } from "@r_masseater/masseater-utils/ui/web-analytics";
 import { createRootRoute } from "@tanstack/react-router";
-import { Array as Arr, Option, Schema, pipe } from "effect";
-import { webAnalyticsBeacon } from "security-headers";
 
 import { RootDocument } from "#/app/shell/root-document";
 
@@ -13,11 +12,7 @@ export const Route = createRootRoute({
       { title: "konomi" },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
-    scripts: pipe(
-      Schema.decodeUnknownOption(Schema.NonEmptyString)(import.meta.env["VITE_CF_BEACON_TOKEN"]),
-      Option.map(webAnalyticsBeacon),
-      Arr.fromOption,
-    ),
+    scripts: beaconScripts(import.meta.env["VITE_CF_BEACON_TOKEN"]),
   }),
   shellComponent: RootDocument,
 });

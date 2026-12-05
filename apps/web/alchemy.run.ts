@@ -1,9 +1,10 @@
 import { D1, Vectorize, Website, Workers, providers, state } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
+import { SECURITY_HEADERS, assetHeaders } from "@r_masseater/masseater-utils/security-headers";
 import { withWorkersTracing } from "@r_masseater/masseater-utils/workers-tracing/alchemy";
 import { RemovalPolicy, Stack, makeRandom } from "alchemy";
 import { Config, Effect, Hash, Schema } from "effect";
-import { SECURITY_HEADERS, STATIC_PAGE_HEADERS, assetHeaders } from "security-headers";
+import { STATIC_PAGE_HEADERS } from "security-headers";
 
 import { APP_NAME, requireAppPrefix } from "./alchemy.app-name.ts";
 import { EMBEDDING_DIMENSIONS } from "./src/shared/config/embedding.ts";
@@ -52,7 +53,7 @@ const web = Effect.gen(function* web() {
       SUBJECT_VECTORS,
     },
     viteEnvironments: { entry: "ssr", children: ["rsc"] },
-    assets: { headers: assetHeaders(SECURITY_HEADERS) },
+    assets: { headers: assetHeaders({ page: SECURITY_HEADERS }) },
   });
 });
 
@@ -62,7 +63,7 @@ const landingPage = Website.StaticSite("LandingPage", {
   command: "vp build",
   outdir: "dist/client",
   logpush: true,
-  assets: { headers: assetHeaders(STATIC_PAGE_HEADERS) },
+  assets: { headers: assetHeaders({ page: STATIC_PAGE_HEADERS }) },
   dev: { command: "vp dev" },
 });
 
