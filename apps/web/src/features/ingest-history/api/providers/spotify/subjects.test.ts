@@ -14,6 +14,7 @@ describe("trackOf", () => {
       artists: [{ id: "0gxyHStUsqpMadRV0Di1Qt", name: "Rick Astley" }, { name: "local" }],
       album: { release_date: "1987-11-12" },
     });
+
     expect(subject).toStrictEqual(
       Option.some({
         provider: "spotify",
@@ -36,15 +37,19 @@ describe("trackOf", () => {
       }),
     );
   });
+});
 
+describe("trackOf without a full track", () => {
   it("skips local files and drops a year-only release date", () => {
     expect(trackOf({ name: "local file" })).toStrictEqual(Option.none());
+
     const episode = trackOf({
       id: "ep1",
       type: "episode",
       name: "回",
       album: { release_date: "2020" },
     });
+
     expect(Option.getOrThrow(episode)).toMatchObject({
       type: "episode",
       url: "https://open.spotify.com/episode/ep1",

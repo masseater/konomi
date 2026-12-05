@@ -69,6 +69,7 @@ describe("tasteOf", () => {
         ),
       ],
     });
+
     expect(titles(taste.creators.top)).toStrictEqual(["alice", "bob"]);
   });
 
@@ -89,6 +90,7 @@ describe("tasteOf", () => {
       Arr.map(({ title, trend }): readonly [string, string] => [title, trend]),
       Rec.fromEntries,
     );
+
     expect(trends).toStrictEqual({ past: "fading", now: "rising" });
     expect(titles(taste.creators.rising)).toStrictEqual(["now"]);
   });
@@ -100,6 +102,7 @@ describe("tasteOf facets", () => {
       buckets: [{ subjectKey: "carol", kind: "followed", signals: 1, atMs: daysAgoMs(YESTERDAY) }],
       subjects: [person("carol")],
     });
+
     expect(titles(taste.creators.top)).toStrictEqual(["carol"]);
     expect(taste.subjects.top).toStrictEqual([]);
   });
@@ -117,6 +120,7 @@ describe("tasteOf facets", () => {
         { subjectKey: "y", target: "UTAU" },
       ],
     });
+
     expect(
       pipe(
         taste.tags.top,

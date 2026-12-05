@@ -39,6 +39,7 @@ describe("activityObservationsOf", () => {
       rows: [rowOf({ Title: "Glass Onion: A Knives Out Mystery" })],
       profile: "",
     });
+
     expect(observations).toMatchObject([{ subject: { type: "video", tags: [] } }]);
   });
 
@@ -48,11 +49,13 @@ describe("activityObservationsOf", () => {
       rowOf({ Attributes: "Autoplayed: user action: None; " }),
       rowOf({ Duration: "00:00:59" }),
     ];
+
     expect(activityObservationsOf({ rows, profile: "" })).toStrictEqual([]);
   });
 
   it("keeps only the named profile when one is given", () => {
     const rows = [rowOf({}), rowOf({ "Profile Name": "family" })];
+
     expect(activityObservationsOf({ rows, profile: "family" })).toMatchObject([
       { subject: { provider: "netflix" } },
     ]);

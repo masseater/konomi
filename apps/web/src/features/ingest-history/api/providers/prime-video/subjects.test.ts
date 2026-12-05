@@ -44,6 +44,7 @@ describe("viewingObservationsOf", () => {
         "Playback End Datetime (UTC)": "2026-10-20 12:00:30",
       }),
     ]);
+
     expect(
       pipe(
         observations,
@@ -62,6 +63,7 @@ describe("viewingObservationsOf with the older export", () => {
         "Video Type": "Feature",
       },
     ]);
+
     expect(observations).toMatchObject([
       {
         occurredAtMs: Date.parse("2020-02-04T01:00:00Z"),

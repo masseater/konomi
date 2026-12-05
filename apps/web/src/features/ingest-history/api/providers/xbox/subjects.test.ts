@@ -17,6 +17,7 @@ describe("playedObservationsOf", () => {
       { titleId: "1", name: "Netflix", type: "App", titleHistory: { lastTimePlayed: PLAYED_AT } },
       { titleId: "2", name: "Unplayed", type: "Game" },
     ];
+
     expect(playedObservationsOf(titles)).toStrictEqual([
       {
         kind: "consumed",

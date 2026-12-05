@@ -1,5 +1,4 @@
-import { createRouter } from "@tanstack/react-router";
-import type { Router } from "@tanstack/react-router";
+import { Router } from "@tanstack/react-router";
 
 import { routeTree } from "./routeTree.gen.ts";
 
@@ -11,4 +10,4 @@ declare module "@tanstack/react-router" {
   }
 }
 
-export const getRouter = (): AppRouter => createRouter({ routeTree });
+export const getRouter = (): AppRouter => new Router({ routeTree });

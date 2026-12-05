@@ -63,6 +63,7 @@ describe("historyVideosOf", () => {
         { lockupViewModel: { ...lockup, contentType: "LOCKUP_CONTENT_TYPE_PLAYLIST" } },
       ],
     };
+
     expect(historyVideosOf(page)).toStrictEqual([
       {
         id: "abc123",

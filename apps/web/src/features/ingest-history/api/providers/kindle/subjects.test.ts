@@ -46,6 +46,7 @@ describe("libraryObservationsOf", () => {
       libraryRowOf({ "Series Title": "三体シリーズ" }),
       libraryRowOf({ ASIN: "B0SAMPLE", "Ownership Type": "Sample Owner" }),
     ]);
+
     expect(
       pipe(
         observations,
@@ -63,6 +64,7 @@ describe("sessionObservationsOf", () => {
       sessionRowOf({ start_time: "2026-10-03T08:00:00Z" }),
       sessionRowOf({ start_time: "2026-10-04T08:00:00Z", total_reading_milliseconds: "5000" }),
     ]);
+
     expect(
       pipe(
         observations,

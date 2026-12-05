@@ -13,6 +13,7 @@ describe("videoSubjectOf", () => {
         owner: { ownerType: "user", id: "4", name: "中の" },
       },
     });
+
     expect(subject).toStrictEqual({
       provider: "niconico",
       externalId: "sm9",
@@ -43,6 +44,7 @@ describe("videoSubjectOf owners", () => {
     const hidden = videoSubjectOf({
       video: { id: "sm1", title: "b", owner: { ownerType: "hidden" } },
     });
+
     expect(channel.credits).toStrictEqual([
       {
         provider: "niconico",
