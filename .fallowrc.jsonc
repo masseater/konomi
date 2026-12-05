@@ -3,12 +3,7 @@
   "production": true,
   "typeAware": { "enabled": true, "require": "complete" },
   "failOnParseError": true,
-  "ignoreDependencies": [
-    "@effect/language-service",
-    "@r_masseater/workers-tracing",
-    "fallow",
-    "fallow-similar-code",
-  ],
+  "ignoreDependencies": ["@effect/language-service", "@r_masseater/workers-tracing", "fallow"],
   "audit": { "gate": "all" },
   "security": {
     "categories": {
