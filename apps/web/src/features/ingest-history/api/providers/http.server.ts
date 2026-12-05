@@ -68,7 +68,7 @@ const pageOf =
   (response: HttpClientResponse.HttpClientResponse): ReturnType<Browser["open"]> =>
     textOf(url)(response).pipe(Effect.map((text) => ({ url: response.request.url, text })));
 
-type StoredCookie = (typeof Cookies.empty.cookies)[string];
+type StoredCookie = (typeof Cookies.empty.cookies)[number];
 
 const openBrowser: Effect.Effect<Browser, never, HttpClient.HttpClient> = Effect.gen(
   function* browser() {

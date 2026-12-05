@@ -13,6 +13,7 @@ describe("favoriteObservationsOf", () => {
       authorName: "builder",
       tags: ["author_tag_chill", "system_approved"],
     };
+
     expect(favoriteObservationsOf("world")(FETCHED_AT)([world])).toStrictEqual([
       {
         kind: "collected",
@@ -40,6 +41,7 @@ describe("favoriteObservationsOf", () => {
 
   it("records an avatar as an item", () => {
     const avatar = { id: "avtr_1", name: "Fox", authorName: "maker" };
+
     expect(favoriteObservationsOf("avatar")(FETCHED_AT)([avatar])).toMatchObject([
       { subject: { type: "item", url: "https://vrchat.com/home/avatar/avtr_1", credits: [] } },
     ]);

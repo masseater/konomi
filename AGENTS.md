@@ -1,6 +1,6 @@
 # konomi
 
-An MCP server that lets a personal agent know the owner's tastes. It collects the owner's watch, listen, read and play history, and their likes, saves and follows, from many services into the owner's own Cloudflare account. Read `repo-conventions` and `vite-plus`, skills in masseater/skills that `vp install` puts in `.agents/skills/`, before starting work.
+An MCP server that lets a personal agent know the owner's tastes. It collects the owner's watch, listen, read and play history, and their likes, saves and follows, from many services into the owner's own Cloudflare account. Follow `mstyle`, a skill in the `mstyle` plugin of [masseater/skills](github:masseater/skills) that says which skills to load in each situation. The project settings of Claude Code enable that plugin and `mstyle-principles`, and `vp install` puts the other skills in `.agents/skills/`.
 
 ## Tech stack
 

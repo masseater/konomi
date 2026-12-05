@@ -17,6 +17,7 @@ describe("entryObservationsOf", () => {
       },
       list_status: { status: "completed" },
     });
+
     expect(observations).toMatchObject([
       {
         kind: "collected",

@@ -40,6 +40,7 @@ describe("hatenaObservationsOf", () => {
     const [observation] = hatenaObservationsOf(FETCHED_AT)([
       { link: LINK, description: "", "dc:subject": "はてな" },
     ]);
+
     expect(observation).not.toHaveProperty("context");
     expect(observation).toMatchObject({ subject: { tags: ["はてな"] } });
   });

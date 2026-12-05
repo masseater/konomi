@@ -23,6 +23,7 @@ describe("ratedObservationsOf", () => {
         },
       },
     ]);
+
     expect(observations).toMatchObject([
       {
         subject: {

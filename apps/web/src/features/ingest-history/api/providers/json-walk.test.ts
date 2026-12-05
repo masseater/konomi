@@ -8,6 +8,7 @@ describe("valuesNamed", () => {
       list: [{ hit: "first" }, { nested: { hit: "second", deeper: [{ hit: "third" }] } }],
       hit: "root",
     };
+
     expect(valuesNamed(root, "hit")).toStrictEqual(["root", "first", "second", "third"]);
   });
 });

@@ -19,6 +19,7 @@ describe("historyObservationsOf", () => {
         episode: { season: SEASON, number: EPISODE, title: "Pilot", ids: { trakt: EPISODE_ID } },
       },
     ]);
+
     expect(observations).toMatchObject([
       {
         subject: {

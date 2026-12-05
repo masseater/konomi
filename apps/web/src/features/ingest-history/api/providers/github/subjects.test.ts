@@ -21,6 +21,7 @@ describe("starObservationsOf", () => {
         },
       },
     ]);
+
     expect(observations).toMatchObject([
       {
         subject: {

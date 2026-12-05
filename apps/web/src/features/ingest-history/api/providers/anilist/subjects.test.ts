@@ -23,6 +23,7 @@ describe("entryObservationsOf", () => {
         genres: ["Drama"],
       },
     });
+
     expect(observations).toMatchObject([
       {
         kind: "collected",

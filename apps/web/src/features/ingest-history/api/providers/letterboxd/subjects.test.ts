@@ -40,6 +40,7 @@ describe("letterboxdObservationsOf", () => {
       entryOf({ "letterboxd:memberRating": "4.5" }),
       entryOf({ "letterboxd:memberRating": "3.5", "letterboxd:memberLike": "No" }),
     ]);
+
     expect(
       pipe(
         liked,

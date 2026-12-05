@@ -17,6 +17,7 @@ const CLIPS = `<div class="c-content-item"><h3 class="c-content-item__title"><a 
 describe("markCardsOf", () => {
   it("reads the work, the year, the score and the next page", () => {
     const { cards, next } = markCardsOf(MARKS);
+
     expect(cards).toStrictEqual([
       {
         path: "/movies/128602",
@@ -39,6 +40,7 @@ describe("markCardsOf", () => {
       markCardsOf(MARKS).cards,
       Arr.flatMap(markObservationsOf(FETCHED_AT)),
     );
+
     expect(observations).toMatchObject([
       {
         kind: "collected",
@@ -66,6 +68,7 @@ describe("clipCardsOf", () => {
   it("collects clipped works as wanted", () => {
     const { cards, next } = clipCardsOf(CLIPS);
     const observations = pipe(cards, Arr.map(clipObservationOf(FETCHED_AT)));
+
     expect(observations).toMatchObject([
       {
         kind: "collected",

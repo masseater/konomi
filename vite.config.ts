@@ -24,19 +24,13 @@ export default defineConfig({
         "電気通信利用役務",
         "特定業務委託事業者",
       ],
-      rules: { "@r_masseater/preset-ja": { yomiyasu: true, "no-taigendome": false } },
     },
     run: {
       tasks: {
-        renovate: "renovate-config-validator --strict",
         "db-check-all": "vp run -r db:check",
       },
     },
   }),
-  markdownlint: {
-    config: { MD013: { tables: false } },
-    ignores: [".local-agents/**", "AGENTS.md", "CHANGELOG.md"],
-  },
   msch: { workspaceAgentsMd: true },
   skills: {
     "artouc/stop-describe-ui": {
@@ -75,11 +69,6 @@ export default defineConfig({
       root: "skills",
       skills: ["modern-web-guidance"],
     },
-    "masseater/skills": {
-      commit: "b1b6613275422c7788e804e5dbec877544d92747",
-      root: "plugins/masseater-skills/skills",
-      skills: "all",
-    },
     "mkosir/typescript-style-guide": {
       commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
       root: "skills",
@@ -100,28 +89,12 @@ export default defineConfig({
       root: ".agents/skills",
       skills: [
         "analytics",
-        "api-design",
-        "commit-and-git",
-        "conventions",
-        "cursor-hook-authoring",
-        "data-migration",
         "db",
-        "e2e-testing",
         "e2etest",
         "errorpage",
-        "github",
-        "google-analytics",
-        "hono",
-        "issue-branch-pr-flow",
         "japanese",
-        "japanese-writing",
         "knowledge-elicitation",
         "m4l-project",
-        "refresh-skills",
-        "skill-escalation",
-        "skill-selection",
-        "turborepo",
-        "typescript-monorepo",
       ],
     },
     "shadcn-ui/ui": {
