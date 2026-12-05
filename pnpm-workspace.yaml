@@ -3,7 +3,6 @@ packages:
   - libs/*
   - infra/*
   - tools/*
-  - .claude
 
 registry: https://npm.flatt.tech/
 
@@ -36,7 +35,6 @@ catalog:
   "@vitejs/plugin-react": 6.3.0
   "@vitejs/plugin-rsc": 0.5.39
   "@tanstack/intent": 0.5.6
-  "@yarnpkg/parsers": 3.1.0
   jose: 6.2.18
   otpauth: 9.6.0
   "@better-auth/mcp": 1.7.29

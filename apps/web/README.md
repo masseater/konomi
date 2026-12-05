@@ -1,5 +1,5 @@
 # web
 
-The konomi site and MCP server. It collects the owner's records from many services into D1 and serves them to AI agents over MCP.
+konomi のサイトと MCP サーバー。持ち主がさまざまなサービスに残した記録を D1 に集め、MCP で AI エージェントに渡す。
 
-The site is <https://konomi.masseater.dev> and the MCP server is <https://konomi.masseater.dev/mcp>.
+サイトは <https://konomi.masseater.dev>、MCP サーバーは <https://konomi.masseater.dev/mcp> にある。
