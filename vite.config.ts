@@ -12,19 +12,9 @@ const workspace = await workspaceSettings({
 export default defineConfig({
   ...repositoryConfig({
     workspace,
-    textlint: {
-      properNouns: [
-        "外国電子決済手段",
-        "電子決済手段等取引業",
-        "前払式支払手段",
-        "犯罪収益移転防止法",
-        "事業者間取引適正化等法",
-        "個人情報保護法",
-        "特定商取引法",
-        "電気通信利用役務",
-        "特定業務委託事業者",
-      ],
-    },
+    commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
+    usage: { endpoint: "https://telemetry.masseater.dev" },
+    overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
     run: {
       tasks: {
         "db-check-all": "vp run -r db:check",
