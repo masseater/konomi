@@ -1,14 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect, Option, pipe } from "effect";
 
-import { listConnectionViews } from "#/entities/connection/index.server";
-import {
-  countByKind,
-  findSignals,
-  findSimilar,
-  tasteProfile,
-} from "#/entities/signal/index.server";
-import type { KindCount, SignalFilter, Taste } from "#/entities/signal/index.server";
+import { listConnectionViews } from "#/shared/connection/index.server";
+import { countByKind, findSignals, findSimilar, tasteProfile } from "#/shared/signal/index.server";
+import type { KindCount, SignalFilter, Taste } from "#/shared/signal/index.server";
 
 import { optionalMillis } from "./instant.ts";
 import { readTasteNote, writeTasteNote } from "./taste-note.server.ts";

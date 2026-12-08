@@ -1,11 +1,11 @@
 import { desc } from "drizzle-orm";
 import { Array as Arr, Clock, Effect, Option, pipe } from "effect";
 
-import { countByKind, existingSubjectKeys } from "#/entities/signal/index.server";
-import type { KindCount } from "#/entities/signal/index.server";
 import type { Statement } from "#/features/serve-mcp/model/statement";
 import { tasteNote } from "#/features/serve-mcp/model/taste-note.table";
 import { db } from "#/shared/db/index.server";
+import { countByKind, existingSubjectKeys } from "#/shared/signal/index.server";
+import type { KindCount } from "#/shared/signal/index.server";
 
 import { optionalMillis } from "./instant.ts";
 import { ToolError } from "./tool-error.ts";

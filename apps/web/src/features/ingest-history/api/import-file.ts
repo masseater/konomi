@@ -13,8 +13,8 @@ import {
 import { Csv } from "effect/encoding";
 
 import { IMPORT_ROWS_PER_REQUEST } from "#/features/ingest-history/model/import-limits";
-import type { ImportRow } from "#/features/ingest-history/model/provider";
 import type { ProviderId } from "#/shared/config";
+import type { ImportRow } from "#/shared/providers";
 
 import { connectionClient } from "./queries.ts";
 

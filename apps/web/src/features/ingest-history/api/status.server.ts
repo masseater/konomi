@@ -1,15 +1,15 @@
 import { Array as Arr, Effect, Equal, Number, Option, pipe } from "effect";
 
-import type { ConnectionView, SyncStatus } from "#/entities/connection";
-import { listConnectionViews } from "#/entities/connection/index.server";
-import { countByKind } from "#/entities/signal/index.server";
-import type { KindCount, SignalFilter } from "#/entities/signal/index.server";
-import type { CredentialMethod, ImportFormat } from "#/features/ingest-history/model/provider";
 import { PROVIDER_IDS, SIGNAL_KINDS } from "#/shared/config";
 import type { ProviderId, SignalKind } from "#/shared/config";
+import type { ConnectionView, SyncStatus } from "#/shared/connection";
+import { listConnectionViews } from "#/shared/connection/index.server";
+import type { CredentialMethod, ImportFormat } from "#/shared/providers";
+import { PROVIDERS } from "#/shared/providers/index.server";
+import { countByKind } from "#/shared/signal/index.server";
+import type { KindCount, SignalFilter } from "#/shared/signal/index.server";
 
 import { redirectUriOf } from "./connect.server.ts";
-import { PROVIDERS } from "./providers/index.server.ts";
 
 const ALL_SIGNALS: SignalFilter = {
   keyword: Option.none(),
