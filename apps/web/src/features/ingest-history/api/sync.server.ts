@@ -1,18 +1,17 @@
 import { Clock, Effect, Match, Option, pipe } from "effect";
 
-import type { Connection, Credential } from "#/entities/connection";
+import type { Connection, Credential } from "#/shared/connection";
 import {
   listConnections,
   openCredential,
   recordOutcome,
   replaceCredential,
-} from "#/entities/connection/index.server";
-import type { SyncOutcome } from "#/entities/connection/index.server";
-import { recordObservations } from "#/entities/signal/index.server";
-import { methodOf } from "#/features/ingest-history/model/provider";
-import type { Provider, ProviderError, Pulled } from "#/features/ingest-history/model/provider";
-
-import { PROVIDERS } from "./providers/index.server.ts";
+} from "#/shared/connection/index.server";
+import type { SyncOutcome } from "#/shared/connection/index.server";
+import { methodOf } from "#/shared/providers";
+import type { Provider, ProviderError, Pulled } from "#/shared/providers";
+import { PROVIDERS } from "#/shared/providers/index.server";
+import { recordObservations } from "#/shared/signal/index.server";
 
 const renews = (provider: Provider, credential: Credential): boolean =>
   pipe(

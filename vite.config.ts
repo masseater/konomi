@@ -1,27 +1,37 @@
 import { repositoryConfig } from "@r_masseater/msch/config";
-import { decisionRules, tracedRules } from "@r_masseater/msch/lint";
-import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
 import { defineConfig } from "vite-plus";
 
-const workspace = await workspaceSettings({
-  root: import.meta.dirname,
-  ruleSets: { decision: decisionRules, traced: tracedRules },
-  dependencySets: {},
-});
-
 export default defineConfig({
-  ...repositoryConfig({
-    workspace,
-    commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
+  ...(await repositoryConfig({
+    root: import.meta.dirname,
     usage: { endpoint: "https://telemetry.masseater.dev" },
-    overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
+    fallow: {
+      production: true,
+      ignoreDependencies: ["@effect/language-service", "@r_masseater/workers-tracing", "fallow"],
+      duplicates: { ignore: ["**/generated/**"] },
+      health: { ignore: ["**/generated/**"] },
+      framework: [
+        {
+          name: "tanstack-start",
+          enablers: ["@tanstack/react-start"],
+          entryPointRole: "runtime",
+          entryPoints: [
+            "src/app/{router,start,client,server}.{ts,tsx}",
+            "src/app/server/index.{ts,tsx}",
+            "src/app/routes/**/*.{ts,tsx}",
+          ],
+          alwaysUsed: ["src/app/routeTree.gen.ts"],
+        },
+      ],
+      rules: { "coverage-gaps": "off" },
+    },
     run: {
       tasks: {
         "db-check-all": "vp run -r db:check",
       },
     },
-  }),
-  msch: { workspaceAgentsMd: true },
+  })),
+  msch: {},
   skills: {
     "artouc/stop-describe-ui": {
       commit: "251a859f6e40645030e1ae69fa4b501c851eac9c",
@@ -63,11 +73,6 @@ export default defineConfig({
       commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
       root: "skills",
       skills: ["typescript-discriminated-unions", "typescript-variables"],
-    },
-    "nanaism/yomiyasu": {
-      commit: "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
-      root: "skills",
-      skills: ["yomiyasu"],
     },
     "obra/superpowers": {
       commit: "22f0b463e7a5e579904dd6211a520321035526f7",

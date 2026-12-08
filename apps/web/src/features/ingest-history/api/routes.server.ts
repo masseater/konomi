@@ -1,10 +1,11 @@
 import { Effect, Match, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
-import { forgetConnection, saveCredential } from "#/entities/connection/index.server";
 import { createRouter } from "#/shared/api/index.server";
 import { auth } from "#/shared/auth/index.server";
 import { PROVIDER_IDS } from "#/shared/config";
+import { forgetConnection, saveCredential } from "#/shared/connection/index.server";
 import { runRequest } from "#/shared/observability/index.server";
+import { knowsMethod } from "#/shared/providers/index.server";
 
 import {
   appleDeveloperTokenResponse,
@@ -14,7 +15,6 @@ import {
   importResponse,
   saveAppleUserTokenResponse,
 } from "./handlers.server.ts";
-import { knowsMethod } from "./providers/index.server.ts";
 import { statusOf } from "./status.server.ts";
 import { syncAll } from "./sync.server.ts";
 

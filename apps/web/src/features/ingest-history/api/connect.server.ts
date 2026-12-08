@@ -1,20 +1,18 @@
 import { env } from "cloudflare:workers";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import type { Connection } from "#/entities/connection";
-import {
-  listConnections,
-  openCredential,
-  replaceCredential,
-} from "#/entities/connection/index.server";
-import { CredentialRejected } from "#/features/ingest-history/model/credential-rejected";
-import type { ProviderError } from "#/features/ingest-history/model/provider";
 import type { ProviderId } from "#/shared/config";
-
-import { grantFor, startFor } from "./providers/grant.server.ts";
-import { PROVIDERS } from "./providers/index.server.ts";
-import { stateMatches } from "./providers/oauth.server.ts";
-import type { Authorizing } from "./providers/oauth.server.ts";
+import { openCredential, replaceCredential } from "#/shared/connection/index.server";
+import { CredentialRejected } from "#/shared/providers";
+import type { ProviderError } from "#/shared/providers";
+import {
+  connectionOf,
+  grantFor,
+  PROVIDERS,
+  startFor,
+  stateMatches,
+} from "#/shared/providers/index.server";
+import type { Authorizing } from "#/shared/providers/index.server";
 
 const HOME = "/";
 
@@ -22,13 +20,6 @@ export const redirectUriOf = (provider: ProviderId): string =>
   `${env.SITE_ORIGIN}/api/connections/${provider}/callback`;
 
 const rejected = (message: string): CredentialRejected => CredentialRejected.make({ message });
-
-export const connectionOf = (provider: ProviderId): Effect.Effect<Connection, CredentialRejected> =>
-  listConnections.pipe(
-    Effect.map(Arr.findFirst((found) => found.provider === provider)),
-    Effect.flatMap(Effect.fromOption),
-    Effect.mapError(() => rejected("先に Client ID と Client Secret を保存する")),
-  );
 
 const authorizingOf = (provider: ProviderId): Effect.Effect<Authorizing, CredentialRejected> =>
   connectionOf(provider).pipe(
