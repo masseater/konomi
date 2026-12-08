@@ -3,8 +3,8 @@ import { Array as Arr, Effect, Match, Record, Schema, pipe } from "effect";
 import type { ReactNode } from "react";
 
 import { connectionClient } from "#/features/ingest-history/api/queries";
-import type { CredentialMethod } from "#/features/ingest-history/model/provider";
 import type { ProviderId } from "#/shared/config";
+import type { CredentialMethod } from "#/shared/providers";
 import { Button } from "#/shared/ui/button";
 import { Input } from "#/shared/ui/input";
 

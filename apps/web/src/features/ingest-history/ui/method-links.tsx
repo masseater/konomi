@@ -1,8 +1,8 @@
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
-import type { CredentialMethod } from "#/features/ingest-history/model/provider";
 import type { ProviderId } from "#/shared/config";
+import type { CredentialMethod } from "#/shared/providers";
 
 import { AuthorizeLink } from "./authorize-link.tsx";
 import { AuthorizePageLink } from "./authorize-page-link.tsx";

@@ -10,7 +10,6 @@ import { defineConfig } from "vite-plus";
 import { SEARCH_INDEX_ORIGIN, SITEMAP_FILE } from "./src/shared/config/index.ts";
 
 export default defineConfig({
-  msch: { lint: { overrides: [{ files: ["src/**/*.{ts,tsx}"], use: ["decision", "traced"] }] } },
   run: {
     tasks: {
       dev: { command: "alchemy dev", cache: false },

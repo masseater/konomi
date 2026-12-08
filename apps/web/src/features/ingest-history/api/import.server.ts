@@ -1,11 +1,10 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { recordObservations } from "#/entities/signal/index.server";
-import { ImportRejected } from "#/features/ingest-history/model/import-rejected";
-import type { ImportFormat, ImportRow } from "#/features/ingest-history/model/provider";
 import type { ProviderId } from "#/shared/config";
-
-import { PROVIDERS } from "./providers/index.server.ts";
+import { ImportRejected } from "#/shared/providers";
+import type { ImportFormat, ImportRow } from "#/shared/providers";
+import { PROVIDERS } from "#/shared/providers/index.server";
+import { recordObservations } from "#/shared/signal/index.server";
 
 export type ImportRequest = Readonly<{
   provider: ProviderId;
