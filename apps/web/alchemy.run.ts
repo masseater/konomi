@@ -7,7 +7,7 @@ import { Config, Effect, Hash, Schema } from "effect";
 import { STATIC_PAGE_HEADERS } from "security-headers";
 
 import { APP_NAME, requireAppPrefix } from "./alchemy.app-name.ts";
-import { EMBEDDING_DIMENSIONS } from "./src/shared/config/embedding.ts";
+import { EMBEDDING_DIMENSIONS } from "./src/config/index.ts";
 
 /** @hime5 web.alchemy-run.api-rate-limit */
 const API_RATE_LIMIT = Workers.RateLimit("API_RATE_LIMIT", {
@@ -44,7 +44,7 @@ const web = Effect.gen(function* web() {
   );
   return yield* Website.Vite("Web", {
     domain,
-    main: "src/app/server/render-and-sync.server.ts",
+    main: "src/server/render-and-sync.server.ts",
     crons: [INGEST_SCHEDULE],
     logpush: true,
     limits: { cpuMs: 1000 },
