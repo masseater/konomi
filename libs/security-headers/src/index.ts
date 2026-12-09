@@ -5,6 +5,7 @@ import {
 } from "@r_masseater/masseater-utils/security-headers";
 import { Array as Arr, pipe } from "effect";
 
+/** @hime5 security-headers.index.policy-sources */
 export type PolicySources = Readonly<{
   script: readonly string[];
   style: readonly string[];
@@ -34,6 +35,7 @@ export const contentSecurityPolicy = ({
     Arr.join("; "),
   );
 
+/** @hime5 security-headers.index.static-page-headers */
 export const STATIC_PAGE_HEADERS = {
   ...SECURITY_HEADERS,
   "Content-Security-Policy": contentSecurityPolicy({ script: [], style: [] }),

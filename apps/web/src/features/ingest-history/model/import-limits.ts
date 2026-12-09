@@ -1,1 +1,0 @@
-export const IMPORT_ROWS_PER_REQUEST = 500;

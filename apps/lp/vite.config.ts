@@ -3,7 +3,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
 
-import { externalizeInlineScripts } from "./src/features/externalize-inline-scripts/index.ts";
+import { externalizeInlineScripts } from "./src/externalize-inline-scripts/index.ts";
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -11,7 +11,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({
-      srcDirectory: "src/app",
+      srcDirectory: "src",
       prerender: { enabled: true, crawlLinks: true, failOnError: true },
     }),
     viteReact(),

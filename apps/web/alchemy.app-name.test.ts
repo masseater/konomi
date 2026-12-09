@@ -8,8 +8,10 @@ import { expect, test } from "vite-plus/test";
 
 import { APP_NAME, requireAppPrefix } from "./alchemy.app-name.ts";
 
+/** @hime5 web.alchemy-app-name-test.env-prefix */
 const ENV_PREFIX = `${pipe(APP_NAME, String.replaceAll("-", "_"))}_`;
 
+/** @hime5 web.alchemy-app-name-test.resource */
 type Resource =
   | Readonly<{ type: "database"; props: Readonly<{ name?: string }> }>
   | Readonly<{ type: "list"; name: string }>

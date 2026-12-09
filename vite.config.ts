@@ -16,14 +16,22 @@ export default defineConfig({
           enablers: ["@tanstack/react-start"],
           entryPointRole: "runtime",
           entryPoints: [
-            "src/app/{router,start,client,server}.{ts,tsx}",
-            "src/app/server/index.{ts,tsx}",
-            "src/app/routes/**/*.{ts,tsx}",
+            "src/{router,start,client,server}.{ts,tsx}",
+            "src/server/index.{ts,tsx}",
+            "src/routes/**/*.{ts,tsx}",
           ],
-          alwaysUsed: ["src/app/routeTree.gen.ts"],
+          alwaysUsed: ["src/routeTree.gen.ts"],
         },
       ],
       rules: { "coverage-gaps": "off" },
+    },
+    comments: {
+      allow: [
+        {
+          files: ["apps/*/drizzle/**/*.sql"],
+          text: "> statement-breakpoint",
+        },
+      ],
     },
     run: {
       tasks: {
