@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { requireField } from "#/shared/providers/credential-field";
 import { fetchJson } from "#/shared/providers/http.server";
 import { flatMapEach, followedCreatorsAt } from "#/shared/providers/observe";
@@ -10,8 +11,11 @@ import { FollowingPage, MylistIndex, MylistPage } from "./schemas.ts";
 import { personOf } from "./subjects.ts";
 import { apiUrlOf, firstPageUrl, pullVideos, stampedVideosOf } from "./videos.server.ts";
 
+/** @hime5 web.providers.niconico.pull.backfill-pages */
 const BACKFILL_PAGES = 10;
+/** @hime5 web.providers.niconico.pull.session-cookie */
 export const SESSION_COOKIE = "user_session";
+/** @hime5 web.providers.niconico.pull.session-field */
 export const SESSION_FIELD = "userSession";
 
 const headersOf = (session: string): Readonly<Record<string, string>> => ({
@@ -31,7 +35,9 @@ const pullMylists = ({ headers, fetchedAt }: Fetching): Observing =>
           schema: MylistPage,
         }).pipe(
           Effect.map(({ data: { mylist } }) =>
-            stampedVideosOf({ kind: "collected", context: name })(fetchedAt)(mylist.items),
+            stampedVideosOf({ kind: SIGNAL_KIND.collected, context: name })(fetchedAt)(
+              mylist.items,
+            ),
           ),
         ),
       ),

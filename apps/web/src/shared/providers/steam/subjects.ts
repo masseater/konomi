@@ -6,7 +6,9 @@ import type { SubjectInput } from "#/shared/signal";
 import { STORE } from "./api.ts";
 import type { SteamGame } from "./schemas.ts";
 
+/** @hime5 web.providers.steam.subjects.ms-per-second */
 const MS_PER_SECOND = 1000;
+/** @hime5 web.providers.steam.subjects.never-played */
 const NEVER_PLAYED = 0;
 
 const gameOf = (game: SteamGame): Option.Option<SubjectInput> =>

@@ -10,6 +10,7 @@ import { callTool } from "./mcp.server.ts";
 import { Posts } from "./schemas.ts";
 import type { TwilogLog } from "./schemas.ts";
 
+/** @hime5 web.providers.twilog.posts.next */
 const NEXT = 1;
 const decodePosts = Schema.decodeEffect(Posts);
 

@@ -4,8 +4,11 @@ import { fetchText } from "#/shared/providers/http.server";
 import type { ProviderError } from "#/shared/providers/model/provider";
 import { ProviderUnavailable } from "#/shared/providers/model/provider-unavailable";
 
+/** @hime5 web.providers.soundcloud.client-id.web-url */
 const WEB_URL = "https://soundcloud.com";
+/** @hime5 web.providers.soundcloud.client-id.script */
 const SCRIPT = /<script[^>]+src="(?<src>https:\/\/a-v2\.sndcdn\.com\/assets\/[^"]+\.js)"/gu;
+/** @hime5 web.providers.soundcloud.client-id */
 const CLIENT_ID = /[{,]client_id:"(?<clientId>\w+)"/u;
 
 const scriptsOf = (page: string): readonly string[] =>

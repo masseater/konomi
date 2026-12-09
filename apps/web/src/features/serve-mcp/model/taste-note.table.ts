@@ -2,6 +2,7 @@ import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 import type { Statement } from "./statement.ts";
 
+/** @hime5 web.serve-mcp.model.taste-note */
 export const tasteNote = sqliteTable(
   "taste_note",
   {

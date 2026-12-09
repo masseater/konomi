@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { bearerFieldOf } from "#/shared/providers/credential-field";
 import { fetchJson } from "#/shared/providers/http.server";
 import { instanceOriginOf } from "#/shared/providers/instance-origin";
@@ -30,7 +31,7 @@ export const pullMastodon = pullOf({
             schema: Statuses,
             items: (items) => items,
           }),
-        })(statusObservationsOf("endorsed")),
+        })(statusObservationsOf(SIGNAL_KIND.endorsed)),
         listingOf({
           label: "bookmarks",
           source: sourceOf({
@@ -38,7 +39,7 @@ export const pullMastodon = pullOf({
             schema: Statuses,
             items: (items) => items,
           }),
-        })(statusObservationsOf("collected")),
+        })(statusObservationsOf(SIGNAL_KIND.collected)),
         listingOf({
           label: "following",
           source: sourceOf({

@@ -1,8 +1,12 @@
 import { Option, String as Str, pipe } from "effect";
 
+/** @hime5 web.providers.post-title.title-length */
 const TITLE_LENGTH = 120;
+/** @hime5 web.providers.post-title.title-start */
 const TITLE_START = 0;
+/** @hime5 web.providers.post-title.tag */
 const TAG = /<[^>]*>/gu;
+/** @hime5 web.providers.post-title.spaces */
 const SPACES = /\s+/gu;
 
 export const postTitleOf = ({

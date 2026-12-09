@@ -2,6 +2,7 @@ import { Schema } from "effect";
 
 import { ACTIVITY_COLUMN, HISTORY_COLUMN } from "./api.ts";
 
+/** @hime5 web.providers.netflix.schemas.activity */
 export const Activity = Schema.Struct({
   [ACTIVITY_COLUMN.profile]: Schema.String,
   [ACTIVITY_COLUMN.startedAt]: Schema.String,
@@ -11,6 +12,7 @@ export const Activity = Schema.Struct({
   [ACTIVITY_COLUMN.supplemental]: Schema.optional(Schema.String),
 });
 
+/** @hime5 web.providers.netflix.schemas.history */
 export const History = Schema.Struct({
   [HISTORY_COLUMN.title]: Schema.String,
   [HISTORY_COLUMN.date]: Schema.String,

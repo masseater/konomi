@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullVocaDb } from "./pull.server.ts";
 
 export const vocadb: Provider = {
-  id: "vocadb",
+  id: PROVIDER_ID.vocadb,
   name: "VocaDB",
   methods: [
     {

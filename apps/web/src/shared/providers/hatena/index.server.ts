@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullHatena } from "./pull.server.ts";
 
 export const hatena: Provider = {
-  id: "hatena",
+  id: PROVIDER_ID.hatena,
   name: "はてなブックマーク",
   methods: [
     {

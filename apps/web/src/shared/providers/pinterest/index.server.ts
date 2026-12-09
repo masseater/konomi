@@ -1,3 +1,4 @@
+import { PROVIDER_ID } from "#/shared/config";
 import { grantFor } from "#/shared/providers/grant.server";
 import type { Authorization, Provider } from "#/shared/providers/model/provider";
 import { CLIENT_FIELDS } from "#/shared/providers/oauth.server";
@@ -12,7 +13,7 @@ const AUTHORIZATION: Authorization = {
 };
 
 export const pinterest: Provider = {
-  id: "pinterest",
+  id: PROVIDER_ID.pinterest,
   name: "Pinterest",
   methods: [
     {

@@ -1,9 +1,11 @@
+import { PROVIDER_ID } from "#/shared/config";
 import { grantFor } from "#/shared/providers/grant.server";
 import type { Authorization, Provider } from "#/shared/providers/model/provider";
 
 import { ORIGIN, RESOURCE } from "./api.ts";
 import { pullTwilog } from "./pull.server.ts";
 
+/** @hime5 web.providers.twilog.discovery */
 const DISCOVERY = {
   issuer: ORIGIN,
   registration: `${ORIGIN}/register`,
@@ -19,7 +21,7 @@ const AUTHORIZATION: Authorization = {
 };
 
 export const twilog: Provider = {
-  id: "twilog",
+  id: PROVIDER_ID.twilog,
   name: "X（twilog）",
   methods: [
     {

@@ -1,5 +1,6 @@
 import { Function as Fn, Record as Rec } from "effect";
 
+/** @hime5 web.providers.url-with.two */
 const TWO = 2;
 
 export const urlWith: {

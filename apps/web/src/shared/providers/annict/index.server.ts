@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullAnnict } from "./pull.server.ts";
 
 export const annict: Provider = {
-  id: "annict",
+  id: PROVIDER_ID.annict,
   name: "Annict",
   methods: [
     {

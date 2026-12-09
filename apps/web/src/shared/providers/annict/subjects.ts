@@ -1,5 +1,6 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
+import { PROVIDER_ID, SIGNAL_KIND } from "#/shared/config";
 import { epochOr } from "#/shared/providers/observe";
 import { subjectIn, textTagsOf } from "#/shared/providers/subject-in";
 import type { Observation, SubjectInput } from "#/shared/signal";
@@ -7,13 +8,16 @@ import type { Observation, SubjectInput } from "#/shared/signal";
 import { WEB } from "./api.ts";
 import type { AnnictEntry, AnnictRecord, AnnictWork } from "./schemas.ts";
 
+/** @hime5 web.providers.annict.subjects.separator */
 const SEPARATOR = " ";
+/** @hime5 web.providers.annict.subjects.liked-ratings */
 const LIKED_RATINGS: ReadonlySet<string> = new Set(["GOOD", "GREAT"]);
+/** @hime5 web.providers.annict.subjects.state-label */
 const STATE_LABEL: Readonly<Record<string, string>> = { WATCHING: "見てる", WATCHED: "見た" };
 
 const seasonTagsOf = (work: AnnictWork): readonly string[] => textTagsOf(work.seasonYear);
 
-const annict = subjectIn("annict");
+const annict = subjectIn(PROVIDER_ID.annict);
 
 const subjectOf = ({
   work,
@@ -63,10 +67,10 @@ export const recordObservationsOf =
     const liked = pipe(
       Option.fromNullishOr(record.ratingState),
       Option.filter((rating) => LIKED_RATINGS.has(rating)),
-      Option.map((): Observation => ({ kind: "endorsed", subject, occurredAtMs })),
+      Option.map((): Observation => ({ kind: SIGNAL_KIND.endorsed, subject, occurredAtMs })),
       Option.toArray,
     );
-    return [{ kind: "consumed", subject, occurredAtMs }, ...liked];
+    return [{ kind: SIGNAL_KIND.consumed, subject, occurredAtMs }, ...liked];
   };
 
 export const entryObservationsOf =
@@ -78,7 +82,7 @@ export const entryObservationsOf =
         pipe(
           Option.fromUndefinedOr(STATE_LABEL[status.state]),
           Option.map((context): Observation => ({
-            kind: "collected",
+            kind: SIGNAL_KIND.collected,
             subject: subjectOf({ work: entry.work, episode: Option.none() }),
             occurredAtMs: epochOr(fetchedAt)(status.createdAt),
             context,

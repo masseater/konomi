@@ -6,21 +6,28 @@ import type { Named } from "#/shared/providers/json-walk";
 import { channelOf, clockSecondsOf } from "./subjects.ts";
 import type { VideoParts } from "./subjects.ts";
 
+/** @hime5 web.providers.youtube.history-videos.video-lockup */
 const VIDEO_LOCKUP = "LOCKUP_CONTENT_TYPE_VIDEO";
 
+/** @hime5 web.providers.youtube.history-videos.optional-text */
 const OptionalText = Schema.String.pipe(Schema.NullOr, Schema.optional);
 
+/** @hime5 web.providers.youtube.history-videos.browse-endpoint */
 const BrowseEndpoint = Schema.Struct({ browseId: OptionalText });
 
+/** @hime5 web.providers.youtube.history-videos.endpoint */
 const Endpoint = Schema.Struct({ browseEndpoint: Schema.optional(BrowseEndpoint) });
 
+/** @hime5 web.providers.youtube.history-videos.run */
 const Run = Schema.Struct({ text: Schema.String, navigationEndpoint: Schema.optional(Endpoint) });
 
+/** @hime5 web.providers.youtube.history-videos.runs */
 const Runs = Schema.Struct({
   runs: Run.pipe(Schema.Array, Schema.optional),
   simpleText: OptionalText,
 });
 
+/** @hime5 web.providers.youtube.history-videos.video-renderer */
 const VideoRenderer = Schema.Struct({
   videoId: Schema.String,
   title: Runs,
@@ -28,29 +35,38 @@ const VideoRenderer = Schema.Struct({
   shortBylineText: Schema.optional(Runs),
 });
 
+/** @hime5 web.providers.youtube.history-videos.content */
 const Content = Schema.Struct({ content: Schema.String });
 
+/** @hime5 web.providers.youtube.history-videos.lockup-metadata */
 const LockupMetadata = Schema.Struct({ title: Content });
 
+/** @hime5 web.providers.youtube.history-videos.lockup-metadata-holder */
 const LockupMetadataHolder = Schema.Struct({ lockupMetadataViewModel: LockupMetadata });
 
+/** @hime5 web.providers.youtube.history-videos.lockup-schema */
 const Lockup = Schema.Struct({
   contentId: Schema.String,
   contentType: Schema.String,
   metadata: LockupMetadataHolder,
 });
 
+/** @hime5 web.providers.youtube.history-videos.required-endpoint */
 const RequiredEndpoint = Schema.Struct({ browseEndpoint: BrowseEndpoint });
 
+/** @hime5 web.providers.youtube.history-videos.tap */
 const Tap = Schema.Struct({ innertubeCommand: RequiredEndpoint });
 
+/** @hime5 web.providers.youtube.history-videos.command-run */
 const CommandRun = Schema.Struct({ onTap: Tap });
 
+/** @hime5 web.providers.youtube.history-videos.browse-command */
 const BrowseCommand = Schema.Struct({
   content: Schema.String,
   commandRuns: Schema.NonEmptyArray(CommandRun),
 });
 
+/** @hime5 web.providers.youtube.history-videos.badge */
 const Badge = Schema.Struct({ text: Schema.String });
 
 const decodeRenderer = Schema.decodeUnknownOption(VideoRenderer);
@@ -140,7 +156,9 @@ const fromLockup = (node: unknown): Option.Option<VideoParts> =>
     })),
   );
 
+/** @hime5 web.providers.youtube.history-videos.renderer */
 const RENDERER = "videoRenderer";
+/** @hime5 web.providers.youtube.history-videos.lockup */
 const LOCKUP = "lockupViewModel";
 
 const videoOf = ({ name, value }: Named): Option.Option<VideoParts> =>

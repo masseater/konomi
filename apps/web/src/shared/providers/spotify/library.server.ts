@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { listingOf, pulledListings, sourceOf } from "#/shared/providers/listing.server";
 import { datedObservationsOf } from "#/shared/providers/observe";
 
@@ -17,7 +18,7 @@ const recent = listingOf({
   }),
 })(
   datedObservationsOf({
-    kind: "consumed",
+    kind: SIGNAL_KIND.consumed,
     subjectOf: ({ track }) => trackOf(track),
     occurredAtOf: ({ played_at: playedAt }) => playedAt,
   }),
@@ -33,7 +34,7 @@ const saved = listingOf({
   }),
 })(
   datedObservationsOf({
-    kind: "endorsed",
+    kind: SIGNAL_KIND.endorsed,
     subjectOf: ({ track }) => trackOf(track),
     occurredAtOf: ({ added_at: addedAt }) => addedAt,
   }),
@@ -47,6 +48,8 @@ const followed = listingOf({
     items: ({ artists }) => pipe(artists.items, Arr.map(followedArtistOf), Arr.getSomes),
     next: { follow: ({ artists }) => Option.fromNullishOr(artists.next) },
   }),
-})(datedObservationsOf({ kind: "followed", subjectOf: (subject) => Option.some(subject) }));
+})(
+  datedObservationsOf({ kind: SIGNAL_KIND.followed, subjectOf: (subject) => Option.some(subject) }),
+);
 
 export const pullLibrary = pulledListings([recent, saved, followed]);

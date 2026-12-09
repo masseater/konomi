@@ -10,11 +10,14 @@ import type { SyncStatus } from "#/shared/connection/model/sync-status";
 import { openSecret, sealSecret } from "#/shared/crypto/index.server";
 import { db } from "#/shared/db/index.server";
 
+/** @hime5 web.connection.store.no-failure */
 const NO_FAILURE = "";
+/** @hime5 web.connection.store.credential-json */
 const CredentialJson = Schema.fromJsonString(CredentialSchema);
 const encodeCredential = Schema.encodeEffect(CredentialJson);
 const decodeCredential = Schema.decodeEffect(CredentialJson);
 
+/** @hime5 web.connection.store.sync-outcome */
 export type SyncOutcome =
   | Readonly<{ status: "synced"; atMs: number; cursor: string }>
   | Readonly<{ status: Exclude<SyncStatus, "synced" | "waiting">; failure: string }>;
@@ -22,8 +25,10 @@ export type SyncOutcome =
 const sealCredential = (credential: Credential): Effect.Effect<string> =>
   encodeCredential(credential).pipe(Effect.orDie, Effect.flatMap(sealSecret));
 
+/** @hime5 web.connection.store.target */
 export type Target = Readonly<{ provider: ProviderId; credential: Credential }>;
 
+/** @hime5 web.connection.store.sealed */
 type Sealed = Target & Readonly<{ sealedCredential: string; updatedAtMs: number }>;
 
 const sealedWriterOf =

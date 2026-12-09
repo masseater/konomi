@@ -25,6 +25,14 @@ export default defineConfig({
       ],
       rules: { "coverage-gaps": "off" },
     },
+    comments: {
+      allow: [
+        {
+          files: ["apps/*/drizzle/**/*.sql"],
+          text: "> statement-breakpoint",
+        },
+      ],
+    },
     run: {
       tasks: {
         "db-check-all": "vp run -r db:check",

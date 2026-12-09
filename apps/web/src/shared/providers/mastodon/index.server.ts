@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullMastodon } from "./pull.server.ts";
 
 export const mastodon: Provider = {
-  id: "mastodon",
+  id: PROVIDER_ID.mastodon,
   name: "Mastodon",
   methods: [
     {

@@ -6,6 +6,7 @@ import type { EdenOptionsProxy } from "eden-tanstack-react-query";
 import { Effect } from "effect";
 import type { AnyElysia } from "elysia";
 
+/** @hime5 web.client.server-origin */
 const SERVER_ORIGIN = "http://localhost";
 
 export const serverClient = <App extends AnyElysia>(

@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullMisskey } from "./pull.server.ts";
 
 export const misskey: Provider = {
-  id: "misskey",
+  id: PROVIDER_ID.misskey,
   name: "Misskey",
   methods: [
     {

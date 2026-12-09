@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullListenbrainz } from "./pull.server.ts";
 
 export const listenbrainz: Provider = {
-  id: "listenbrainz",
+  id: PROVIDER_ID.listenbrainz,
   name: "ListenBrainz",
   methods: [
     {

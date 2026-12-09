@@ -3,6 +3,7 @@ import { expect, test } from "vite-plus/test";
 
 import { externalize } from "./externalize-scripts.ts";
 
+/** @hime5 lp.externalize-inline-scripts.externalize-scripts-test.page */
 const PAGE =
   '<html><body><main>hi</main><script data-tsr-stream-part="">self.$_TSR={}</script><script type="module" src="/assets/index.js"></script></body></html>';
 

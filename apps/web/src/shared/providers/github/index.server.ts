@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullGitHub } from "./pull.server.ts";
 
 export const github: Provider = {
-  id: "github",
+  id: PROVIDER_ID.github,
   name: "GitHub",
   methods: [
     {

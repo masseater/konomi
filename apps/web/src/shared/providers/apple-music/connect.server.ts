@@ -8,6 +8,7 @@ import type { ProviderError } from "#/shared/providers/model/provider";
 import { FIELD } from "./api.ts";
 import { signDeveloperToken } from "./developer-token.server.ts";
 
+/** @hime5 web.providers.apple-music.connect.provider */
 const PROVIDER = "apple-music";
 
 export const appleDeveloperToken: Effect.Effect<string, ProviderError> = connectionOf(

@@ -13,6 +13,7 @@ import type { ProviderError } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 
+/** @hime5 web.providers.playstation.tokens.ms-per-second */
 const MS_PER_SECOND = 1000;
 
 const rejected = (message: string) => (): CredentialRejected =>

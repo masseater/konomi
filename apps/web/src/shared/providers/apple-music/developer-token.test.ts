@@ -6,13 +6,17 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { signDeveloperToken } from "./developer-token.server.ts";
 
+/** @hime5 web.providers.apple-music.developer-token-test.algorithm */
 const ALGORITHM = "ES256";
+/** @hime5 web.providers.apple-music.developer-token-test.team-id */
 const TEAM_ID = "TEAM123456";
+/** @hime5 web.providers.apple-music.developer-token-test.key-id */
 const KEY_ID = "KEY1234567";
 
 const pemOf = (base64: string): string =>
   `-----BEGIN PRIVATE KEY-----\n${base64}\n-----END PRIVATE KEY-----`;
 
+/** @hime5 web.providers.apple-music.developer-token-test.sign-and-verify */
 const signAndVerify = Effect.gen(function* signAndVerify() {
   const pair = yield* Effect.promise(() =>
     crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]),

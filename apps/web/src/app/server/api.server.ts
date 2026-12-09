@@ -6,6 +6,7 @@ import { connectionRoutes } from "#/features/ingest-history/index.server";
 import { createRouter } from "#/shared/api/index.server";
 import { auth } from "#/shared/auth/index.server";
 
+/** @hime5 web.server.too-many-requests */
 const TOO_MANY_REQUESTS = 429;
 
 const rejectOverLimit = (request: Request): Promise<Response | undefined> =>
@@ -23,6 +24,7 @@ const rejectOverLimit = (request: Request): Promise<Response | undefined> =>
     ),
   );
 
+/** @hime5 web.server.api */
 export const api = createRouter("")
   .onRequest(({ request }) => rejectOverLimit(request))
   .mount(auth.handler)

@@ -21,10 +21,13 @@ import {
 } from "#/shared/providers/oauth.server";
 import type { Authorizing, Grant, Redirecting } from "#/shared/providers/oauth.server";
 
+/** @hime5 web.providers.grant.starting */
 export type Starting = Authorizing & Redirecting & Readonly<{ provider: ProviderId }>;
 
+/** @hime5 web.providers.grant.given */
 type Given = Readonly<{ clientId: string; state: string }>;
 
+/** @hime5 web.providers.grant.started */
 type Started = Readonly<{ url: string; fields: Readonly<Record<string, string>> }>;
 
 export const startFor = ({

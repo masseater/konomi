@@ -14,9 +14,12 @@ import { OAUTH_FIELD } from "#/shared/providers/oauth.server";
 import type { Grant, Tokens } from "#/shared/providers/oauth.server";
 import { failureWhen } from "#/shared/providers/provider-failure";
 
+/** @hime5 web.providers.discovered-oauth.verifier-field */
 export const VERIFIER_FIELD = "codeVerifier";
+/** @hime5 web.providers.discovered-oauth.client-name */
 const CLIENT_NAME = "konomi";
 
+/** @hime5 web.providers.discovered-oauth.client-metadata */
 const ClientMetadata = Schema.Struct({
   client_name: Schema.String,
   redirect_uris: Schema.Array(Schema.String),
@@ -26,8 +29,10 @@ const ClientMetadata = Schema.Struct({
   scope: Schema.String,
 });
 
+/** @hime5 web.providers.discovered-oauth.registered-client */
 const RegisteredClient = Schema.Struct({ client_id: Schema.String });
 
+/** @hime5 web.providers.discovered-oauth.rejecting-codes */
 const REJECTING_CODES: ReadonlySet<string> = new Set(["invalid_grant", "invalid_client"]);
 
 const rejectedBySdk = (cause: unknown): boolean =>

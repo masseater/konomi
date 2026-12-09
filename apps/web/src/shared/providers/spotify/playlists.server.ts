@@ -1,5 +1,6 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { fetchJson } from "#/shared/providers/http.server";
 import { collectedFrom, sourceOf } from "#/shared/providers/listing.server";
 import { collectedListsOf, datedObservationsOf } from "#/shared/providers/observe";
@@ -48,7 +49,7 @@ export const pullPlaylists = collectedListsOf({
     )(headers),
   observe: ({ name }) =>
     datedObservationsOf({
-      kind: "collected",
+      kind: SIGNAL_KIND.collected,
       subjectOf: entryTrackOf,
       occurredAtOf: ({ added_at: addedAt }) => addedAt,
       contextOf: () => Option.some(name),

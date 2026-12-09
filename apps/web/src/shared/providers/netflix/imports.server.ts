@@ -9,6 +9,7 @@ import { Activity, History } from "./schemas.ts";
 import { activityObservationsOf, historyDatesOf, historyObservationsOf } from "./subjects.ts";
 import { textOf } from "./titles.ts";
 
+/** @hime5 web.providers.netflix.imports.unreadable-dates */
 const UNREADABLE_DATES =
   "日付の書き方を読み取れない。データの書き出しの ViewingActivity.csv を使う";
 

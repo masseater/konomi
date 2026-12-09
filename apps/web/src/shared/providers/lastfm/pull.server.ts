@@ -1,10 +1,10 @@
 import { Array as Arr, Effect, Match, Option, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { cursorStateOf } from "#/shared/providers/cursor-state";
 import { fetchJson } from "#/shared/providers/http.server";
-import type { ProviderError } from "#/shared/providers/model/provider";
 import { datedObservationsOf, observationsOf } from "#/shared/providers/observe";
-import type { Observing } from "#/shared/providers/observe";
+import type { Fetched, Observing } from "#/shared/providers/observe";
 import { collectPages, pagesFor } from "#/shared/providers/paging.server";
 import { pullOf } from "#/shared/providers/pull-of.server";
 
@@ -14,8 +14,11 @@ import { Cursor, LovedTracks, RecentTracks } from "./schemas.ts";
 import type { LastfmTrack } from "./schemas.ts";
 import { trackOf } from "./subjects.ts";
 
+/** @hime5 web.providers.lastfm.pull.cursor-state */
 const cursorState = cursorStateOf(Cursor)({ backfilled: false });
+/** @hime5 web.providers.lastfm.pull.ms-per-second */
 const MS_PER_SECOND = 1000;
+/** @hime5 web.providers.lastfm.pull.next-page */
 const NEXT_PAGE = 1;
 
 const scrobbledAt = (track: LastfmTrack): Option.Option<number> =>
@@ -25,7 +28,7 @@ const scrobbledAt = (track: LastfmTrack): Option.Option<number> =>
   );
 
 const lovedObservationsOf = datedObservationsOf({
-  kind: "endorsed",
+  kind: SIGNAL_KIND.endorsed,
   subjectOf: (track: LastfmTrack) => Option.some(trackOf(track)),
   occurredAtOf: (track) => Option.getOrUndefined(scrobbledAt(track)),
 });
@@ -34,9 +37,8 @@ const pullScrobbles = ({
   account,
   pages,
   fromUts,
-}: Readonly<{ account: Account; pages: number; fromUts: Option.Option<number> }>): Effect.Effect<
-  readonly LastfmTrack[],
-  ProviderError
+}: Readonly<{ account: Account; pages: number; fromUts: Option.Option<number> }>): Fetched<
+  readonly LastfmTrack[]
 > => {
   const from = pipe(
     fromUts,
@@ -71,7 +73,7 @@ const pullLoved = ({
       ),
   }).pipe(Effect.map(lovedObservationsOf(fetchedAt)));
 
-const playsOf = observationsOf("consumed")((track: LastfmTrack) =>
+const playsOf = observationsOf(SIGNAL_KIND.consumed)((track: LastfmTrack) =>
   Option.map(scrobbledAt(track), (occurredAtMs) => ({
     occurredAtMs,
     subject: trackOf(track),

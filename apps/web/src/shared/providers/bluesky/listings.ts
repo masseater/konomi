@@ -1,6 +1,7 @@
 import { Option } from "effect";
 import type { Schema } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import type { SignalKind } from "#/shared/config";
 import { listingOf, sourceOf } from "#/shared/providers/listing.server";
 import type { Listing } from "#/shared/providers/listing.server";
@@ -40,7 +41,7 @@ const cursoredListing =
 
 export const likesOf = cursoredListing({
   method: "app.bsky.feed.getActorLikes",
-  kind: "endorsed",
+  kind: SIGNAL_KIND.endorsed,
   schema: Likes,
   itemsOf: ({ feed }) => feed,
   subjectOf: ({ post }) => Option.some(postOf(post)),
@@ -48,7 +49,7 @@ export const likesOf = cursoredListing({
 
 export const followsOf = cursoredListing({
   method: "app.bsky.graph.getFollows",
-  kind: "followed",
+  kind: SIGNAL_KIND.followed,
   schema: Follows,
   itemsOf: ({ follows }) => follows,
   subjectOf: (followed) => Option.some(followedOf(followed)),

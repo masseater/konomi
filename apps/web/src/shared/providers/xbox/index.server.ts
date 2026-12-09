@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullXbox } from "./pull.server.ts";
 
 export const xbox: Provider = {
-  id: "xbox",
+  id: PROVIDER_ID.xbox,
   name: "Xbox",
   methods: [
     {

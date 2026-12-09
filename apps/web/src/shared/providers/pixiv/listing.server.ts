@@ -11,6 +11,7 @@ import type { Page } from "#/shared/providers/paging.server";
 
 import { FIRST_PAGE } from "./api.ts";
 
+/** @hime5 web.providers.pixiv.listing.paged */
 export type Paged = Readonly<{ nextUrl: string | null }>;
 
 type Listing<Body extends Paged, Item> = Readonly<{

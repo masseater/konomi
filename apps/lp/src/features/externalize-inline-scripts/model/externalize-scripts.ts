@@ -2,12 +2,16 @@ import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effec
 import { Hex } from "effect/encoding";
 import { parse } from "node-html-parser";
 
+/** @hime5 lp.externalize-inline-scripts.externalize-scripts.script */
 type Script = Readonly<{ src: string; code: string }>;
 
+/** @hime5 lp.externalize-inline-scripts.externalize-scripts.script-dir */
 export const SCRIPT_DIR = "assets";
 
+/** @hime5 lp.externalize-inline-scripts.externalize-scripts.hash-length */
 const HASH_LENGTH = 16;
 
+/** @hime5 lp.externalize-inline-scripts.externalize-scripts.start */
 const START = 0;
 
 const taggedError = Schema.TaggedError;
@@ -17,6 +21,7 @@ class InlineStyle extends taggedError<InlineStyle, { readonly brand: unique symb
   { file: Schema.String, reason: Schema.String },
 ) {}
 
+/** @hime5 lp.externalize-inline-scripts.externalize-scripts.inline-style-reason */
 const INLINE_STYLE_REASON =
   "CSP の style-src 'self' が inline のスタイルを止める。スタイルは CSS ファイルから読む";
 

@@ -1,7 +1,9 @@
 import { Array as Arr, Equivalence, Option, String as Str, pipe } from "effect";
 
+/** @hime5 web.providers.netflix.dates.order */
 type Order = Readonly<{ year: number; month: number; day: number }>;
 
+/** @hime5 web.providers.netflix.dates.calendar-day */
 type CalendarDay = Readonly<{ year: number; month: number; day: number }>;
 
 const ORDERS: readonly Order[] = [
@@ -10,11 +12,17 @@ const ORDERS: readonly Order[] = [
   { year: 2, month: 1, day: 0 },
 ];
 
+/** @hime5 web.providers.netflix.dates.full-year-digits */
 const FULL_YEAR_DIGITS = 4;
+/** @hime5 web.providers.netflix.dates.short-year-digits */
 const SHORT_YEAR_DIGITS = 2;
+/** @hime5 web.providers.netflix.dates.century */
 const CENTURY = 2000;
+/** @hime5 web.providers.netflix.dates.first */
 const FIRST = 1;
+/** @hime5 web.providers.netflix.dates.last-month */
 const LAST_MONTH = 12;
+/** @hime5 web.providers.netflix.dates.date-parts */
 const DATE_PARTS = 3;
 
 const yearOf = (token: string): Option.Option<number> =>

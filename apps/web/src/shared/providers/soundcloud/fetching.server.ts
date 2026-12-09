@@ -12,6 +12,7 @@ import { urlWith } from "#/shared/providers/url-with";
 
 import { API, FIELD, LIMIT } from "./api.ts";
 
+/** @hime5 web.providers.soundcloud.fetching.session */
 export type Session = Readonly<{
   headers: Readonly<Record<string, string>>;
   clientId: string;

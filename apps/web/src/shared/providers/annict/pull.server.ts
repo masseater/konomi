@@ -12,8 +12,10 @@ import { API, FIELD } from "./api.ts";
 import { EntriesResponse, Query, RecordsResponse } from "./schemas.ts";
 import { entryObservationsOf, recordObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.annict.pull.start */
 const START = "";
 
+/** @hime5 web.providers.annict.pull.records */
 const RECORDS = `query ($after: String) {
   viewer {
     records(first: 50, after: $after, orderBy: { field: CREATED_AT, direction: DESC }) {
@@ -23,6 +25,7 @@ const RECORDS = `query ($after: String) {
   }
 }`;
 
+/** @hime5 web.providers.annict.pull.entries */
 const ENTRIES = `query ($after: String) {
   viewer {
     libraryEntries(first: 50, after: $after, states: [WATCHING, WATCHED]) {

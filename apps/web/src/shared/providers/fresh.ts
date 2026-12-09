@@ -1,7 +1,10 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+/** @hime5 web.providers.fresh.match-run */
 const MATCH_RUN = 3;
+/** @hime5 web.providers.fresh.start */
 const START = 0;
+/** @hime5 web.providers.fresh.last */
 const LAST = 1;
 
 const alignsAt =

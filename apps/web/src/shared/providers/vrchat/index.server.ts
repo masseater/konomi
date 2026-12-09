@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullVrchat } from "./pull.server.ts";
 
 export const vrchat: Provider = {
-  id: "vrchat",
+  id: PROVIDER_ID.vrchat,
   name: "VRChat",
   methods: [
     {

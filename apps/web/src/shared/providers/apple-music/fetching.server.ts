@@ -13,6 +13,7 @@ import { signDeveloperToken } from "./developer-token.server.ts";
 import { Songs, Storefronts } from "./schemas.ts";
 import type { AppleSong } from "./schemas.ts";
 
+/** @hime5 web.providers.apple-music.fetching.api-origin */
 const API_ORIGIN = new URL(API).origin;
 
 export const headersOf = (credential: Credential): Effect.Effect<Headers, ProviderError> =>

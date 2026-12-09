@@ -1,19 +1,22 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { observationsOf } from "#/shared/providers/observe";
 import type { Observation, SubjectInput } from "#/shared/signal";
 
+/** @hime5 web.providers.library-observations.library-entry */
 type LibraryEntry = Readonly<{
   subject: SubjectInput;
   collectedAtMs: number;
   lastPlayedAtMs: Option.Option<number>;
 }>;
 
-const consumedOf = observationsOf("consumed")(({ subject, lastPlayedAtMs }: LibraryEntry) =>
-  pipe(
-    lastPlayedAtMs,
-    Option.map((occurredAtMs) => ({ occurredAtMs, subject })),
-  ),
+const consumedOf = observationsOf(SIGNAL_KIND.consumed)(
+  ({ subject, lastPlayedAtMs }: LibraryEntry) =>
+    pipe(
+      lastPlayedAtMs,
+      Option.map((occurredAtMs) => ({ occurredAtMs, subject })),
+    ),
 );
 
 const observationsAround = (entry: LibraryEntry): readonly Observation[] =>

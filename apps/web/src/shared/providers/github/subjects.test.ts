@@ -2,8 +2,11 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { starObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.github.subjects-test.repo-id */
 const REPO_ID = 1;
+/** @hime5 web.providers.github.subjects-test.owner-id */
 const OWNER_ID = 2;
+/** @hime5 web.providers.github.subjects-test.fetched-at */
 const FETCHED_AT = 0;
 
 describe("starObservationsOf", () => {

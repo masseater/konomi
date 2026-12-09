@@ -8,6 +8,7 @@ import { API, LIMIT } from "./api.ts";
 import { Pins } from "./schemas.ts";
 import { pinObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.pinterest.pull.first */
 const FIRST = `${API}/pins?page_size=${LIMIT}`;
 
 const pins = listingOf({

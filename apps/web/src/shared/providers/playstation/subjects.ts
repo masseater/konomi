@@ -1,12 +1,14 @@
 import { Option } from "effect";
 import type { UserPlayedGamesResponse } from "psn-api";
 
+import { PROVIDER_ID, SUBJECT_TYPE } from "#/shared/config";
 import { libraryObservationsOf } from "#/shared/providers/library-observations";
 import { epochOr } from "#/shared/providers/observe";
 import type { SubjectInput } from "#/shared/signal";
 
 import { STORE } from "./api.ts";
 
+/** @hime5 web.providers.playstation.subjects.played-game */
 export type PlayedGame = Readonly<
   Pick<
     UserPlayedGamesResponse["titles"][number],
@@ -17,9 +19,9 @@ export type PlayedGame = Readonly<
 >;
 
 const gameOf = (game: PlayedGame): SubjectInput => ({
-  provider: "playstation",
+  provider: PROVIDER_ID.playstation,
   externalId: String(game.concept.id),
-  type: "game",
+  type: SUBJECT_TYPE.game,
   title: game.localizedName,
   url: `${STORE}/concept/${game.concept.id}`,
   credits: [],

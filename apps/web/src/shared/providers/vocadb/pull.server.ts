@@ -11,7 +11,9 @@ import { API, FIELD, LIMIT } from "./api.ts";
 import { RatedSongs, Users } from "./schemas.ts";
 import { ratedObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.vocadb.pull.first */
 const FIRST = 0;
+/** @hime5 web.providers.vocadb.pull.headers */
 const HEADERS = { Accept: "application/json" } as const;
 
 const userIdOf = (name: string): Effect.Effect<number, ProviderError> =>

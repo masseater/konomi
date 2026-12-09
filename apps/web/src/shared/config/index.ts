@@ -8,5 +8,13 @@ export {
   noncePolicy,
 } from "./security-headers.ts";
 export type { ProviderId, SignalKind, SubjectType } from "./vocabulary.ts";
-export { EVENT_SIGNAL_KINDS, PROVIDER_IDS, SIGNAL_KINDS, SUBJECT_TYPES } from "./vocabulary.ts";
+export {
+  EVENT_SIGNAL_KINDS,
+  PROVIDER_ID,
+  PROVIDER_IDS,
+  SIGNAL_KIND,
+  SIGNAL_KINDS,
+  SUBJECT_TYPE,
+  SUBJECT_TYPES,
+} from "./vocabulary.ts";
 export { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL } from "./embedding.ts";

@@ -1,11 +1,13 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { epochOr } from "#/shared/providers/observe";
 import type { Observation, SubjectInput } from "#/shared/signal";
 
 import { LIKED, LIKED_RATING, WEB } from "./api.ts";
 import type { LetterboxdEntry } from "./schemas.ts";
 
+/** @hime5 web.providers.letterboxd.subjects.film-slug */
 const FILM_SLUG = /\/film\/(?<slug>[^/]+)\//u;
 
 const slugOf = (link: string): Option.Option<string> =>
@@ -40,6 +42,7 @@ const likedOf = (entry: LetterboxdEntry): boolean =>
     Option.exists((rating) => rating >= LIKED_RATING),
   );
 
+/** @hime5 web.providers.letterboxd.subjects.at */
 type At = (text: string | undefined) => number;
 
 const watchedAtOf = (entry: LetterboxdEntry): string | undefined =>
@@ -53,11 +56,15 @@ const observationsFor =
   ({ entry, at }: Readonly<{ entry: LetterboxdEntry; at: At }>) =>
   (subject: SubjectInput): readonly Observation[] => {
     const watched: Observation = {
-      kind: "consumed",
+      kind: SIGNAL_KIND.consumed,
       subject,
       occurredAtMs: at(watchedAtOf(entry)),
     };
-    const liked: Observation = { kind: "endorsed", subject, occurredAtMs: at(entry.pubDate) };
+    const liked: Observation = {
+      kind: SIGNAL_KIND.endorsed,
+      subject,
+      occurredAtMs: at(entry.pubDate),
+    };
     return Arr.filter([watched, liked], ({ kind }) => kind === "consumed" || likedOf(entry));
   };
 

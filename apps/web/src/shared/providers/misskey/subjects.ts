@@ -1,5 +1,6 @@
 import { Option, pipe } from "effect";
 
+import { PROVIDER_ID, SUBJECT_TYPE } from "#/shared/config";
 import { creatorFrom, withoutRelations } from "#/shared/providers/creator-input";
 import { textOr } from "#/shared/providers/non-blank";
 import { orEmpty, subjectIn } from "#/shared/providers/subject-in";
@@ -15,7 +16,7 @@ const acctOf = ({ username, host }: MisskeyUser): string =>
   );
 
 const accountOf = (origin: string): ((user: MisskeyUser) => CreatorInput) =>
-  creatorFrom({ provider: "misskey" })({
+  creatorFrom({ provider: PROVIDER_ID.misskey })({
     externalId: ({ id }) => `${origin}/users/${id}`,
     title: (user) => textOr(acctOf(user))(user.name),
     url: (user) => `${origin}/@${acctOf(user)}`,
@@ -30,9 +31,9 @@ export const noteOf =
   (origin: string) =>
   (note: MisskeyNote): SubjectInput => {
     const url = `${origin}/notes/${note.id}`;
-    return subjectIn("misskey")({
+    return subjectIn(PROVIDER_ID.misskey)({
       externalId: url,
-      type: "post",
+      type: SUBJECT_TYPE.post,
       text: Option.fromNullishOr(note.text),
       url,
       publishedAt: note.createdAt,

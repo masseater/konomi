@@ -2,8 +2,11 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { listenObservationsOf, lovedObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.listenbrainz.subjects-test.listened-at */
 const LISTENED_AT = 1_771_414_109;
+/** @hime5 web.providers.listenbrainz.subjects-test.loved-at */
 const LOVED_AT = 1_741_972_335;
+/** @hime5 web.providers.listenbrainz.subjects-test.duration-ms */
 const DURATION_MS = 402_390;
 
 describe("listenObservationsOf", () => {

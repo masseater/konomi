@@ -3,6 +3,7 @@ import { Array, Option, pipe } from "effect";
 
 import { SEARCH_INDEX_ORIGIN, SITEMAP_FILE } from "#/shared/config";
 
+/** @hime5 web.routes.robots-txt.body */
 const body = pipe(
   [
     "User-agent: *",
@@ -16,6 +17,7 @@ const body = pipe(
   Array.join("\n"),
 );
 
+/** @hime5 web.routes.robots-txt.route */
 export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {

@@ -7,20 +7,30 @@ import type { ProviderError } from "#/shared/providers/model/provider";
 import { historyVideosOf } from "./history-videos.ts";
 import type { VideoParts } from "./subjects.ts";
 
+/** @hime5 web.providers.youtube.history.origin */
 const ORIGIN = "https://www.youtube.com";
+/** @hime5 web.providers.youtube.history.browse-url */
 const BROWSE_URL = `${ORIGIN}/youtubei/v1/browse?prettyPrint=false`;
+/** @hime5 web.providers.youtube.history.client-name */
 const CLIENT_NAME = "WEB";
+/** @hime5 web.providers.youtube.history.client-id */
 const CLIENT_ID = "1";
+/** @hime5 web.providers.youtube.history.client-version */
 const CLIENT_VERSION = "2.20260708.00.00";
+/** @hime5 web.providers.youtube.history.ms-per-second */
 const MS_PER_SECOND = 1000;
+/** @hime5 web.providers.youtube.history.cookie-separator */
 const COOKIE_SEPARATOR = ";";
+/** @hime5 web.providers.youtube.history.pair-separator */
 const PAIR_SEPARATOR = "=";
+/** @hime5 web.providers.youtube.history.sid-cookies */
 const SID_COOKIES = [
   ["SAPISIDHASH", "SAPISID"],
   ["SAPISID1PHASH", "__Secure-1PAPISID"],
   ["SAPISID3PHASH", "__Secure-3PAPISID"],
 ] as const;
 
+/** @hime5 web.providers.youtube.history.browse-request */
 const BrowseRequest = Schema.Struct({
   context: Schema.Struct({
     client: Schema.Struct({

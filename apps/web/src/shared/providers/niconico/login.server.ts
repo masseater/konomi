@@ -11,12 +11,18 @@ import { ProviderUnavailable } from "#/shared/providers/model/provider-unavailab
 
 import { SESSION_COOKIE, SESSION_FIELD } from "./pull.server.ts";
 
+/** @hime5 web.providers.niconico.login.login-origin */
 const LOGIN_ORIGIN = "https://account.nicovideo.jp";
+/** @hime5 web.providers.niconico.login.login-page */
 const LOGIN_PAGE = `${LOGIN_ORIGIN}/login`;
+/** @hime5 web.providers.niconico.login.mfa-marker */
 const MFA_MARKER = "oneTimePw";
+/** @hime5 web.providers.niconico.login.form-action */
 const FORM_ACTION = /<form[^>]+action="(?<action>[^"]+)"/u;
+/** @hime5 web.providers.niconico.login.device-name */
 const DEVICE_NAME = "konomi";
 
+/** @hime5 web.providers.niconico.login */
 type Login = Readonly<{ mail: string; password: string; totpSecret: Option.Option<string> }>;
 
 const loginOf = (credential: Credential): Effect.Effect<Login, CredentialRejected> =>

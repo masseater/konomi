@@ -9,8 +9,10 @@ import { db } from "#/shared/db/index.server";
 import { credit, signal, subject, subjectTag } from "#/shared/signal/model/signal.table";
 import type { Link, SubjectInfo } from "#/shared/signal/model/taste";
 
+/** @hime5 web.signal.query.creator */
 const creator = alias(subject, "creator");
 
+/** @hime5 web.signal.query.signal-filter */
 export type SignalFilter = Readonly<{
   keyword: Option.Option<string>;
   kinds: Option.Option<readonly SignalKind[]>;
@@ -21,6 +23,7 @@ export type SignalFilter = Readonly<{
   limit: number;
 }>;
 
+/** @hime5 web.signal.query.found-signal */
 export type FoundSignal = Readonly<{
   key: string;
   kind: SignalKind;
@@ -34,6 +37,7 @@ export type FoundSignal = Readonly<{
   tags: readonly string[];
 }>;
 
+/** @hime5 web.signal.query.kind-count */
 export type KindCount = Readonly<{
   provider: ProviderId;
   type: SubjectType;
@@ -92,6 +96,7 @@ const conditionsOf = (filter: SignalFilter): SQL | undefined => {
   return and(...Arr.getSomes([keyword, kinds, types, providers, since, until]));
 };
 
+/** @hime5 web.signal.query.key-match */
 export type KeyMatch = (column: Readonly<SQLWrapper>) => SQL;
 
 export const among =
@@ -99,6 +104,7 @@ export const among =
   (column) =>
     inArray(column, [...keys]);
 
+/** @hime5 web.signal.query.credit-link */
 export type CreditLink = Link & Readonly<{ creator: SubjectInfo }>;
 
 export const relationsOf = (
@@ -132,6 +138,7 @@ export const relationsOf = (
     { concurrency: 1 },
   );
 
+/** @hime5 web.signal.query.ternary */
 const TERNARY = 3;
 
 export const relatedTo: {
@@ -158,6 +165,7 @@ export const relatedTo: {
     ),
 );
 
+/** @hime5 web.signal.query.filtered */
 const FILTERED = {
   id: signal.id,
   key: subject.key,
@@ -185,6 +193,7 @@ export const filteredSignals = (
 
 export type Filtered = WithSubqueryWithSelection<typeof FILTERED, "filtered">;
 
+/** @hime5 web.signal.query.binary */
 const BINARY = 2;
 
 export const overFiltered: {

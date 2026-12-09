@@ -14,6 +14,7 @@ import {
 } from "#/shared/providers/index.server";
 import type { Authorizing } from "#/shared/providers/index.server";
 
+/** @hime5 web.ingest-history.connect.home */
 const HOME = "/";
 
 export const redirectUriOf = (provider: ProviderId): string =>

@@ -3,6 +3,7 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 import type { ProviderId } from "#/shared/config";
 import type { SubjectInput } from "#/shared/signal";
 
+/** @hime5 web.providers.title-subject.titled-work */
 type TitledWork = Readonly<{
   provider: ProviderId;
   title: string;

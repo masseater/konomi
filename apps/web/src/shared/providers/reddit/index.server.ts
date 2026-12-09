@@ -1,3 +1,4 @@
+import { PROVIDER_ID } from "#/shared/config";
 import { grantFor } from "#/shared/providers/grant.server";
 import type { Authorization, Provider } from "#/shared/providers/model/provider";
 import { CLIENT_FIELDS } from "#/shared/providers/oauth.server";
@@ -13,7 +14,7 @@ const AUTHORIZATION: Authorization = {
 };
 
 export const reddit: Provider = {
-  id: "reddit",
+  id: PROVIDER_ID.reddit,
   name: "Reddit",
   methods: [
     {

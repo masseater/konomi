@@ -7,9 +7,13 @@ import { CredentialRejected } from "#/shared/providers/model/credential-rejected
 import type { ProviderError } from "#/shared/providers/model/provider";
 import { ProviderUnavailable } from "#/shared/providers/model/provider-unavailable";
 
+/** @hime5 web.providers.http.ok-min */
 const OK_MIN = 200;
+/** @hime5 web.providers.http.ok-max */
 const OK_MAX = 299;
+/** @hime5 web.providers.http.unauthorized */
 const UNAUTHORIZED = 401;
+/** @hime5 web.providers.http.forbidden */
 const FORBIDDEN = 403;
 
 const failureOf = (url: string, status: number): ProviderError =>
@@ -35,8 +39,10 @@ const okResponse = (
     ),
   );
 
+/** @hime5 web.providers.http.max-redirects */
 const MAX_REDIRECTS = 10;
 
+/** @hime5 web.providers.http.browser */
 export type Browser = Readonly<{
   open: (
     url: string,
@@ -108,8 +114,10 @@ export const browse = <Value, Failure>(
     Effect.provideService(FetchHttpClient.RequestInit, { redirect: "manual" }),
   );
 
+/** @hime5 web.providers.http.headers */
 export type Headers = Readonly<Record<string, string>>;
 
+/** @hime5 web.providers.http.endpoint */
 export type Endpoint = Readonly<{ url: string; headers: Headers }>;
 
 export type Decoded<Body extends Schema.Top, Needs = never> = Effect.Effect<

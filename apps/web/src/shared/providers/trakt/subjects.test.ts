@@ -2,11 +2,17 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { historyObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.trakt.subjects-test.show-id */
 const SHOW_ID = 1;
+/** @hime5 web.providers.trakt.subjects-test.episode-id */
 const EPISODE_ID = 2;
+/** @hime5 web.providers.trakt.subjects-test.season */
 const SEASON = 3;
+/** @hime5 web.providers.trakt.subjects-test.episode */
 const EPISODE = 4;
+/** @hime5 web.providers.trakt.subjects-test.year */
 const YEAR = 2008;
+/** @hime5 web.providers.trakt.subjects-test.fetched-at */
 const FETCHED_AT = 0;
 
 describe("historyObservationsOf", () => {

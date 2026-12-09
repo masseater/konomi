@@ -5,6 +5,7 @@ import { RootDocument } from "#/app/shell/root-document";
 
 import appCss from "#/app/styles.css?url";
 
+/** @hime5 lp.routes.root.route */
 export const Route = createRootRoute({
   head: () => ({
     meta: [

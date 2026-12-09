@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { PROVIDER_ID, SUBJECT_TYPE } from "#/shared/config";
 import { creatorFrom } from "#/shared/providers/creator-input";
 import { textOr } from "#/shared/providers/non-blank";
 import { datedObservationsOf, followedCreatorsAt } from "#/shared/providers/observe";
@@ -11,7 +12,7 @@ import type { CreatorInput, ListingKind, SubjectInput } from "#/shared/signal";
 import type { MastodonAccount, MastodonStatus } from "./schemas.ts";
 
 const accountOf: (account: MastodonAccount) => CreatorInput = creatorFrom({
-  provider: "mastodon",
+  provider: PROVIDER_ID.mastodon,
 })({
   externalId: ({ url }) => url,
   title: ({ acct, display_name: displayName }) => textOr(acct)(displayName),
@@ -25,9 +26,9 @@ const statusOf = (status: MastodonStatus): SubjectInput => {
     Option.fromNullishOr(status.url),
     Option.getOrElse(() => status.uri),
   );
-  return subjectIn("mastodon")({
+  return subjectIn(PROVIDER_ID.mastodon)({
     externalId: status.uri,
-    type: "post",
+    type: SUBJECT_TYPE.post,
     text: pipe(Option.fromNullishOr(status.content), Option.map(plainTextOf)),
     url,
     publishedAt: status.created_at,

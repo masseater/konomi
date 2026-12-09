@@ -6,6 +6,7 @@ import type { ImportFormat, ImportRow } from "#/shared/providers";
 import { PROVIDERS } from "#/shared/providers/index.server";
 import { recordObservations } from "#/shared/signal/index.server";
 
+/** @hime5 web.ingest-history.import.import-request */
 export type ImportRequest = Readonly<{
   provider: ProviderId;
   format: string;

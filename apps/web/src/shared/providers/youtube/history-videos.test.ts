@@ -3,9 +3,12 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { historyVideosOf } from "./history-videos.ts";
 
+/** @hime5 web.providers.youtube.history-videos-test.lockup-seconds */
 const LOCKUP_SECONDS = 201;
+/** @hime5 web.providers.youtube.history-videos-test.renderer-seconds */
 const RENDERER_SECONDS = 600;
 
+/** @hime5 web.providers.youtube.history-videos-test.lockup */
 const lockup = {
   contentId: "abc123",
   contentType: "LOCKUP_CONTENT_TYPE_VIDEO",
@@ -45,6 +48,7 @@ const lockup = {
   },
 };
 
+/** @hime5 web.providers.youtube.history-videos-test.renderer */
 const renderer = {
   videoId: "old456",
   title: { runs: [{ text: "前の形" }] },

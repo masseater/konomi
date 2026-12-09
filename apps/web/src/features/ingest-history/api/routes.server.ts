@@ -18,13 +18,17 @@ import {
 import { statusOf } from "./status.server.ts";
 import { syncAll } from "./sync.server.ts";
 
+/** @hime5 web.ingest-history.routes.unauthorized */
 const UNAUTHORIZED = 401;
+/** @hime5 web.ingest-history.routes.bad-request */
 const BAD_REQUEST = 400;
 
+/** @hime5 web.ingest-history.routes.provider-params */
 const ProviderParams = Schema.toStandardSchemaV1(
   Schema.Struct({ provider: Schema.Literals(PROVIDER_IDS) }),
 );
 
+/** @hime5 web.ingest-history.routes.credential-body */
 const CredentialBody = Schema.toStandardSchemaV1(
   Schema.Struct({
     method: Schema.NonEmptyString,
@@ -32,8 +36,10 @@ const CredentialBody = Schema.toStandardSchemaV1(
   }),
 );
 
+/** @hime5 web.ingest-history.routes.user-token-body */
 const UserTokenBody = Schema.toStandardSchemaV1(Schema.Struct({ token: Schema.NonEmptyString }));
 
+/** @hime5 web.ingest-history.routes.callback-query */
 const CallbackQuery = Schema.toStandardSchemaV1(
   Schema.Struct({
     code: Schema.optional(Schema.String),
@@ -70,6 +76,7 @@ const filledFields = (fields: Readonly<Record<string, string>>): Record<string, 
     Rec.filter((value) => Str.isNonEmpty(value)),
   );
 
+/** @hime5 web.ingest-history.routes.connection-routes */
 export const connectionRoutes = createRouter("/api/connections")
   .onBeforeHandle(({ request, status }) =>
     rejectStranger({ request, reject: () => status(UNAUTHORIZED, "sign in first") }),

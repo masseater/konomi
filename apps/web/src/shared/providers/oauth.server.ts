@@ -15,6 +15,7 @@ import {
 } from "./credential-field.ts";
 import { fetchJson } from "./http.server.ts";
 
+/** @hime5 web.providers.oauth.oauth-field */
 export const OAUTH_FIELD = {
   clientId: "clientId",
   clientSecret: "clientSecret",
@@ -23,15 +24,20 @@ export const OAUTH_FIELD = {
   state: "oauthState",
 } as const;
 
+/** @hime5 web.providers.oauth.client-fields */
 export const CLIENT_FIELDS = [
   { name: OAUTH_FIELD.clientId, label: "Client ID", secret: false, optional: false },
   { name: OAUTH_FIELD.clientSecret, label: "Client Secret", secret: true, optional: false },
 ] as const;
 
+/** @hime5 web.providers.oauth.state-bytes */
 const STATE_BYTES = 16;
+/** @hime5 web.providers.oauth.binary */
 const BINARY = 2;
+/** @hime5 web.providers.oauth.scope-separator */
 export const SCOPE_SEPARATOR = " ";
 
+/** @hime5 web.providers.oauth.token-response */
 const TokenResponse = Schema.Struct({
   access_token: Schema.String,
   refresh_token: Schema.optional(Schema.String),
@@ -45,8 +51,10 @@ const clientOf = (
     client_secret: OAUTH_FIELD.clientSecret,
   });
 
+/** @hime5 web.providers.oauth.three */
 const THREE = 3;
 
+/** @hime5 web.providers.oauth.tokens */
 export type Tokens = Readonly<{ access_token: string; refresh_token?: string | undefined }>;
 
 const tokenFieldsOf = ({
@@ -70,10 +78,13 @@ export const withTokens: {
     pipe(credential, withoutFields(transient), withFields(tokenFieldsOf(tokens))),
 );
 
+/** @hime5 web.providers.oauth.authorizing */
 export type Authorizing = Readonly<{ authorization: Authorization; credential: Credential }>;
 
+/** @hime5 web.providers.oauth.redirecting */
 export type Redirecting = Readonly<{ credential: Credential; redirectUri: string }>;
 
+/** @hime5 web.providers.oauth.grant */
 export type Grant =
   | Readonly<{ kind: "refresh" }>
   | Readonly<{ kind: "code"; code: string; redirectUri: string }>;

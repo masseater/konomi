@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { PROVIDER_ID, SUBJECT_TYPE } from "#/shared/config";
 import { creatorFrom } from "#/shared/providers/creator-input";
 import { durationOf, publishedOf, subjectTypeOf } from "#/shared/providers/subject-fields";
 import { orEmpty, subjectIn } from "#/shared/providers/subject-in";
@@ -8,20 +9,26 @@ import type { CreatorInput, SubjectInput } from "#/shared/signal";
 import { WEB_ORIGIN } from "./api.ts";
 import type { AppleSong } from "./schemas.ts";
 
+/** @hime5 web.providers.apple-music.subjects.full-date-length */
 const FULL_DATE_LENGTH = 10;
+/** @hime5 web.providers.apple-music.subjects.generic-genres */
 const GENERIC_GENRES: ReadonlySet<string> = new Set(["Music", "ミュージック"]);
 
+/** @hime5 web.providers.apple-music.subjects.song */
 export type Song = Readonly<{ song: AppleSong; storefront: string }>;
 
 const artistOf: (artist: Readonly<{ name: string; storefront: string }>) => CreatorInput =
-  creatorFrom({ provider: "apple-music" })({
+  creatorFrom({ provider: PROVIDER_ID.appleMusic })({
     externalId: ({ name }) => `artist:${name}`,
     title: ({ name }) => name,
     url: ({ name, storefront }) =>
       `${WEB_ORIGIN}/${storefront}/search?term=${encodeURIComponent(name)}`,
   });
 
-const typeOf = subjectTypeOf({ "music-videos": "video", "library-music-videos": "video" }, "track");
+const typeOf = subjectTypeOf(
+  { "music-videos": "video", "library-music-videos": "video" },
+  SUBJECT_TYPE.track,
+);
 
 export const catalogIdOf = (song: AppleSong): string =>
   pipe(
@@ -50,7 +57,7 @@ const subjectOf = ({
     Option.map((name) => artistOf({ name, storefront })),
     Option.toArray,
   );
-  return subjectIn("apple-music")({
+  return subjectIn(PROVIDER_ID.appleMusic)({
     externalId,
     type: typeOf(song.type),
     title: attributes.name,

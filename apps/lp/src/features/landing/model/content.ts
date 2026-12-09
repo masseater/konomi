@@ -1,3 +1,4 @@
+/** @hime5 lp.landing.content.hero */
 export const hero = {
   title: "konomi",
   lead: "見た動画・聴いた曲・高評価・フォローを自分の Cloudflare に集め、AI が MCP で読めるようにする。",
@@ -5,6 +6,7 @@ export const hero = {
   href: "https://github.com/masseater/konomi",
 } as const;
 
+/** @hime5 lp.landing.content.features */
 export const features = {
   title: "できること",
   items: [
@@ -23,6 +25,7 @@ export const features = {
   ],
 } as const;
 
+/** @hime5 lp.landing.content.steps */
 export const steps = {
   title: "始め方",
   items: [

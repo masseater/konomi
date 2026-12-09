@@ -5,6 +5,7 @@ import { auth } from "#/shared/auth/index.server";
 const handle = ({ request }: Readonly<{ request: Request }>): Promise<Response> =>
   auth.handler(request);
 
+/** @hime5 web.routes.well-known.route */
 export const Route = createFileRoute("/.well-known/$")({
   server: { handlers: { GET: handle } },
 });

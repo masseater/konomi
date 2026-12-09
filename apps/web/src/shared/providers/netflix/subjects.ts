@@ -6,9 +6,13 @@ import { ACTIVITY_COLUMN, AUTOPLAYED, HISTORY_COLUMN, MIN_WATCHED_SEC } from "./
 import type { ActivityRow, HistoryRow } from "./schemas.ts";
 import { isBlank, textOf, netflixSubjectOf } from "./titles.ts";
 
+/** @hime5 web.providers.netflix.subjects.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+/** @hime5 web.providers.netflix.subjects.seconds-per-hour */
 const SECONDS_PER_HOUR = 3600;
+/** @hime5 web.providers.netflix.subjects.unreadable */
 const UNREADABLE = 0;
+/** @hime5 web.providers.netflix.subjects.clock */
 const CLOCK = /^(?<hours>\d+):(?<minutes>\d+):(?<seconds>\d+)$/u;
 
 const secondsOf = (duration: string): number =>

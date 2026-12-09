@@ -5,7 +5,9 @@ import { urlAdvancing, urlWith } from "#/shared/providers/url-with";
 
 export type Page<Item> = Readonly<{ items: readonly Item[]; next: Option.Option<string> }>;
 
+/** @hime5 web.providers.paging.first-page */
 const FIRST_PAGE = 1;
+/** @hime5 web.providers.paging.backfill-pages */
 export const BACKFILL_PAGES = 20;
 
 export const pagesUpTo =
@@ -38,6 +40,7 @@ export const collectPages = <Item, Env = never>({
     return collected;
   });
 
+/** @hime5 web.providers.paging.numbering */
 export type Numbering = Readonly<{
   param: string;
   limit: number;

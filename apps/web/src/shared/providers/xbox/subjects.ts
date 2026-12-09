@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import { creatorFrom, withoutRelations } from "#/shared/providers/creator-input";
 import type { CreatorInput, Observation } from "#/shared/signal";
 
@@ -45,7 +46,7 @@ export const playedObservationsOf = (titles: readonly XboxTitle[]): readonly Obs
     ),
   );
 
-const friendOf: (person: XboxPerson) => CreatorInput = creatorFrom({ provider: "xbox" })({
+const friendOf: (person: XboxPerson) => CreatorInput = creatorFrom({ provider: PROVIDER_ID.xbox })({
   externalId: ({ xuid }) => `user:${xuid}`,
   title: ({ gamertag }) => gamertag,
   url: ({ gamertag }) => `${WEB}/play/user/${encodeURIComponent(gamertag)}`,

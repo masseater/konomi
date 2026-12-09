@@ -10,8 +10,10 @@ import { API, FIELD, LIMIT, MEDIA_TYPES } from "./api.ts";
 import { MediaListPage, Query } from "./schemas.ts";
 import { entryObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.anilist.pull.first */
 const FIRST = 1;
 
+/** @hime5 web.providers.anilist.pull.media-list */
 const MEDIA_LIST = `query ($user: String, $type: MediaType, $page: Int) {
   Page(page: $page, perPage: ${LIMIT}) {
     mediaList(userName: $user, type: $type, sort: UPDATED_TIME_DESC) {

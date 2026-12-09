@@ -2,9 +2,13 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { ratedObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.vocadb.subjects-test.song-id */
 const SONG_ID = 1_023_163;
+/** @hime5 web.providers.vocadb.subjects-test.artist-id */
 const ARTIST_ID = 161;
+/** @hime5 web.providers.vocadb.subjects-test.length */
 const LENGTH = 222;
+/** @hime5 web.providers.vocadb.subjects-test.fetched-at */
 const FETCHED_AT = 0;
 
 describe("ratedObservationsOf", () => {

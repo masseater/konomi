@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullLastfm } from "./pull.server.ts";
 
 export const lastfm: Provider = {
-  id: "lastfm",
+  id: PROVIDER_ID.lastfm,
   name: "Last.fm",
   methods: [
     {

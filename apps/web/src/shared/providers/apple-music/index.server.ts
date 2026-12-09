@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullAppleMusic } from "./pull.server.ts";
 
 export const appleMusic: Provider = {
-  id: "apple-music",
+  id: PROVIDER_ID.appleMusic,
   name: "Apple Music",
   methods: [
     {

@@ -6,6 +6,7 @@ import { connectionClient } from "#/features/ingest-history";
 
 import { authorizeMusicKit } from "./musickit.ts";
 
+/** @hime5 web.apple-music-connect.connect.token-body */
 const TokenBody = Schema.Struct({ token: Schema.NonEmptyString });
 
 const decodeTokenBody = Schema.decodeUnknownEffect(TokenBody);
@@ -29,4 +30,5 @@ const connectAppleMusic = (): Promise<unknown> =>
     ),
   );
 
+/** @hime5 web.apple-music-connect.connect.connect-apple-music-mutation */
 export const connectAppleMusicMutation = mutationOptions({ mutationFn: connectAppleMusic });

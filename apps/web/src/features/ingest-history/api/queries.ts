@@ -17,6 +17,8 @@ const client = createIsomorphicFn()
   .server(() => serverClient<ConnectionRoutes>(loadConnectionHandle))
   .client(() => browserClient<ConnectionRoutes>());
 
+/** @hime5 web.ingest-history.queries.connection-client */
 export const connectionClient = client();
 
+/** @hime5 web.ingest-history.queries.connection-queries */
 export const connectionQueries = createQueries<ConnectionRoutes>(connectionClient);

@@ -1,5 +1,6 @@
 import { Option } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { collectedFrom, sourceOf } from "#/shared/providers/listing.server";
 import { collectedListsOf, datedObservationsOf } from "#/shared/providers/observe";
 
@@ -29,7 +30,7 @@ export const pullPlaylists = collectedListsOf({
     )(headers),
   observe: ({ snippet }) =>
     datedObservationsOf({
-      kind: "collected",
+      kind: SIGNAL_KIND.collected,
       subjectOf: videoOf,
       occurredAtOf: (item) => item.snippet.publishedAt,
       contextOf: () => Option.some(snippet.title),

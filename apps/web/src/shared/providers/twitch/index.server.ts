@@ -1,3 +1,4 @@
+import { PROVIDER_ID } from "#/shared/config";
 import { grantFor } from "#/shared/providers/grant.server";
 import type { Authorization, Provider } from "#/shared/providers/model/provider";
 import { CLIENT_FIELDS } from "#/shared/providers/oauth.server";
@@ -13,7 +14,7 @@ const AUTHORIZATION: Authorization = {
 };
 
 export const twitch: Provider = {
-  id: "twitch",
+  id: PROVIDER_ID.twitch,
   name: "Twitch",
   methods: [
     {

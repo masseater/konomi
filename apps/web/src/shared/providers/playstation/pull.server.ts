@@ -32,6 +32,7 @@ const playedPage =
       Effect.withSpan("playstation.played-games", { attributes: { offset } }),
     );
 
+/** @hime5 web.providers.playstation.pull.first-offset */
 const FIRST_OFFSET = "0";
 
 export const pullPlaystation = pullOf({

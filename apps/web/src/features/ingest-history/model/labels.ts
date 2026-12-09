@@ -1,5 +1,6 @@
 import type { SignalKind } from "#/shared/config";
 
+/** @hime5 web.ingest-history.labels.status-labels */
 export const STATUS_LABELS = {
   unconnected: "まだつないでいない",
   waiting: "次の取り込みを待っている",

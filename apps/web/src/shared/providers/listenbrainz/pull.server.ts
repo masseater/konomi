@@ -9,6 +9,7 @@ import { API, HEADERS, FIELD, LIMIT, LOVED } from "./api.ts";
 import { Feedback, Listens } from "./schemas.ts";
 import { listenObservationsOf, lovedObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.listenbrainz.pull.offset */
 const OFFSET = "offset";
 
 const fullPageNext =

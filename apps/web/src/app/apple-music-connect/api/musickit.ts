@@ -1,5 +1,6 @@
 import { Effect, Option, Predicate, Schema, pipe } from "effect";
 
+/** @hime5 web.apple-music-connect.musickit.app */
 const APP = { name: "konomi", build: "1" } as const;
 
 const taggedError = Schema.TaggedError;
@@ -11,6 +12,7 @@ export class MusicKitFailed extends taggedError<
 
 const failed = (message: string) => (): MusicKitFailed => MusicKitFailed.make({ message });
 
+/** @hime5 web.apple-music-connect.musickit.invocation */
 type Invocation = Readonly<{ target: unknown; name: string; args: readonly unknown[] }>;
 
 const invocationOf = ({ target, name, args }: Invocation): Option.Option<() => Promise<unknown>> =>

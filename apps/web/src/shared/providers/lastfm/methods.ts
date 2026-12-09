@@ -10,8 +10,10 @@ import { API, FIELD, LIMIT } from "./api.ts";
 import type { LastfmTrack, LastfmTrackPage } from "./schemas.ts";
 import { tracksOf } from "./subjects.ts";
 
+/** @hime5 web.providers.lastfm.methods.next-page */
 const NEXT_PAGE = 1;
 
+/** @hime5 web.providers.lastfm.methods.account */
 export type Account = Readonly<{ user: string; apiKey: string }>;
 
 export const accountOf = (

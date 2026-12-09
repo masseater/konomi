@@ -25,6 +25,7 @@ const listeningOf = ({
     return { headers, storefront: yield* storefrontOf(headers)(storefront), fetchedAt };
   });
 
+/** @hime5 web.providers.apple-music.pull.cursor-state */
 const cursorState = cursorStateOf(Cursor)({});
 
 export const pullAppleMusic = pullOf({

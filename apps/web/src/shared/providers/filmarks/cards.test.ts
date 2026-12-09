@@ -4,14 +4,18 @@ import { describe, expect, it } from "vite-plus/test";
 import { clipCardsOf, markCardsOf } from "./cards.ts";
 import { clipObservationOf, markObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.filmarks.cards-test.fetched-at */
 const FETCHED_AT = 0;
+/** @hime5 web.providers.filmarks.cards-test.rated */
 const RATED = 4.3;
 
 const markCard = ({ path, title, kind, score }: Readonly<Record<string, string>>): string =>
   `<div class="c-content-card"><div class="c-content-card__left"><h3 class="c-content-card__title"><a href="${path}#mark-1">${title}<span>(2026年製作の${kind})</span></a></h3><div class="c-rating"><div class="c-rating__star"></div><div class="c-rating__score">${score}</div></div></div></div>`;
 
+/** @hime5 web.providers.filmarks.cards-test.marks */
 const MARKS = `<div class="p-contents-list">${markCard({ path: "/movies/128602", title: "さとこはいつも", kind: "映画", score: "4.3" })}${markCard({ path: "/dramas/17443/23444", title: "ガス人間", kind: "ドラマ", score: "-" })}</div><a rel="next" href="/users/someone?page=2">2</a>`;
 
+/** @hime5 web.providers.filmarks.cards-test.clips */
 const CLIPS = `<div class="c-content-item"><h3 class="c-content-item__title"><a href="/movies/131345">サタデー・ナイト・シアター</a></h3></div>`;
 
 describe("markCardsOf", () => {

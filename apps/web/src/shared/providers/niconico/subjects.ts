@@ -1,20 +1,24 @@
 import { Array as Arr, Match, Option, pipe } from "effect";
 
+import { PROVIDER_ID, SUBJECT_TYPE } from "#/shared/config";
 import { creatorFrom, linkedBy } from "#/shared/providers/creator-input";
 import { videoIn } from "#/shared/providers/subject-in";
 import type { CreatorInput, SubjectInput } from "#/shared/signal";
 
 import type { VideoEntry } from "./schemas.ts";
 
+/** @hime5 web.providers.niconico.subjects.watch-url */
 const WATCH_URL = "https://www.nicovideo.jp/watch/";
+/** @hime5 web.providers.niconico.subjects.user-url */
 const USER_URL = "https://www.nicovideo.jp/user/";
+/** @hime5 web.providers.niconico.subjects.channel-url */
 const CHANNEL_URL = "https://ch.nicovideo.jp/";
 
-export const personOf = creatorFrom({ provider: "niconico" })(
+export const personOf = creatorFrom({ provider: PROVIDER_ID.niconico })(
   linkedBy({ idPrefix: "", urlBase: USER_URL }),
 );
 
-const channelOf = creatorFrom({ provider: "niconico", type: "channel" })(
+const channelOf = creatorFrom({ provider: PROVIDER_ID.niconico, type: SUBJECT_TYPE.channel })(
   linkedBy({ idPrefix: "", urlBase: CHANNEL_URL }),
 );
 
@@ -45,7 +49,7 @@ const ownerOf = ({ video }: VideoEntry): readonly CreatorInput[] => {
   );
 };
 
-const nicoVideoOf = videoIn({ provider: "niconico", watchUrl: WATCH_URL });
+const nicoVideoOf = videoIn({ provider: PROVIDER_ID.niconico, watchUrl: WATCH_URL });
 
 export const videoSubjectOf = (entry: VideoEntry): SubjectInput =>
   nicoVideoOf({

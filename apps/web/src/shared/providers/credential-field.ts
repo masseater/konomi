@@ -11,8 +11,19 @@ import {
 import type { Credential } from "#/shared/connection";
 import { CredentialRejected } from "#/shared/providers/model/credential-rejected";
 
+/** @hime5 web.providers.credential-field.name */
+export const CREDENTIAL_FIELD = {
+  user: "user",
+  token: "token",
+  instance: "instance",
+  accessToken: "accessToken",
+  clientId: "clientId",
+} as const;
+
+/** @hime5 web.providers.credential-field.binary */
 const BINARY = 2;
 
+/** @hime5 web.providers.credential-field.ternary */
 const TERNARY = 3;
 
 export const fieldOf: {
@@ -81,6 +92,7 @@ export const requiredAs: {
     requireFields(credential, names).pipe(Effect.map(build)),
 );
 
+/** @hime5 web.providers.credential-field.user-client-fields */
 export type UserClientFields = Readonly<{ user: string; clientId: string }>;
 
 export const userClientOf: {
@@ -103,6 +115,7 @@ export const userClientOf: {
     })),
 );
 
+/** @hime5 web.providers.credential-field.fields */
 export type Fields = Readonly<Record<string, string>>;
 
 export const withFields: {

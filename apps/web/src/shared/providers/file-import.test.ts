@@ -4,6 +4,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { fileFormat } from "./file-import.server.ts";
 
+/** @hime5 web.providers.file-import-test.format */
 const format = fileFormat({
   id: "sample",
   file: "sample.csv",

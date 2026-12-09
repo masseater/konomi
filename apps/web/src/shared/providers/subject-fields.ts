@@ -3,8 +3,10 @@ import { Function as Fn, Option, Record as Rec, pipe } from "effect";
 import type { SubjectType } from "#/shared/config";
 import { parsedEpoch } from "#/shared/providers/epoch";
 
+/** @hime5 web.providers.subject-fields.units-per-second */
 const UNITS_PER_SECOND = { seconds: 1, millis: 1000 } as const;
 
+/** @hime5 web.providers.subject-fields.binary */
 const BINARY = 2;
 
 export type DurationUnit = keyof typeof UNITS_PER_SECOND;
@@ -29,6 +31,7 @@ export const publishedOf = (date: Option.Option<string>): Readonly<{ publishedAt
     Option.getOrElse(() => ({})),
   );
 
+/** @hime5 web.providers.subject-fields.arity */
 const ARITY = 3;
 
 export const subjectTypeOf: {

@@ -2,10 +2,15 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { entryObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.anilist.subjects-test.media-id */
 const MEDIA_ID = 54_705;
+/** @hime5 web.providers.anilist.subjects-test.season-year */
 const SEASON_YEAR = 2013;
+/** @hime5 web.providers.anilist.subjects-test.fetched-at */
 const FETCHED_AT = 0;
+/** @hime5 web.providers.anilist.subjects-test.score */
 const SCORE = 100;
+/** @hime5 web.providers.anilist.subjects-test.updated-at */
 const UPDATED_AT = 1_451_297_470;
 
 describe("entryObservationsOf", () => {

@@ -7,8 +7,11 @@ import { CredentialRejected } from "#/shared/providers/model/credential-rejected
 
 import { FIELD } from "./api.ts";
 
+/** @hime5 web.providers.apple-music.developer-token.algorithm */
 const ALGORITHM = "ES256";
+/** @hime5 web.providers.apple-music.developer-token.token-ttl-seconds */
 const TOKEN_TTL_SECONDS = 43_200;
+/** @hime5 web.providers.apple-music.developer-token.ms-per-second */
 const MS_PER_SECOND = 1000;
 
 export const signDeveloperToken = (

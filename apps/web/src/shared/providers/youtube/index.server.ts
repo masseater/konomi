@@ -1,3 +1,4 @@
+import { PROVIDER_ID } from "#/shared/config";
 import { grantFor } from "#/shared/providers/grant.server";
 import type { Authorization, Provider } from "#/shared/providers/model/provider";
 import { CLIENT_FIELDS } from "#/shared/providers/oauth.server";
@@ -5,6 +6,7 @@ import { CLIENT_FIELDS } from "#/shared/providers/oauth.server";
 import { HISTORY_FIELD } from "./api.ts";
 import { pullYoutube } from "./pull.server.ts";
 
+/** @hime5 web.providers.youtube.google-oauth-origin */
 const GOOGLE_OAUTH_ORIGIN = "https://oauth2.googleapis.com";
 
 const AUTHORIZATION: Authorization = {
@@ -15,7 +17,7 @@ const AUTHORIZATION: Authorization = {
 };
 
 export const youtube: Provider = {
-  id: "youtube",
+  id: PROVIDER_ID.youtube,
   name: "YouTube",
   methods: [
     {

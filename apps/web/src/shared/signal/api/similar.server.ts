@@ -8,9 +8,12 @@ import { signal, subject } from "#/shared/signal/model/signal.table";
 
 import { EmbeddingFailed, embedTexts, vectorIdOf } from "./embedding.server.ts";
 
+/** @hime5 web.signal.similar.self */
 const SELF = 1;
+/** @hime5 web.signal.similar.no-signals */
 const NO_SIGNALS = 0;
 
+/** @hime5 web.signal.similar.similar-subject */
 export type SimilarSubject = Readonly<{
   key: string;
   title: string;
@@ -20,6 +23,7 @@ export type SimilarSubject = Readonly<{
   signals: number;
 }>;
 
+/** @hime5 web.signal.similar.similar-query */
 export type SimilarQuery =
   | Readonly<{ by: "text"; text: string; limit: number }>
   | Readonly<{ by: "subject"; subjectKey: string; limit: number }>;
@@ -30,6 +34,7 @@ const keysOf = (rows: readonly Readonly<{ key: string }>[]): string[] =>
     Arr.map(({ key }) => key),
   );
 
+/** @hime5 web.signal.similar.neighbor */
 type Neighbor = Readonly<{ id: string; score: number }>;
 
 const vectorize = (
@@ -40,6 +45,7 @@ const vectorize = (
     catch: (cause) => EmbeddingFailed.make({ message: String(cause) }),
   }).pipe(Effect.map(({ matches }) => matches));
 
+/** @hime5 web.signal.similar.subject-row */
 type SubjectRow = Omit<SimilarSubject, "score" | "signals"> & Readonly<{ vectorId: string | null }>;
 
 const subjectsOf = (ids: readonly string[]): Effect.Effect<readonly SubjectRow[]> =>

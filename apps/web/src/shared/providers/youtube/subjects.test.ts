@@ -3,7 +3,9 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { clockSecondsOf, videoOf } from "./subjects.ts";
 
+/** @hime5 web.providers.youtube.subjects-test.hour-minute-second */
 const HOUR_MINUTE_SECOND = 3723;
+/** @hime5 web.providers.youtube.subjects-test.four-five */
 const FOUR_FIVE = 245;
 
 describe("durations", () => {

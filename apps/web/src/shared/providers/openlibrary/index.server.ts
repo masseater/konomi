@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullOpenlibrary } from "./pull.server.ts";
 
 export const openlibrary: Provider = {
-  id: "openlibrary",
+  id: PROVIDER_ID.openlibrary,
   name: "Open Library",
   methods: [
     {

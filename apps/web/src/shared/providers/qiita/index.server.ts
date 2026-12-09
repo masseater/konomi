@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullQiita } from "./pull.server.ts";
 
 export const qiita: Provider = {
-  id: "qiita",
+  id: PROVIDER_ID.qiita,
   name: "Qiita",
   methods: [
     {

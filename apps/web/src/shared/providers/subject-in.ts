@@ -1,5 +1,6 @@
 import { Match, Option, pipe } from "effect";
 
+import { SUBJECT_TYPE } from "#/shared/config";
 import { postTitleOf } from "#/shared/providers/post-title";
 import { durationOf, publishedOf } from "#/shared/providers/subject-fields";
 import type { CreatorInput, SubjectInput } from "#/shared/signal";
@@ -38,10 +39,12 @@ export const orEmpty = <Item>(items: readonly Item[] | null | undefined): readon
     Option.getOrElse((): readonly Item[] => []),
   );
 
-export const seriesOrBook = (anime: boolean): "series" | "book" =>
+export const seriesOrBook = (
+  anime: boolean,
+): typeof SUBJECT_TYPE.series | typeof SUBJECT_TYPE.book =>
   Match.value(anime).pipe(
-    Match.when(true, () => "series" as const),
-    Match.orElse(() => "book" as const),
+    Match.when(true, () => SUBJECT_TYPE.series),
+    Match.orElse(() => SUBJECT_TYPE.book),
   );
 
 export const videoIn =
@@ -61,7 +64,7 @@ export const videoIn =
   }>): SubjectInput =>
     subjectIn(provider)({
       externalId: id,
-      type: "video",
+      type: SUBJECT_TYPE.video,
       url: `${watchUrl}${id}`,
       ...durationOf(durationSec, "seconds"),
       ...publishedOf(publishedAt),

@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullLetterboxd } from "./pull.server.ts";
 
 export const letterboxd: Provider = {
-  id: "letterboxd",
+  id: PROVIDER_ID.letterboxd,
   name: "Letterboxd",
   methods: [
     {

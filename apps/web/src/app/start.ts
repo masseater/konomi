@@ -18,6 +18,7 @@ import {
   noncePolicy,
 } from "#/shared/config";
 
+/** @hime5 web.start.nonce-bytes */
 const NONCE_BYTES = 16;
 
 const pageHeadersOf = (pathname: string, nonce: string): Readonly<Record<string, string>> =>
@@ -29,11 +30,13 @@ const pageHeadersOf = (pathname: string, nonce: string): Readonly<Record<string,
     Match.orElse(() => ({ "Content-Security-Policy": noncePolicy(nonce) })),
   );
 
+/** @hime5 web.start.robots-headers */
 const robotsHeaders: Readonly<Record<string, string>> = Option.match(SEARCH_INDEX_ORIGIN, {
   onNone: () => ({ "X-Robots-Tag": "noindex" }),
   onSome: () => ({}),
 });
 
+/** @hime5 web.start.response-headers */
 const responseHeaders = createMiddleware().server(({ next, request }) =>
   run(
     Effect.gen(function* secure() {
@@ -54,6 +57,7 @@ const responseHeaders = createMiddleware().server(({ next, request }) =>
   ),
 );
 
+/** @hime5 web.start.start-instance */
 export const startInstance = createStart(() => ({
   requestMiddleware: [requestSpan, responseHeaders],
   functionMiddleware: [serverFnSpan],

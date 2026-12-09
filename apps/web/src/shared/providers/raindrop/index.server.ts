@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullRaindrop } from "./pull.server.ts";
 
 export const raindrop: Provider = {
-  id: "raindrop",
+  id: PROVIDER_ID.raindrop,
   name: "Raindrop.io",
   methods: [
     {

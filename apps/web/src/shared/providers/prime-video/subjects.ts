@@ -1,5 +1,6 @@
 import { Array as Arr, Match, Option, String as Str, pipe } from "effect";
 
+import { PROVIDER_ID, SIGNAL_KIND } from "#/shared/config";
 import { parsedEpoch } from "#/shared/providers/epoch";
 import { cellOf } from "#/shared/providers/export-cell";
 import { observationsOf } from "#/shared/providers/observe";
@@ -8,15 +9,24 @@ import { splitTitleSubjectOf } from "#/shared/providers/title-subject";
 import { MIN_WATCHED_SEC, NOT_VIEWING, STORE_SEARCH, VIEWING_COLUMN } from "./api.ts";
 import type { HourlyViewingRow, SessionViewingRow, ViewingRow } from "./schemas.ts";
 
+/** @hime5 web.providers.prime-video.subjects.ms-per-second */
 const MS_PER_SECOND = 1000;
+/** @hime5 web.providers.prime-video.subjects.season */
 const SEASON = /^(?:season|staffel|saison|temporada|シーズン)\s*\d+|^第\s*\d+\s*(?:期|シーズン)/iu;
+/** @hime5 web.providers.prime-video.subjects.separator */
 const SEPARATOR = /\s*[:：]\s*|\s+-\s+/u;
+/** @hime5 web.providers.prime-video.subjects.utc-suffix */
 const UTC_SUFFIX = /\s*UTC$/iu;
+/** @hime5 web.providers.prime-video.subjects.zoned */
 const ZONED = /(?:Z|[+-]\d{2}:?\d{2})$/u;
+/** @hime5 web.providers.prime-video.subjects.playback-hour */
 const PLAYBACK_HOUR =
   /^(?<month>\d{1,2})\/(?<day>\d{1,2})\/(?<year>\d{4})\s+(?<hour>\d{1,2}):(?<minute>\d{2}):(?<second>\d{2})$/u;
+/** @hime5 web.providers.prime-video.subjects.first-month */
 const FIRST_MONTH = 1;
+/** @hime5 web.providers.prime-video.subjects.unmetered */
 const UNMETERED = 0;
+/** @hime5 web.providers.prime-video.subjects.series-name-parts */
 const SERIES_NAME_PARTS = 1;
 
 const zonedOf = (iso: string): string =>
@@ -110,7 +120,7 @@ const searchUrlOf = (query: string): string =>
   `${STORE_SEARCH}?k=${encodeURIComponent(query)}&i=instant-video`;
 
 const titleSubjectOf = splitTitleSubjectOf({
-  provider: "prime-video",
+  provider: PROVIDER_ID.primeVideo,
   separator: SEPARATOR,
   isSeries: (parts) =>
     pipe(
@@ -120,7 +130,7 @@ const titleSubjectOf = splitTitleSubjectOf({
   searchUrlOf,
 });
 
-export const viewingObservationsOf = observationsOf("consumed")((row: ViewingRow) =>
+export const viewingObservationsOf = observationsOf(SIGNAL_KIND.consumed)((row: ViewingRow) =>
   Option.all({
     title: cellOf(row[VIEWING_COLUMN.title]),
     occurredAtMs: startedAtOf(row),

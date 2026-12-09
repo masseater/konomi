@@ -1,8 +1,10 @@
 import { Effect, Match, Option, Schema, pipe } from "effect";
 
+/** @hime5 web.providers.cursor-state.state-schema */
 export type StateSchema = Schema.Top &
   Readonly<{ DecodingServices: never; EncodingServices: never }>;
 
+/** @hime5 web.providers.cursor-state.never */
 const NEVER = 0;
 
 export const cursorStateOf =

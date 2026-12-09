@@ -1,5 +1,6 @@
 import { Clock, Effect, Match, Option, pipe } from "effect";
 
+import { SYNC_STATUS } from "#/shared/connection";
 import type { Connection, Credential } from "#/shared/connection";
 import {
   listConnections,
@@ -50,7 +51,7 @@ const pullFor = (connection: Connection): Effect.Effect<Pulled, ProviderError> =
   });
 
 const failed =
-  (status: "rejected" | "failed") =>
+  (status: typeof SYNC_STATUS.rejected | typeof SYNC_STATUS.failed) =>
   ({ message }: Readonly<{ message: string }>): Effect.Effect<SyncOutcome> =>
     Effect.succeed({ status, failure: message });
 
@@ -66,7 +67,7 @@ const syncConnection = (connection: Connection): Effect.Effect<void> =>
       Effect.annotateLogs({ observations: pulled.observations.length }),
     );
     const outcome: SyncOutcome = {
-      status: "synced",
+      status: SYNC_STATUS.synced,
       atMs: yield* Clock.currentTimeMillis,
       cursor: pulled.cursor,
     };
@@ -74,8 +75,8 @@ const syncConnection = (connection: Connection): Effect.Effect<void> =>
   }).pipe(
     Effect.tapError((cause) => Effect.logWarning("provider sync failed", cause)),
     Effect.catchTags({
-      CredentialRejected: failed("rejected"),
-      ProviderUnavailable: failed("failed"),
+      CredentialRejected: failed(SYNC_STATUS.rejected),
+      ProviderUnavailable: failed(SYNC_STATUS.failed),
     }),
     Effect.flatMap((outcome) => recordOutcome({ provider: connection.provider, outcome })),
     Effect.annotateLogs({ provider: connection.provider }),

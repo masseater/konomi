@@ -5,7 +5,9 @@ import { Function as Fn } from "effect";
 import type { ToolError } from "./tool-error.ts";
 import { runTool } from "./tool-result.server.ts";
 
+/** @hime5 web.serve-mcp.tool-registry.binary */
 const BINARY = 2;
+/** @hime5 web.serve-mcp.tool-registry.annotations */
 const ANNOTATIONS = {
   read: { readOnlyHint: true, openWorldHint: false },
   write: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },

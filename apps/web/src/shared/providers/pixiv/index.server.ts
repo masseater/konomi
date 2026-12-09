@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullPixiv } from "./pull.server.ts";
 
 export const pixiv: Provider = {
-  id: "pixiv",
+  id: PROVIDER_ID.pixiv,
   name: "pixiv",
   methods: [
     {

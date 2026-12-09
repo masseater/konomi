@@ -1,17 +1,20 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import { parsedEpoch } from "#/shared/providers/epoch";
 import { listEntriesOf } from "#/shared/providers/observe";
 import { orEmpty, seriesOrBook, subjectIn } from "#/shared/providers/subject-in";
 import type { Observation, SubjectInput } from "#/shared/signal";
 
-import { WEB } from "./api.ts";
+import { LIST, WEB } from "./api.ts";
 import type { LISTS } from "./api.ts";
 import type { MalEntry } from "./schemas.ts";
 
 export type MalList = (typeof LISTS)[number];
 
+/** @hime5 web.providers.myanimelist.subjects.liked-score */
 const LIKED_SCORE = 8;
+/** @hime5 web.providers.myanimelist.subjects.status-label */
 const STATUS_LABEL: Readonly<Record<string, string>> = {
   watching: "見てる",
   reading: "読んでる",
@@ -25,9 +28,9 @@ const STATUS_LABEL: Readonly<Record<string, string>> = {
 const entryOf =
   (list: MalList) =>
   ({ node }: MalEntry): SubjectInput =>
-    subjectIn("myanimelist")({
+    subjectIn(PROVIDER_ID.myanimelist)({
       externalId: `${list}:${node.id}`,
-      type: seriesOrBook(list === "anime"),
+      type: seriesOrBook(list === LIST.anime),
       title: node.title,
       url: `${WEB}/${list}/${node.id}`,
       tags: [

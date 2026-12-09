@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { favoriteObservationsOf, friendObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.vrchat.subjects-test.fetched-at */
 const FETCHED_AT = 1_792_972_800_000;
 
 describe("favoriteObservationsOf", () => {

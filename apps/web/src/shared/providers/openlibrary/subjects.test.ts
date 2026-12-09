@@ -2,7 +2,9 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { shelfObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.openlibrary.subjects-test.fetched-at */
 const FETCHED_AT = 0;
+/** @hime5 web.providers.openlibrary.subjects-test.year */
 const YEAR = 2008;
 
 describe("shelfObservationsOf", () => {

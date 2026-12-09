@@ -18,8 +18,11 @@ import {
 import type { SearchInput } from "./tool-input.ts";
 import { registerTool } from "./tool-registry.server.ts";
 
+/** @hime5 web.serve-mcp.tools.default-limit */
 const DEFAULT_LIMIT = 30;
+/** @hime5 web.serve-mcp.tools.similar-limit */
 const SIMILAR_LIMIT = 20;
+/** @hime5 web.serve-mcp.tools.profile-method */
 const PROFILE_METHOD =
   "lasting と recent は好みの度合いの占有率で、半減期 1 年と 30 日で古い反応を割り引いて足した。重みは見た・聴いた 1（同じ対象を何度も見ても対数で頭打ち）、高評価 2、保存 3、フォロー 3。投稿者とタグは、紐づく対象の度合いの合計。trend は recent が lasting の 1.5 倍以上で rising、2/3 以下で fading。rising は最近伸びているものの一覧";
 
@@ -41,6 +44,7 @@ const filterOf = (input: FilterInput): Effect.Effect<SignalFilter, ToolError> =>
     })),
   );
 
+/** @hime5 web.serve-mcp.tools.profile */
 type Profile = Readonly<{
   method: string;
   counts: readonly KindCount[];

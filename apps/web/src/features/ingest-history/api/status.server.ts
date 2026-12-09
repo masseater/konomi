@@ -23,6 +23,7 @@ const ALL_SIGNALS: SignalFilter = {
 
 export type ImportView = Omit<ImportFormat, "observe">;
 
+/** @hime5 web.ingest-history.status.provider-state */
 export type ProviderState = Readonly<{
   provider: ProviderId;
   name: string;
@@ -46,6 +47,7 @@ const connectionOf = (found: Option.Option<ConnectionView>): ProviderState["conn
     }),
   });
 
+/** @hime5 web.ingest-history.status.none */
 const NONE = 0;
 
 const importViewOf = ({ id, label, howTo, fields }: ImportFormat): ImportView => ({
@@ -93,6 +95,7 @@ const stateOf =
     totals: totalsOf(counts, id),
   });
 
+/** @hime5 web.ingest-history.status.status-of */
 export const statusOf = Effect.all(
   {
     connections: listConnectionViews,

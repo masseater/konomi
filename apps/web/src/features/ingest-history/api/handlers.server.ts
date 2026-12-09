@@ -8,7 +8,9 @@ import { finishAuthorization, startAuthorization } from "./connect.server.ts";
 import { importRows } from "./import.server.ts";
 import type { ImportRequest } from "./import.server.ts";
 
+/** @hime5 web.ingest-history.handlers.bad-request */
 const BAD_REQUEST = 400;
+/** @hime5 web.ingest-history.handlers.found */
 const FOUND = 302;
 
 const redirectTo = (
@@ -21,6 +23,7 @@ const redirectTo = (
     }),
   );
 
+/** @hime5 web.ingest-history.handlers.callback */
 export type Callback = Readonly<{ code?: string | undefined; state?: string | undefined }>;
 
 export const callbackResponse = ({
@@ -56,10 +59,13 @@ export const saveAppleUserTokenResponse = (token: string): Effect.Effect<Respons
     }),
   );
 
+/** @hime5 web.ingest-history.handlers.text */
 const Text = Schema.Record(Schema.String, Schema.String);
 
+/** @hime5 web.ingest-history.handlers.import-rows */
 const ImportRows = Schema.Array(Text).check(Schema.isMaxLength(IMPORT_ROWS_PER_REQUEST));
 
+/** @hime5 web.ingest-history.handlers.import-body */
 export const ImportBody = Schema.toStandardSchemaV1(
   Schema.Struct({ format: Schema.NonEmptyString, rows: ImportRows, fields: Text }),
 );

@@ -2,8 +2,11 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { hatenaObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.hatena.subjects-test.fetched-at */
 const FETCHED_AT = 0;
+/** @hime5 web.providers.hatena.subjects-test.bookmarked-at */
 const BOOKMARKED_AT = 1_703_858_944_000;
+/** @hime5 web.providers.hatena.subjects-test.link */
 const LINK = "https://blog.kushii.net/archives/2023/12/29/164827";
 
 describe("hatenaObservationsOf", () => {

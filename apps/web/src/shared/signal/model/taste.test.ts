@@ -4,11 +4,15 @@ import { describe, expect, it } from "vite-plus/test";
 import { tasteOf } from "./taste.ts";
 import type { Link, SignalBucket, SubjectInfo, Taste } from "./taste.ts";
 
+/** @hime5 web.signal.taste-test.now */
 const NOW = 1_800_000_000_000;
+/** @hime5 web.signal.taste-test.limit */
 const LIMIT = 10;
+/** @hime5 web.signal.taste-test.yesterday */
 const YESTERDAY = 1;
 const daysAgoMs = (days: number): number => NOW - Duration.toMillis(Duration.days(days));
 
+/** @hime5 web.signal.taste-test.play */
 type Play = Readonly<{ key: string; plays: number; daysAgo: number }>;
 
 const video = (key: string): SubjectInfo => ({

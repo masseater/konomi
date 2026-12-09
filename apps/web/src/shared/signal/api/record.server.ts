@@ -8,8 +8,11 @@ import type { CreatorInput, Observation } from "#/shared/signal/model/observatio
 import { credit, signal, subject, subjectTag } from "#/shared/signal/model/signal.table";
 import { subjectKeyOf } from "#/shared/signal/model/subject-key";
 
+/** @hime5 web.signal.record.statements-per-batch */
 const STATEMENTS_PER_BATCH = 50;
+/** @hime5 web.signal.record.no-context */
 const NO_CONTEXT = "";
+/** @hime5 web.signal.record.state-occurrence */
 const STATE_OCCURRENCE = "";
 
 const isEvent = (kind: SignalKind): boolean =>

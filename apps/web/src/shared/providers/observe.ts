@@ -1,5 +1,6 @@
 import { Array as Arr, Effect, Function as Fn, Match, Option, Predicate, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import type { SignalKind } from "#/shared/config";
 import { withoutRelations } from "#/shared/providers/creator-input";
 import { parsedEpoch } from "#/shared/providers/epoch";
@@ -8,8 +9,10 @@ import type { CreatorInput, Observation, SubjectInput } from "#/shared/signal";
 
 export type Fetched<Item> = Effect.Effect<Item, ProviderError>;
 
+/** @hime5 web.providers.observe.observing */
 export type Observing = Fetched<readonly Observation[]>;
 
+/** @hime5 web.providers.observe.fetching */
 export type Fetching = Readonly<{ headers: Readonly<Record<string, string>>; fetchedAt: number }>;
 
 export type Observer<Item> = (
@@ -79,10 +82,11 @@ export const followedCreatorsAt = <Item>(
   creatorOf: (item: Item) => CreatorInput,
 ): ((fetchedAt: number) => (items: readonly Item[]) => readonly Observation[]) =>
   datedObservationsOf({
-    kind: "followed",
+    kind: SIGNAL_KIND.followed,
     subjectOf: (item: Item) => Option.some(withoutRelations(creatorOf(item))),
   });
 
+/** @hime5 web.providers.observe.two */
 const TWO = 2;
 
 export const flatMapEach: {

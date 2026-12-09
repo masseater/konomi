@@ -9,19 +9,25 @@ import { STATIC_PAGE_HEADERS } from "security-headers";
 import { APP_NAME, requireAppPrefix } from "./alchemy.app-name.ts";
 import { EMBEDDING_DIMENSIONS } from "./src/shared/config/embedding.ts";
 
+/** @hime5 web.alchemy-run.api-rate-limit */
 const API_RATE_LIMIT = Workers.RateLimit("API_RATE_LIMIT", {
   namespaceId: Math.abs(Hash.string(APP_NAME)),
   simple: { limit: 100, period: 60 },
 });
 
+/** @hime5 web.alchemy-run.cf-beacon-token */
 const CF_BEACON_TOKEN = "47d660a773db4bb7a9b283aaf8f080ff";
 
+/** @hime5 web.alchemy-run.japan-database-hint */
 const JAPAN_DATABASE_HINT = "apac";
 
+/** @hime5 web.alchemy-run.ingest-schedule */
 const INGEST_SCHEDULE = "17 * * * *";
 
+/** @hime5 web.alchemy-run.default-domain */
 const DEFAULT_DOMAIN = "konomi.masseater.dev";
 
+/** @hime5 web.alchemy-run.web */
 const web = Effect.gen(function* web() {
   const DB = yield* D1.Database("DBJapan", {
     migrations: "./drizzle",
@@ -57,6 +63,7 @@ const web = Effect.gen(function* web() {
   });
 });
 
+/** @hime5 web.alchemy-run.landing-page */
 const landingPage = Website.StaticSite("LandingPage", {
   cwd: "../lp",
   env: { VITE_CF_BEACON_TOKEN: CF_BEACON_TOKEN },

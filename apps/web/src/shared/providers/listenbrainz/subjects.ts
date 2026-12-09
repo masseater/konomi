@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { PROVIDER_ID, SIGNAL_KIND, SUBJECT_TYPE } from "#/shared/config";
 import { creatorFrom } from "#/shared/providers/creator-input";
 import { observationsOf } from "#/shared/providers/observe";
 import { durationOf } from "#/shared/providers/subject-fields";
@@ -10,13 +11,14 @@ import type { CreatorInput, SubjectInput } from "#/shared/signal";
 import { MUSICBRAINZ } from "./api.ts";
 import type { ListenBrainzListen, ListenBrainzLoved, ListenBrainzTrack } from "./schemas.ts";
 
+/** @hime5 web.providers.listenbrainz.subjects.ms-per-second */
 const MS_PER_SECOND = 1000;
 
 const searchUrlFor = (type: string, query: string): string =>
   urlWith(`${MUSICBRAINZ}/search`, { query, type });
 
 const artistOf: (artist: Readonly<{ name: string; mbid: Option.Option<string> }>) => CreatorInput =
-  creatorFrom({ provider: "listenbrainz" })({
+  creatorFrom({ provider: PROVIDER_ID.listenbrainz })({
     externalId: ({ name, mbid }) =>
       pipe(
         mbid,
@@ -69,13 +71,13 @@ const trackOf =
       Option.fromNullishOr(track.additional_info),
       Option.flatMap(({ duration_ms: ms }) => Option.fromNullishOr(ms)),
     );
-    return subjectIn("listenbrainz")({
+    return subjectIn(PROVIDER_ID.listenbrainz)({
       externalId: pipe(
         mbid,
         Option.map((found) => `recording:${found}`),
         Option.getOrElse(() => `msid:${fallbackId}`),
       ),
-      type: "track",
+      type: SUBJECT_TYPE.track,
       title: track.track_name,
       url: pipe(
         mbid,
@@ -88,11 +90,12 @@ const trackOf =
     });
   };
 
-export const listenObservationsOf = observationsOf("consumed")((listen: ListenBrainzListen) =>
-  Option.some({
-    subject: trackOf(listen.recording_msid)(listen.track_metadata),
-    occurredAtMs: listen.listened_at * MS_PER_SECOND,
-  }),
+export const listenObservationsOf = observationsOf(SIGNAL_KIND.consumed)(
+  (listen: ListenBrainzListen) =>
+    Option.some({
+      subject: trackOf(listen.recording_msid)(listen.track_metadata),
+      occurredAtMs: listen.listened_at * MS_PER_SECOND,
+    }),
 );
 
 const lovedIdOf = (recording: ListenBrainzLoved): string =>
@@ -102,7 +105,9 @@ const lovedIdOf = (recording: ListenBrainzLoved): string =>
     Option.getOrElse(() => String(recording.created)),
   );
 
-export const lovedObservationsOf = observationsOf("endorsed")((recording: ListenBrainzLoved) => {
+export const lovedObservationsOf = observationsOf(SIGNAL_KIND.endorsed)((
+  recording: ListenBrainzLoved,
+) => {
   const lovedTrackOf = trackOf(lovedIdOf(recording));
   return pipe(
     Option.fromNullishOr(recording.track_metadata),

@@ -7,8 +7,10 @@ import type { Headers } from "#/shared/providers/http.server";
 import type { ProviderError } from "#/shared/providers/model/provider";
 import { ProviderUnavailable } from "#/shared/providers/model/provider-unavailable";
 
+/** @hime5 web.providers.feed.item */
 const ITEM = "item";
 
+/** @hime5 web.providers.feed.parser */
 const parser = new XMLParser({
   ignoreAttributes: false,
   entityDecoder: new EntityDecoder({ namedEntities: COMMON_HTML }),

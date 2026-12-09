@@ -9,6 +9,7 @@ import {
 
 import { PROVIDER_IDS, SIGNAL_KINDS, SUBJECT_TYPES } from "#/shared/config";
 
+/** @hime5 web.signal.subject */
 export const subject = sqliteTable(
   "subject",
   {
@@ -27,6 +28,7 @@ export const subject = sqliteTable(
   ],
 );
 
+/** @hime5 web.signal.credit */
 export const credit = sqliteTable(
   "credit",
   {
@@ -43,6 +45,7 @@ export const credit = sqliteTable(
   ],
 );
 
+/** @hime5 web.signal.subject-tag */
 export const subjectTag = sqliteTable(
   "subject_tag",
   {
@@ -57,6 +60,7 @@ export const subjectTag = sqliteTable(
   ],
 );
 
+/** @hime5 web.signal */
 export const signal = sqliteTable(
   "signal",
   {

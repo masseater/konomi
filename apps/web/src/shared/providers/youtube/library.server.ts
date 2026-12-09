@@ -1,3 +1,4 @@
+import { SIGNAL_KIND } from "#/shared/config";
 import { listingOf, pulledListings, sourceOf } from "#/shared/providers/listing.server";
 import { datedObservationsOf } from "#/shared/providers/observe";
 
@@ -16,7 +17,7 @@ const pullLiked = listingOf({
   }),
 })(
   datedObservationsOf({
-    kind: "endorsed",
+    kind: SIGNAL_KIND.endorsed,
     subjectOf: videoOf,
   }),
 );
@@ -31,7 +32,7 @@ const pullSubscriptions = listingOf({
   }),
 })(
   datedObservationsOf({
-    kind: "followed",
+    kind: SIGNAL_KIND.followed,
     subjectOf: (subscription) => subscribedChannelOf(subscription),
     occurredAtOf: (item) => item.snippet.publishedAt,
   }),

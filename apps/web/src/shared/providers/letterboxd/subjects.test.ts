@@ -4,7 +4,9 @@ import { describe, expect, it } from "vite-plus/test";
 import type { LetterboxdEntry } from "./schemas.ts";
 import { letterboxdObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.letterboxd.subjects-test.fetched-at */
 const FETCHED_AT = 0;
+/** @hime5 web.providers.letterboxd.subjects-test.watched-at */
 const WATCHED_AT = 1_792_972_800_000;
 
 const entryOf = (fields: Partial<LetterboxdEntry>): LetterboxdEntry => ({

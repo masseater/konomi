@@ -12,9 +12,13 @@ import type { ProviderError } from "#/shared/providers/model/provider";
 import { ProviderUnavailable } from "#/shared/providers/model/provider-unavailable";
 import { failureWhen } from "#/shared/providers/provider-failure";
 
+/** @hime5 web.providers.twilog.mcp.client */
 const CLIENT = { name: "konomi", version: "1.0.0" } as const;
+/** @hime5 web.providers.twilog.mcp.unauthorized */
 const UNAUTHORIZED = 401;
+/** @hime5 web.providers.twilog.mcp.forbidden */
 const FORBIDDEN = 403;
+/** @hime5 web.providers.twilog.mcp.rejecting-statuses */
 const REJECTING_STATUSES: ReadonlySet<number> = new Set([UNAUTHORIZED, FORBIDDEN]);
 
 const rejects = (cause: unknown): boolean =>

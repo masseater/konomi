@@ -2,11 +2,16 @@ import { env } from "cloudflare:workers";
 import { Effect } from "effect";
 import { CompactEncrypt, compactDecrypt } from "jose";
 
+/** @hime5 web.crypto.sealed-secret.key-bits */
 const KEY_BITS = 256;
+/** @hime5 web.crypto.sealed-secret.key-info */
 const KEY_INFO = "konomi/source-credential";
+/** @hime5 web.crypto.sealed-secret.algorithms */
 const ALGORITHMS = { alg: "dir", enc: "A256GCM" } as const;
 
+/** @hime5 web.crypto.sealed-secret.text-encoder */
 const textEncoder = new TextEncoder();
+/** @hime5 web.crypto.sealed-secret.text-decoder */
 const textDecoder = new TextDecoder();
 
 const sealingKey: Effect.Effect<CryptoKey> = Effect.promise(() =>

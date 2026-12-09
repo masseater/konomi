@@ -9,7 +9,9 @@ import { Button } from "#/shared/ui/button";
 
 import { ProviderCard } from "./provider-card.tsx";
 
+/** @hime5 web.ingest-history.connection-list.sync-now */
 const SYNC_NOW = "今すぐ取り込む";
+/** @hime5 web.ingest-history.connection-list.loading */
 const LOADING = "読み込み中";
 
 const renderCard = (state: ProviderState): ReactNode => (

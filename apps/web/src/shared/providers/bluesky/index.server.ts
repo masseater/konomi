@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullBluesky } from "./pull.server.ts";
 
 export const bluesky: Provider = {
-  id: "bluesky",
+  id: PROVIDER_ID.bluesky,
   name: "Bluesky",
   methods: [
     {

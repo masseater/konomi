@@ -1,10 +1,11 @@
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { renewNiconico } from "./login.server.ts";
 import { pullNiconico } from "./pull.server.ts";
 
 export const niconico: Provider = {
-  id: "niconico",
+  id: PROVIDER_ID.niconico,
   name: "ニコニコ動画",
   methods: [
     {

@@ -18,6 +18,7 @@ export type StatefulPull<State> = Readonly<{
   >;
 }>;
 
+/** @hime5 web.providers.pull-config.observed-pull */
 export type ObservedPull = Readonly<{
   cursor: "backfilled" | "kept";
   backfill?: number | undefined;

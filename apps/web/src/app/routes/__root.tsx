@@ -6,6 +6,7 @@ import { SITE_NAME } from "#/shared/config";
 
 import appCss from "#/app/styles.css?inline";
 
+/** @hime5 web.routes.root.route */
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [

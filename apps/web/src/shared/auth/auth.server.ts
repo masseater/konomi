@@ -25,6 +25,7 @@ import {
 
 import { rejectSecondOwner } from "./owner-guard.server.ts";
 
+/** @hime5 web.auth.auth-schema */
 const AUTH_SCHEMA = {
   account,
   authRelations,
@@ -41,6 +42,7 @@ const AUTH_SCHEMA = {
   verification,
 };
 
+/** @hime5 web.auth */
 export const auth = betterAuth({
   baseURL: env.SITE_ORIGIN,
   database: drizzleAdapter(db, {

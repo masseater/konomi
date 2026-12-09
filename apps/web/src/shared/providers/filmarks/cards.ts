@@ -1,6 +1,7 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 import { parse } from "node-html-parser";
 
+/** @hime5 web.providers.filmarks.cards.card */
 export type Card = Readonly<{
   path: string;
   title: string;
@@ -8,10 +9,13 @@ export type Card = Readonly<{
   score: Option.Option<number>;
 }>;
 
+/** @hime5 web.providers.filmarks.cards */
 export type Cards = Readonly<{ cards: readonly Card[]; next: Option.Option<string> }>;
 
+/** @hime5 web.providers.filmarks.cards.selectors */
 type Selectors = Readonly<{ card: string; title: string }>;
 
+/** @hime5 web.providers.filmarks.cards.element */
 type Element = Readonly<{
   text: string;
   firstChild: Readonly<{ text: string }> | undefined;
@@ -19,9 +23,13 @@ type Element = Readonly<{
   querySelector: (selector: string) => Element | null;
 }>;
 
+/** @hime5 web.providers.filmarks.cards.hash */
 const HASH = "#";
+/** @hime5 web.providers.filmarks.cards.href */
 const HREF = "href";
+/** @hime5 web.providers.filmarks.cards.score */
 const SCORE = ".c-rating__score";
+/** @hime5 web.providers.filmarks.cards.next */
 const NEXT = "a[rel=next]";
 
 const find =

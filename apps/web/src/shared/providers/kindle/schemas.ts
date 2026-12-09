@@ -2,6 +2,7 @@ import { Schema } from "effect";
 
 import { LIBRARY_COLUMN, SESSION_COLUMN } from "./api.ts";
 
+/** @hime5 web.providers.kindle.schemas.library */
 export const Library = Schema.Struct({
   [LIBRARY_COLUMN.asin]: Schema.String,
   [LIBRARY_COLUMN.title]: Schema.String,
@@ -11,6 +12,7 @@ export const Library = Schema.Struct({
   [LIBRARY_COLUMN.series]: Schema.optional(Schema.String),
 });
 
+/** @hime5 web.providers.kindle.schemas.session */
 export const Session = Schema.Struct({
   [SESSION_COLUMN.asin]: Schema.String,
   [SESSION_COLUMN.title]: Schema.String,

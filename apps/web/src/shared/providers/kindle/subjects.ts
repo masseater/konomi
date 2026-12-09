@@ -1,5 +1,6 @@
 import { Array as Arr, Option, Order, String as Str, pipe } from "effect";
 
+import { PROVIDER_ID, SIGNAL_KIND, SUBJECT_TYPE } from "#/shared/config";
 import { parsedEpoch } from "#/shared/providers/epoch";
 import { cellOf } from "#/shared/providers/export-cell";
 import { observationsOf } from "#/shared/providers/observe";
@@ -9,16 +10,18 @@ import type { Observation, SubjectInput } from "#/shared/signal";
 import { LIBRARY_COLUMN, MIN_READ_MS, OWNED_ITEM, SESSION_COLUMN, STORE } from "./api.ts";
 import type { LibraryRow, SessionRow } from "./schemas.ts";
 
+/** @hime5 web.providers.kindle.subjects.ms-per-day */
 const MS_PER_DAY = 86_400_000;
 
 const epochOf = (text: string | undefined): Option.Option<number> => parsedEpoch(cellOf(text));
 
+/** @hime5 web.providers.kindle.subjects.book */
 type Book = Readonly<{ asin: string; title: string; series: Option.Option<string> }>;
 
 const bookOf = ({ asin, title, series }: Book): SubjectInput =>
-  subjectIn("kindle")({
+  subjectIn(PROVIDER_ID.kindle)({
     externalId: `asin:${asin}`,
-    type: "book",
+    type: SUBJECT_TYPE.book,
     title,
     url: `${STORE}/${encodeURIComponent(asin)}`,
     tags: Option.toArray(series),
@@ -30,7 +33,7 @@ const isOwned = (row: LibraryRow): boolean =>
   Str.toLowerCase(Str.trim(row[LIBRARY_COLUMN.ownership])) ===
     Str.toLowerCase(OWNED_ITEM.ownership);
 
-const ownedObservationsOf = observationsOf("collected")((row: LibraryRow) =>
+const ownedObservationsOf = observationsOf(SIGNAL_KIND.collected)((row: LibraryRow) =>
   Option.all({
     asin: cellOf(row[LIBRARY_COLUMN.asin]),
     title: cellOf(row[LIBRARY_COLUMN.title]),
@@ -54,7 +57,7 @@ const readLongEnough = (row: SessionRow): boolean =>
     Option.match({ onNone: () => true, onSome: (readMs) => readMs >= MIN_READ_MS }),
   );
 
-const sessionObservationsFrom = observationsOf("consumed")((row: SessionRow) =>
+const sessionObservationsFrom = observationsOf(SIGNAL_KIND.consumed)((row: SessionRow) =>
   Option.all({
     asin: cellOf(row[SESSION_COLUMN.asin]),
     title: cellOf(row[SESSION_COLUMN.title]),

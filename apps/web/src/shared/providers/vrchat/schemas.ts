@@ -1,7 +1,9 @@
 import { Schema } from "effect";
 
+/** @hime5 web.providers.vrchat.schemas.tags */
 const Tags = Schema.String.pipe(Schema.Array, Schema.optional);
 
+/** @hime5 web.providers.vrchat.schemas.work */
 const Work = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
@@ -10,12 +12,15 @@ const Work = Schema.Struct({
   tags: Tags,
 });
 
+/** @hime5 web.providers.vrchat.schemas.friend */
 const Friend = Schema.Struct({
   id: Schema.String,
   displayName: Schema.String,
 });
 
+/** @hime5 web.providers.vrchat.schemas.works */
 export const Works = Schema.Array(Work);
+/** @hime5 web.providers.vrchat.schemas.friends */
 export const Friends = Schema.Array(Friend);
 
 export type VrchatWork = typeof Work.Type;

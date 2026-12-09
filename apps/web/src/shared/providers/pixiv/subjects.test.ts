@@ -2,10 +2,14 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { followObservationsOf, illustObservationsOf, novelObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.pixiv.subjects-test.fetched-at */
 const FETCHED_AT = 1_792_972_800_000;
+/** @hime5 web.providers.pixiv.subjects-test.created-at */
 const CREATED_AT = "2026-10-01T12:00:00+09:00";
 
+/** @hime5 web.providers.pixiv.subjects-test.illust-id */
 const ILLUST_ID = 1;
+/** @hime5 web.providers.pixiv.subjects-test.novel-id */
 const NOVEL_ID = 2;
 
 type Work =

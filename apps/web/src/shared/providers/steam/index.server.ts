@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullSteam } from "./pull.server.ts";
 
 export const steam: Provider = {
-  id: "steam",
+  id: PROVIDER_ID.steam,
   name: "Steam",
   methods: [
     {

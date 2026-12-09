@@ -4,6 +4,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from "#/shared/config";
 
 import { OwnerArea } from "./owner-area.tsx";
 
+/** @hime5 web.home.home-page.mcp-hint */
 const MCP_HINT = "MCP クライアントには、このサイトの /mcp を登録する";
 
 export const HomePage = (): ReactNode => (

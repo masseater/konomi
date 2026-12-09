@@ -1,5 +1,6 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
+import { PROVIDER_ID, SIGNAL_KIND, SUBJECT_TYPE } from "#/shared/config";
 import type { SubjectType } from "#/shared/config";
 import { subjectTypeOf } from "#/shared/providers/subject-fields";
 import type { Observation, SubjectInput } from "#/shared/signal";
@@ -7,8 +8,11 @@ import type { Observation, SubjectInput } from "#/shared/signal";
 import { LIKED_SCORE, WANTED, WATCHED, WEB } from "./api.ts";
 import type { Card } from "./cards.ts";
 
+/** @hime5 web.providers.filmarks.subjects.produced-year */
 const PRODUCED_YEAR = /(?<year>\d{4})年製作/u;
+/** @hime5 web.providers.filmarks.subjects.separator */
 const SEPARATOR = "/";
+/** @hime5 web.providers.filmarks.subjects.section */
 const SECTION = 1;
 
 const typeOf = (path: string): SubjectType =>
@@ -16,7 +20,7 @@ const typeOf = (path: string): SubjectType =>
     Str.split(path, SEPARATOR),
     Arr.get(SECTION),
     Option.getOrElse(() => ""),
-    subjectTypeOf({ movies: "movie" }, "series"),
+    subjectTypeOf({ movies: "movie" }, SUBJECT_TYPE.series),
   );
 
 const yearOf = (label: string): readonly string[] =>
@@ -28,7 +32,7 @@ const yearOf = (label: string): readonly string[] =>
   );
 
 const workOf = (card: Card): SubjectInput => ({
-  provider: "filmarks",
+  provider: PROVIDER_ID.filmarks,
   externalId: pipe(
     Str.split(card.path, SEPARATOR),
     Arr.filter(Str.isNonEmpty),
@@ -46,12 +50,12 @@ export const markObservationsOf =
   (card: Card): readonly Observation[] => {
     const subject = workOf(card);
     const watched: Observation = {
-      kind: "collected",
+      kind: SIGNAL_KIND.collected,
       subject,
       occurredAtMs: fetchedAt,
       context: WATCHED,
     };
-    const liked: Observation = { kind: "endorsed", subject, occurredAtMs: fetchedAt };
+    const liked: Observation = { kind: SIGNAL_KIND.endorsed, subject, occurredAtMs: fetchedAt };
     return Arr.filter(
       [watched, liked],
       ({ kind }) =>
@@ -62,7 +66,7 @@ export const markObservationsOf =
 export const clipObservationOf =
   (fetchedAt: number) =>
   (card: Card): Observation => ({
-    kind: "collected",
+    kind: SIGNAL_KIND.collected,
     subject: workOf(card),
     occurredAtMs: fetchedAt,
     context: WANTED,

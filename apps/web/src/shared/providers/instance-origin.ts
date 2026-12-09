@@ -4,6 +4,7 @@ import type { Credential } from "#/shared/connection";
 import { requireField } from "#/shared/providers/credential-field";
 import { CredentialRejected } from "#/shared/providers/model/credential-rejected";
 
+/** @hime5 web.providers.instance-origin.scheme */
 const SCHEME = "://";
 
 const withScheme = (text: string): string =>

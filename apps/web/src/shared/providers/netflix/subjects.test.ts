@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { ActivityRow } from "./schemas.ts";
 import { activityObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.netflix.subjects-test.started-at */
 const STARTED_AT = Date.parse("2026-10-23T12:34:56Z");
 
 const rowOf = (fields: Partial<ActivityRow>): ActivityRow => ({

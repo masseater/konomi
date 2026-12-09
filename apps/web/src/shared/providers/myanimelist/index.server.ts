@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullMyAnimeList } from "./pull.server.ts";
 
 export const myanimelist: Provider = {
-  id: "myanimelist",
+  id: PROVIDER_ID.myanimelist,
   name: "MyAnimeList",
   methods: [
     {

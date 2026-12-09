@@ -1,3 +1,4 @@
+import { PROVIDER_ID } from "#/shared/config";
 import { renewedField } from "#/shared/providers/credential-field";
 import type { Provider } from "#/shared/providers/model/provider";
 
@@ -12,7 +13,7 @@ const renewClientId = renewedField({
 });
 
 export const soundcloud: Provider = {
-  id: "soundcloud",
+  id: PROVIDER_ID.soundcloud,
   name: "SoundCloud",
   methods: [
     {

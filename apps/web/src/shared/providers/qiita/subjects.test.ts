@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { stockObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.qiita.subjects-test.fetched-at */
 const FETCHED_AT = 0;
 
 describe("stockObservationsOf", () => {

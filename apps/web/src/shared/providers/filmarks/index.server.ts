@@ -1,12 +1,13 @@
 import { Effect } from "effect";
 
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
 import { pullFilmarks } from "./pull.server.ts";
 
 export const filmarks: Provider = {
-  id: "filmarks",
+  id: PROVIDER_ID.filmarks,
   name: "Filmarks",
   methods: [
     {

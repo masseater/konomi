@@ -9,8 +9,10 @@ import type { Observer, Observing } from "#/shared/providers/observe";
 import { collectPages, nextUrlOf, pagesFor, startUrlOf } from "#/shared/providers/paging.server";
 import type { Next, Page } from "#/shared/providers/paging.server";
 
+/** @hime5 web.providers.listing.reading */
 export type Reading = Readonly<{ headers: Headers; pages: number; fetchedAt: number }>;
 
+/** @hime5 web.providers.listing */
 export type Listing = (reading: Reading) => Observing;
 
 export type Source<Item> = Readonly<{

@@ -11,10 +11,14 @@ import { optionalMillis } from "./instant.ts";
 import { ToolError } from "./tool-error.ts";
 import type { NoteInput } from "./tool-input.ts";
 
+/** @hime5 web.serve-mcp.taste-note.latest */
 const LATEST = 1;
+/** @hime5 web.serve-mcp.taste-note.never */
 const NEVER = 0;
+/** @hime5 web.serve-mcp.taste-note.since-limit */
 const SINCE_LIMIT = 20;
 
+/** @hime5 web.serve-mcp.taste-note */
 export type TasteNote = Readonly<{
   statements: readonly Statement[];
   coversUntilMs: number;

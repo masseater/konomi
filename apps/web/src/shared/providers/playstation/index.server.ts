@@ -1,3 +1,4 @@
+import { PROVIDER_ID } from "#/shared/config";
 import type { Provider } from "#/shared/providers/model/provider";
 
 import { FIELD } from "./api.ts";
@@ -5,7 +6,7 @@ import { pullPlaystation } from "./pull.server.ts";
 import { renewPlaystation } from "./tokens.server.ts";
 
 export const playstation: Provider = {
-  id: "playstation",
+  id: PROVIDER_ID.playstation,
   name: "PlayStation",
   methods: [
     {

@@ -2,8 +2,11 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { entryObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.myanimelist.subjects-test.anime-id */
 const ANIME_ID = 5114;
+/** @hime5 web.providers.myanimelist.subjects-test.season-year */
 const SEASON_YEAR = 2009;
+/** @hime5 web.providers.myanimelist.subjects-test.fetched-at */
 const FETCHED_AT = 0;
 
 describe("entryObservationsOf", () => {

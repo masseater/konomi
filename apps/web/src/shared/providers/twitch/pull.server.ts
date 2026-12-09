@@ -1,11 +1,11 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { fetchJson } from "#/shared/providers/http.server";
 import { listingOf, sourceOf } from "#/shared/providers/listing.server";
 import type { Listing } from "#/shared/providers/listing.server";
 import { datedObservationsOf } from "#/shared/providers/observe";
 import { pullOf } from "#/shared/providers/pull-of.server";
-import type { Observation } from "#/shared/signal";
 
 import { API, LIMIT } from "./api.ts";
 import { headersOf } from "./headers.server.ts";
@@ -28,7 +28,7 @@ const followedBy = (userId: string): Listing => {
   });
   return listingOf({ label: "followed", source })(
     datedObservationsOf({
-      kind: "followed",
+      kind: SIGNAL_KIND.followed,
       subjectOf: (followed) => Option.some(channelOf(followed)),
       occurredAtOf: (followed) => followed.followed_at,
     }),
@@ -45,7 +45,7 @@ export const pullTwitch = pullOf({
       return yield* pipe(
         Arr.head(data),
         Option.match({
-          onNone: () => Effect.succeed(Arr.empty<Observation>()),
+          onNone: () => Effect.succeed([]),
           onSome: ({ id }) => followedBy(id)({ headers, pages, fetchedAt }),
         }),
       );

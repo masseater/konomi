@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 
 import type { ProviderId } from "#/shared/config";
 
+/** @hime5 web.ingest-history.authorize-link.register-redirect */
 const REGISTER_REDIRECT = "アプリの設定のリダイレクト URI に次を登録してから、保存して許可する";
+/** @hime5 web.ingest-history.authorize-link.authorize */
 const AUTHORIZE = "保存した Client ID で許可する";
 
 export const AuthorizeLink = ({

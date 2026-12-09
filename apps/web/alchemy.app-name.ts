@@ -3,10 +3,13 @@ import { Secret } from "@alchemy.run/fly";
 import { Stack, isResourceOfType } from "alchemy";
 import { Array as Arr, Effect, Match, Option, Record, Schema, String, pipe } from "effect";
 
+/** @hime5 web.alchemy-app-name.app-name */
 export const APP_NAME = "konomi";
 
+/** @hime5 web.alchemy-app-name.prefix */
 const PREFIX = `${APP_NAME}-`;
 
+/** @hime5 web.alchemy-app-name.env-prefix */
 const ENV_PREFIX = `${pipe(APP_NAME, String.replaceAll("-", "_"))}_`;
 
 const isFlySecret = (resource: unknown): boolean => isResourceOfType(resource, Secret.Type);
@@ -32,6 +35,7 @@ const describeUnprefixed = (
     Option.toArray,
   );
 
+/** @hime5 web.alchemy-app-name.require-app-prefix */
 export const requireAppPrefix = Effect.gen(function* requireAppPrefix() {
   const { name, resources } = yield* Stack;
   const offenders = [

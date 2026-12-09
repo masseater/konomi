@@ -11,6 +11,7 @@ import { clipCardsOf, markCardsOf } from "./cards.ts";
 import type { Card } from "./cards.ts";
 import { clipObservationOf, markObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.filmarks.pull.read */
 type Read = (html: string) => Readonly<{ cards: readonly Card[]; next: Option.Option<string> }>;
 
 const collectCards =

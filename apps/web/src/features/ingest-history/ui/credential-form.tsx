@@ -11,8 +11,11 @@ import { Input } from "#/shared/ui/input";
 import { MethodLinks } from "./method-links.tsx";
 import { useConnectionForm } from "./use-connection-form.ts";
 
+/** @hime5 web.ingest-history.credential-form.save */
 const SAVE = "保存する";
+/** @hime5 web.ingest-history.credential-form.saved */
 const SAVED = "保存した。次の取り込みで使う";
+/** @hime5 web.ingest-history.credential-form.failed */
 const FAILED = "保存できなかった";
 
 const inputTypeOf = (secret: boolean): string =>
@@ -21,6 +24,7 @@ const inputTypeOf = (secret: boolean): string =>
     Match.orElse(() => "text"),
   );
 
+/** @hime5 web.ingest-history.credential-form.form-fields */
 const FormFields = Schema.Record(Schema.String, Schema.String);
 
 const saveCredential =

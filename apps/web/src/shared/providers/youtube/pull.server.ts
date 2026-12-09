@@ -11,6 +11,7 @@ import { pullPlaylists } from "./playlists.server.ts";
 import { Cursor } from "./schemas.ts";
 import { pullWatched } from "./watched.server.ts";
 
+/** @hime5 web.providers.youtube.pull.cursor-state */
 const cursorState = cursorStateOf(Cursor)({ backfilled: false });
 
 export const pullYoutube = pullOf({

@@ -1,5 +1,6 @@
 import { Effect, Option } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import { pulledListings } from "#/shared/providers/listing.server";
 import { datedObservationsOf, observationsOf } from "#/shared/providers/observe";
 import { pullOf } from "#/shared/providers/pull-of.server";
@@ -10,7 +11,7 @@ import { Followings, Me, PlayHistory, PlaylistLikes, TrackLikes } from "./schema
 import type { SoundcloudTrack } from "./schemas.ts";
 import { followedUserOf, playlistOf, trackOf } from "./subjects.ts";
 
-const playedObservationsOf = observationsOf("consumed")(
+const playedObservationsOf = observationsOf(SIGNAL_KIND.consumed)(
   ({
     played_at: playedAt,
     track,
@@ -27,7 +28,7 @@ const likedObservationsOf =
   ) =>
   (fetchedAt: number): ((entries: readonly Entry[]) => readonly Observation[]) =>
     datedObservationsOf({
-      kind: "endorsed",
+      kind: SIGNAL_KIND.endorsed,
       subjectOf,
       occurredAtOf: ({ created_at: createdAt }) => createdAt,
     })(fetchedAt);
@@ -54,7 +55,7 @@ export const pullSoundcloud = pullOf({
         ),
         listing({ path: `/users/${me.id}/followings`, schema: Followings })(
           datedObservationsOf({
-            kind: "followed",
+            kind: SIGNAL_KIND.followed,
             subjectOf: (user) => Option.some(followedUserOf(user)),
           }),
         ),

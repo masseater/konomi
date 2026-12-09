@@ -1,9 +1,12 @@
 import { Array as Arr, Match, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
+import { SIGNAL_KIND } from "#/shared/config";
 import type { SignalKind, SubjectType } from "#/shared/config";
 
+/** @hime5 web.signal.taste.day-ms */
 const DAY_MS = 86_400_000;
 
+/** @hime5 web.signal.taste.horizons */
 const HORIZONS = {
   recent: { halfLifeDays: 30 },
   lasting: { halfLifeDays: 365 },
@@ -16,16 +19,22 @@ const KIND_WEIGHTS = {
   followed: 3,
 } as const satisfies Readonly<Record<SignalKind, number>>;
 
+/** @hime5 web.signal.taste.rising-ratio */
 const RISING_RATIO = 1.5;
+/** @hime5 web.signal.taste.fading-ratio */
 const FADING_RATIO = 0.67;
+/** @hime5 web.signal.taste.half */
 const HALF = 0.5;
 const CREATOR_TYPES: readonly SubjectType[] = ["person", "channel"];
+/** @hime5 web.signal.taste.share-digits */
 const SHARE_DIGITS = 3;
 
 type Horizon = keyof typeof HORIZONS;
 
+/** @hime5 web.signal.taste.trend */
 export type Trend = "rising" | "steady" | "fading";
 
+/** @hime5 web.signal.taste.signal-bucket */
 export type SignalBucket = Readonly<{
   subjectKey: string;
   kind: SignalKind;
@@ -33,10 +42,13 @@ export type SignalBucket = Readonly<{
   atMs: number;
 }>;
 
+/** @hime5 web.signal.taste.subject-info */
 export type SubjectInfo = Readonly<{ key: string; title: string; url: string; type: SubjectType }>;
 
+/** @hime5 web.signal.taste.link */
 export type Link = Readonly<{ subjectKey: string; target: string }>;
 
+/** @hime5 web.signal.taste.taste-input */
 export type TasteInput = Readonly<{
   nowMs: number;
   buckets: readonly SignalBucket[];
@@ -46,6 +58,7 @@ export type TasteInput = Readonly<{
   limit: number;
 }>;
 
+/** @hime5 web.signal.taste.affinity */
 export type Affinity = Readonly<{
   lasting: number;
   recent: number;
@@ -54,18 +67,22 @@ export type Affinity = Readonly<{
   lastAtMs: number;
 }>;
 
+/** @hime5 web.signal.taste.subject-affinity */
 export type SubjectAffinity = Affinity & SubjectInfo;
 
+/** @hime5 web.signal.taste.tag-affinity */
 export type TagAffinity = Affinity & Readonly<{ tag: string }>;
 
 export type Facet<Item> = Readonly<{ top: readonly Item[]; rising: readonly Item[] }>;
 
+/** @hime5 web.signal.taste */
 export type Taste = Readonly<{
   subjects: Facet<SubjectAffinity>;
   creators: Facet<SubjectAffinity>;
   tags: Facet<TagAffinity>;
 }>;
 
+/** @hime5 web.signal.taste.score */
 type Score = Readonly<{
   recent: number;
   lasting: number;
@@ -105,10 +122,10 @@ const decayedOf = (
       ({ signals, atMs }) => signals * decay(horizon, nowMs - atMs),
     );
   return {
-    consumed: decayed("consumed"),
-    endorsed: decayed("endorsed"),
-    collected: decayed("collected"),
-    followed: decayed("followed"),
+    consumed: decayed(SIGNAL_KIND.consumed),
+    endorsed: decayed(SIGNAL_KIND.endorsed),
+    collected: decayed(SIGNAL_KIND.collected),
+    followed: decayed(SIGNAL_KIND.followed),
   };
 };
 

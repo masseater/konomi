@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe, Function as Fn } from "effect";
 
+import { PROVIDER_ID, SIGNAL_KIND, SUBJECT_TYPE } from "#/shared/config";
 import { datedObservationsOf } from "#/shared/providers/observe";
 import { subjectIn } from "#/shared/providers/subject-in";
 import type { SubjectInput } from "#/shared/signal";
@@ -15,9 +16,9 @@ const pinOf = (pin: PinterestPin): SubjectInput => {
     Arr.getSomes,
     Arr.head,
   );
-  return subjectIn("pinterest")({
+  return subjectIn(PROVIDER_ID.pinterest)({
     externalId: pin.id,
-    type: "artwork",
+    type: SUBJECT_TYPE.artwork,
     text,
     url,
     tags: pipe(
@@ -29,7 +30,7 @@ const pinOf = (pin: PinterestPin): SubjectInput => {
 };
 
 export const pinObservationsOf = datedObservationsOf({
-  kind: "collected",
+  kind: SIGNAL_KIND.collected,
   subjectOf: Fn.flow(pinOf, Option.some),
   occurredAtOf: ({ created_at: createdAt }: PinterestPin) => createdAt,
 });

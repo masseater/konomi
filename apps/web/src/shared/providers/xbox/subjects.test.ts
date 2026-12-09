@@ -2,7 +2,9 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { friendObservationsOf, playedObservationsOf } from "./subjects.ts";
 
+/** @hime5 web.providers.xbox.subjects-test.played-at */
 const PLAYED_AT = "2026-10-26T02:34:30.2229199Z";
+/** @hime5 web.providers.xbox.subjects-test.fetched-at */
 const FETCHED_AT = 0;
 
 describe("playedObservationsOf", () => {

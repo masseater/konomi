@@ -10,8 +10,11 @@ import { Input } from "#/shared/ui/input";
 
 import { useConnectionForm } from "./use-connection-form.ts";
 
+/** @hime5 web.ingest-history.import-form.file-field */
 const FILE_FIELD = "file";
+/** @hime5 web.ingest-history.import-form.import */
 const IMPORT = "取り込む";
+/** @hime5 web.ingest-history.import-form.failed */
 const FAILED = "取り込めなかった";
 
 const NO_FILE: ImportOutcome = { status: "rejected", message: FAILED };

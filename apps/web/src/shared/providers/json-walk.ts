@@ -8,14 +8,21 @@ import {
   pipe,
 } from "effect";
 
+/** @hime5 web.providers.json-walk.max-nodes */
 const MAX_NODES = 200_000;
+/** @hime5 web.providers.json-walk.binary */
 const BINARY = 2;
+/** @hime5 web.providers.json-walk.first-visit */
 const FIRST_VISIT = 0;
+/** @hime5 web.providers.json-walk.step */
 const STEP = 1;
+/** @hime5 web.providers.json-walk.empty */
 const EMPTY = 0;
 
+/** @hime5 web.providers.json-walk.named */
 export type Named = Readonly<{ name: string; value: unknown }>;
 
+/** @hime5 web.providers.json-walk.expansion */
 type Expansion = Readonly<{ hits: readonly Named[]; children: readonly unknown[] }>;
 
 const LEAF: Expansion = { hits: [], children: [] };

@@ -4,6 +4,7 @@ import { PROVIDER_IDS } from "#/shared/config";
 
 import { NEVER_SYNCED, SYNC_STATUSES } from "./sync-status.ts";
 
+/** @hime5 web.connection */
 export const connection = sqliteTable("connection", {
   provider: text({ enum: PROVIDER_IDS }).primaryKey(),
   method: text().notNull(),

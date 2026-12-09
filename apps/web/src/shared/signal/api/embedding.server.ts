@@ -10,12 +10,19 @@ import { subject } from "#/shared/signal/model/signal.table";
 
 import { among, relatedTo, relationsOf } from "./query.server.ts";
 
+/** @hime5 web.signal.embedding.embeds-per-run */
 const EMBEDS_PER_RUN = 200;
+/** @hime5 web.signal.embedding.embeds-per-call */
 const EMBEDS_PER_CALL = 50;
+/** @hime5 web.signal.embedding.max-chars */
 const MAX_CHARS = 2000;
+/** @hime5 web.signal.embedding.retry-times */
 const RETRY_TIMES = 3;
+/** @hime5 web.signal.embedding.retry-base */
 const RETRY_BASE = "500 millis";
+/** @hime5 web.signal.embedding.line */
 const LINE = "\n";
+/** @hime5 web.signal.embedding.text-start */
 const TEXT_START = 0;
 
 const taggedError = Schema.TaggedError;
@@ -73,6 +80,7 @@ export const embedTexts = (
     Effect.withSpan("signal.embed-texts", { attributes: { texts: texts.length } }),
   );
 
+/** @hime5 web.signal.embedding.pending */
 type Pending = Readonly<{ key: string; title: string }>;
 
 const keysOf = (pending: readonly Pending[]): readonly string[] =>

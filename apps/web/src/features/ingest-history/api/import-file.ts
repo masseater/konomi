@@ -18,10 +18,12 @@ import type { ImportRow } from "#/shared/providers";
 
 import { connectionClient } from "./queries.ts";
 
+/** @hime5 web.ingest-history.import-file.import-outcome */
 export type ImportOutcome =
   | Readonly<{ status: "imported"; recorded: number }>
   | Readonly<{ status: "rejected"; message: string }>;
 
+/** @hime5 web.ingest-history.import-file.import-target */
 export type ImportTarget = Readonly<{
   provider: ProviderId;
   format: string;
@@ -35,6 +37,7 @@ class ImportFailed extends taggedError<ImportFailed, { readonly brand: unique sy
   { message: Schema.String },
 ) {}
 
+/** @hime5 web.ingest-history.import-file.unknown-failure */
 const UNKNOWN_FAILURE = "取り込めなかった";
 
 const failureOf = (error: Readonly<{ value: unknown }> | null): ImportFailed =>
@@ -47,8 +50,10 @@ const failureOf = (error: Readonly<{ value: unknown }> | null): ImportFailed =>
     ),
   });
 
+/** @hime5 web.ingest-history.import-file.recorded */
 const Recorded = Schema.Struct({ recorded: Schema.Finite });
 
+/** @hime5 web.ingest-history.import-file.byte-order-mark */
 const BYTE_ORDER_MARK = /^\uFEFF/u;
 
 const rowsOf = (text: string): Effect.Effect<readonly ImportRow[], ImportFailed> =>

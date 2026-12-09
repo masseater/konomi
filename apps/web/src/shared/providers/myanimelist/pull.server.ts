@@ -10,6 +10,7 @@ import { UserList } from "./schemas.ts";
 import { entryObservationsOf } from "./subjects.ts";
 import type { MalList } from "./subjects.ts";
 
+/** @hime5 web.providers.myanimelist.pull.fields */
 const FIELDS = "list_status,genres,start_season";
 
 const listOf = (user: string, list: MalList): Listing =>

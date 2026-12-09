@@ -4,6 +4,7 @@ import type { Effect } from "effect";
 import { cursorStateOf } from "#/shared/providers/cursor-state";
 import { pagesFor, pagesUpTo } from "#/shared/providers/paging.server";
 
+/** @hime5 web.providers.backfill-cursor.cursor-state */
 const cursorState = cursorStateOf(Schema.Struct({ backfilled: Schema.Boolean }))({
   backfilled: false,
 });
