@@ -1,4 +1,4 @@
-import { Array as Arr, Match, Option, pipe } from "effect";
+import { Array as Arr, Duration, Match, Option, String as Str, pipe } from "effect";
 
 import { PROVIDER_ID, SUBJECT_TYPE } from "#/config";
 import { withoutRelations } from "#/providers/creator-input";
@@ -15,12 +15,14 @@ const MAX_TAGS = 10;
 const SECONDS_PER_MINUTE = 60;
 /** @hime5 web.providers.youtube.subjects.seconds-per-hour */
 const SECONDS_PER_HOUR = 3600;
-/** @hime5 web.providers.youtube.subjects.no-seconds */
-const NO_SECONDS = 0;
-/** @hime5 web.providers.youtube.subjects.iso-duration */
-const ISO_DURATION = /^PT(?:(?<hours>\d+)H)?(?:(?<minutes>\d+)M)?(?:(?<seconds>\d+)S)?$/u;
-/** @hime5 web.providers.youtube.subjects.clock-duration */
-const CLOCK_DURATION = /^(?:(?<hours>\d+):)?(?<minutes>\d+):(?<seconds>\d{2})$/u;
+/** @hime5 web.providers.youtube.subjects.clock-separator */
+const CLOCK_SEPARATOR = ":";
+/** @hime5 web.providers.youtube.subjects.minute-second-parts */
+const MINUTE_SECOND_PARTS = 2;
+/** @hime5 web.providers.youtube.subjects.hour-minute-second-parts */
+const HOUR_MINUTE_SECOND_PARTS = 3;
+/** @hime5 web.providers.youtube.subjects.second-digits */
+const SECOND_DIGITS = 2;
 
 /** @hime5 web.providers.youtube.subjects.channel */
 export type Channel = Readonly<{ id: string; title: string }>;
@@ -35,35 +37,67 @@ export type VideoParts = Readonly<{
   tags: readonly string[];
 }>;
 
-const numberOf = (text: string | undefined): number =>
+const isAsciiDigit = (char: string): boolean => char >= "0" && char <= "9";
+
+const isDigits = (text: string): boolean =>
+  Str.isNonEmpty(text) && Arr.every(Str.split(text, ""), isAsciiDigit);
+
+const isoSecondsOf = (text: string | null | undefined): Option.Option<number> =>
   pipe(
-    Option.fromUndefinedOr(text),
-    Option.map(Number),
-    Option.getOrElse(() => NO_SECONDS),
+    Option.fromNullishOr(text),
+    Option.flatMap(Duration.fromIso),
+    Option.map(Duration.toSeconds),
   );
 
-const secondsOf = (
-  exec: (value: string) => RegExpExecArray | null,
-): ((text: string | null | undefined) => Option.Option<number>) => {
-  const matchOf = (value: string): Option.Option<RegExpExecArray> =>
-    Option.fromNullishOr(exec(value));
-  return (text) =>
-    pipe(
-      Option.fromNullishOr(text),
-      Option.flatMap(matchOf),
-      Option.flatMap(({ groups }) => Option.fromUndefinedOr(groups)),
-      Option.map(
-        ({ hours, minutes, seconds }) =>
-          numberOf(hours) * SECONDS_PER_HOUR +
-          numberOf(minutes) * SECONDS_PER_MINUTE +
-          numberOf(seconds),
-      ),
-    );
-};
+/** @hime5 web.providers.youtube.subjects.index-zero */
+const INDEX_ZERO = 0;
+/** @hime5 web.providers.youtube.subjects.index-one */
+const INDEX_ONE = 1;
+/** @hime5 web.providers.youtube.subjects.index-two */
+const INDEX_TWO = 2;
 
-const isoSecondsOf = secondsOf((value) => ISO_DURATION.exec(value));
-
-export const clockSecondsOf = secondsOf((value) => CLOCK_DURATION.exec(value));
+export const clockSecondsOf = (text: string | null | undefined): Option.Option<number> =>
+  pipe(
+    Option.fromNullishOr(text),
+    Option.map((value) => Str.split(value, CLOCK_SEPARATOR)),
+    Option.filter(
+      (parts) =>
+        (parts.length === MINUTE_SECOND_PARTS || parts.length === HOUR_MINUTE_SECOND_PARTS) &&
+        Arr.every(parts, isDigits),
+    ),
+    Option.flatMap((parts) => {
+      if (parts.length === MINUTE_SECOND_PARTS) {
+        return pipe(
+          Option.all({
+            minutes: Arr.get(parts, INDEX_ZERO),
+            seconds: Option.filter(
+              Arr.get(parts, INDEX_ONE),
+              (value) => value.length === SECOND_DIGITS,
+            ),
+          }),
+          Option.map(
+            ({ minutes, seconds }) => Number(minutes) * SECONDS_PER_MINUTE + Number(seconds),
+          ),
+        );
+      }
+      return pipe(
+        Option.all({
+          hours: Arr.get(parts, INDEX_ZERO),
+          minutes: Arr.get(parts, INDEX_ONE),
+          seconds: Option.filter(
+            Arr.get(parts, INDEX_TWO),
+            (value) => value.length === SECOND_DIGITS,
+          ),
+        }),
+        Option.map(
+          ({ hours, minutes, seconds }) =>
+            Number(hours) * SECONDS_PER_HOUR +
+            Number(minutes) * SECONDS_PER_MINUTE +
+            Number(seconds),
+        ),
+      );
+    }),
+  );
 
 const channelCreatorOf = ({ id, title }: Channel): CreatorInput => ({
   provider: PROVIDER_ID.youtube,

@@ -8,8 +8,45 @@ import type { CreatorInput, SubjectInput } from "#/signal";
 
 import type { SoundcloudPlaylist, SoundcloudTrack, SoundcloudUser } from "./schemas.ts";
 
-/** @hime5 web.providers.soundcloud.subjects.tag */
-const TAG = /"(?<quoted>[^"]+)"|(?<bare>\S+)/gu;
+/** @hime5 web.providers.soundcloud.subjects.quote */
+const QUOTE = '"';
+/** @hime5 web.providers.soundcloud.subjects.start */
+const START = 0;
+/** @hime5 web.providers.soundcloud.subjects.step */
+const STEP = 1;
+
+const isSpace = (char: string): boolean => Str.isEmpty(Str.trim(char));
+
+const tokenizeTagList = (text: string): readonly string[] => {
+  const tokens: string[] = [];
+  let cursor = START;
+  while (cursor < text.length) {
+    while (cursor < text.length && isSpace(Str.slice(cursor, cursor + STEP)(text))) {
+      cursor += STEP;
+    }
+    if (cursor >= text.length) {
+      break;
+    }
+    if (text[cursor] === QUOTE) {
+      const close = text.indexOf(QUOTE, cursor + STEP);
+      if (close > cursor + STEP) {
+        tokens.push(Str.slice(cursor + STEP, close)(text));
+        cursor = close + STEP;
+        continue;
+      }
+      if (close === cursor + STEP) {
+        cursor = close + STEP;
+        continue;
+      }
+    }
+    const tokenStart = cursor;
+    while (cursor < text.length && !isSpace(Str.slice(cursor, cursor + STEP)(text))) {
+      cursor += STEP;
+    }
+    tokens.push(Str.slice(tokenStart, cursor)(text));
+  }
+  return tokens;
+};
 
 const userOf: (user: SoundcloudUser) => CreatorInput = creatorFrom({
   provider: PROVIDER_ID.soundcloud,
@@ -25,18 +62,7 @@ const creditsOf = (user: SoundcloudUser | null | undefined): readonly CreatorInp
 const tagListOf = (tagList: string | null | undefined): readonly string[] =>
   pipe(
     Option.fromNullishOr(tagList),
-    Option.map((text) => Arr.fromIterable(Str.matchAll(TAG)(text))),
-    Option.map(
-      Arr.map(({ groups }) =>
-        pipe(
-          Option.fromUndefinedOr(groups),
-          Option.flatMap(({ quoted, bare }) =>
-            Option.orElse(Option.fromUndefinedOr(quoted), () => Option.fromUndefinedOr(bare)),
-          ),
-        ),
-      ),
-    ),
-    Option.map(Arr.getSomes),
+    Option.map(tokenizeTagList),
     Option.getOrElse((): readonly string[] => []),
   );
 
