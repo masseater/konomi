@@ -8,8 +8,74 @@ import type { CreatorInput, SubjectInput } from "#/signal";
 
 import type { SoundcloudPlaylist, SoundcloudTrack, SoundcloudUser } from "./schemas.ts";
 
-/** @hime5 web.providers.soundcloud.subjects.tag */
-const TAG = /"(?<quoted>[^"]+)"|(?<bare>\S+)/gu;
+/** @hime5 web.providers.soundcloud.subjects.quote */
+const QUOTE = '"';
+/** @hime5 web.providers.soundcloud.subjects.start */
+const START = 0;
+/** @hime5 web.providers.soundcloud.subjects.step */
+const STEP = 1;
+
+const isSpace = (char: string): boolean => Str.isEmpty(Str.trim(char));
+
+const indexOfFrom = (text: string, needle: string, from: number): Option.Option<number> =>
+  pipe(
+    Str.slice(from)(text),
+    Str.indexOf(needle),
+    Option.map((offset) => from + offset),
+  );
+
+const skipSpaces = (text: string, start: number): number => {
+  let cursor = start;
+  while (cursor < text.length && isSpace(Str.slice(cursor, cursor + STEP)(text))) {
+    cursor += STEP;
+  }
+  return cursor;
+};
+
+const readWordToken = (text: string, start: number): readonly [Option.Option<string>, number] => {
+  let cursor = start;
+  while (cursor < text.length && !isSpace(Str.slice(cursor, cursor + STEP)(text))) {
+    cursor += STEP;
+  }
+  return [Option.some(Str.slice(start, cursor)(text)), cursor];
+};
+
+const readQuotedToken = (
+  text: string,
+  start: number,
+): Option.Option<readonly [Option.Option<string>, number]> =>
+  pipe(
+    indexOfFrom(text, QUOTE, start + STEP),
+    Option.map((close): readonly [Option.Option<string>, number] => {
+      if (close > start + STEP) {
+        return [Option.some(Str.slice(start + STEP, close)(text)), close + STEP];
+      }
+      return [Option.none(), close + STEP];
+    }),
+  );
+
+const nextTagStep = (
+  text: string,
+  start: number,
+): Option.Option<readonly [Option.Option<string>, number]> => {
+  const cursor = skipSpaces(text, start);
+  if (cursor >= text.length) {
+    return Option.none();
+  }
+  if (Str.slice(cursor, cursor + STEP)(text) === QUOTE) {
+    const quoted = readQuotedToken(text, cursor);
+    if (Option.isSome(quoted)) {
+      return quoted;
+    }
+  }
+  return Option.some(readWordToken(text, cursor));
+};
+
+const tokenizeTagList = (text: string): readonly string[] =>
+  pipe(
+    Arr.unfold(START, (cursor) => nextTagStep(text, cursor)),
+    Arr.getSomes,
+  );
 
 const userOf: (user: SoundcloudUser) => CreatorInput = creatorFrom({
   provider: PROVIDER_ID.soundcloud,
@@ -25,18 +91,7 @@ const creditsOf = (user: SoundcloudUser | null | undefined): readonly CreatorInp
 const tagListOf = (tagList: string | null | undefined): readonly string[] =>
   pipe(
     Option.fromNullishOr(tagList),
-    Option.map((text) => Arr.fromIterable(Str.matchAll(TAG)(text))),
-    Option.map(
-      Arr.map(({ groups }) =>
-        pipe(
-          Option.fromUndefinedOr(groups),
-          Option.flatMap(({ quoted, bare }) =>
-            Option.orElse(Option.fromUndefinedOr(quoted), () => Option.fromUndefinedOr(bare)),
-          ),
-        ),
-      ),
-    ),
-    Option.map(Arr.getSomes),
+    Option.map(tokenizeTagList),
     Option.getOrElse((): readonly string[] => []),
   );
 

@@ -1,4 +1,4 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import { SIGNAL_KIND } from "#/config";
 import { epochOr } from "#/providers/observe";
@@ -7,14 +7,28 @@ import type { Observation, SubjectInput } from "#/signal";
 import { LIKED, LIKED_RATING, WEB } from "./api.ts";
 import type { LetterboxdEntry } from "./schemas.ts";
 
-/** @hime5 web.providers.letterboxd.subjects.film-slug */
-const FILM_SLUG = /\/film\/(?<slug>[^/]+)\//u;
+/** @hime5 web.providers.letterboxd.subjects.film-segment */
+const FILM_SEGMENT = "film";
+/** @hime5 web.providers.letterboxd.subjects.path-separator */
+const PATH_SEPARATOR = "/";
+/** @hime5 web.providers.letterboxd.subjects.next-segment */
+const NEXT_SEGMENT = 1;
+/** @hime5 web.providers.letterboxd.subjects.after-slug */
+const AFTER_SLUG = 2;
 
 const slugOf = (link: string): Option.Option<string> =>
   pipe(
-    Option.fromNullishOr(FILM_SLUG.exec(link)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
-    Option.flatMap(({ slug }) => Option.fromNullishOr(slug)),
+    Option.some(link),
+    Option.filter((raw) => URL.canParse(raw)),
+    Option.map((raw) => Str.split(new URL(raw).pathname, PATH_SEPARATOR)),
+    Option.flatMap((segments) =>
+      pipe(
+        Arr.findFirstIndex(segments, (segment) => segment === FILM_SEGMENT),
+        Option.filter((index) => index + AFTER_SLUG < segments.length),
+        Option.flatMap((index) => Arr.get(segments, index + NEXT_SEGMENT)),
+      ),
+    ),
+    Option.filter(Str.isNonEmpty),
   );
 
 const filmOf = (entry: LetterboxdEntry): Option.Option<SubjectInput> =>

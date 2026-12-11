@@ -1,4 +1,5 @@
 import { Clock, Effect, Option, String as Str, pipe } from "effect";
+import { parse } from "node-html-parser";
 import { Secret, TOTP } from "otpauth";
 
 import type { Credential } from "#/connection";
@@ -17,8 +18,10 @@ const LOGIN_ORIGIN = "https://account.nicovideo.jp";
 const LOGIN_PAGE = `${LOGIN_ORIGIN}/login`;
 /** @hime5 web.providers.niconico.login.mfa-marker */
 const MFA_MARKER = "oneTimePw";
-/** @hime5 web.providers.niconico.login.form-action */
-const FORM_ACTION = /<form[^>]+action="(?<action>[^"]+)"/u;
+/** @hime5 web.providers.niconico.login.form-selector */
+const FORM_SELECTOR = "form[action]";
+/** @hime5 web.providers.niconico.login.action-attr */
+const ACTION_ATTR = "action";
 /** @hime5 web.providers.niconico.login.device-name */
 const DEVICE_NAME = "konomi";
 
@@ -37,10 +40,10 @@ const loginOf = (credential: Credential): Effect.Effect<Login, CredentialRejecte
 
 const mfaActionOf = (page: string, base: string): Effect.Effect<string, ProviderUnavailable> =>
   pipe(
-    Option.fromNullishOr(FORM_ACTION.exec(page)),
-    Option.flatMap(({ groups }) => Option.fromUndefinedOr(groups)),
-    Option.flatMap((groups) => Option.fromUndefinedOr(groups["action"])),
-    Option.map((action) => new URL(pipe(action, Str.replaceAll("&amp;", "&")), base).href),
+    Option.fromNullishOr(parse(page).querySelector(FORM_SELECTOR)),
+    Option.flatMap((form) => Option.fromUndefinedOr(form.getAttribute(ACTION_ATTR))),
+    Option.filter(Str.isNonEmpty),
+    Option.map((action) => new URL(action, base).href),
     Effect.fromOption,
     Effect.mapError(() => ProviderUnavailable.make({ message: "niconico changed its MFA page" })),
   );

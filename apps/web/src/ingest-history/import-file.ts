@@ -54,10 +54,17 @@ const failureOf = (error: Readonly<{ value: unknown }> | null): ImportFailed =>
 const Recorded = Schema.Struct({ recorded: Schema.Finite });
 
 /** @hime5 web.ingest-history.import-file.byte-order-mark */
-const BYTE_ORDER_MARK = /^\uFEFF/u;
+const BYTE_ORDER_MARK = "\uFEFF";
+
+const stripBom = (text: string): string => {
+  if (Str.startsWith(BYTE_ORDER_MARK)(text)) {
+    return Str.slice(BYTE_ORDER_MARK.length)(text);
+  }
+  return text;
+};
 
 const rowsOf = (text: string): Effect.Effect<readonly ImportRow[], ImportFailed> =>
-  Stream.make(pipe(text, Str.replace(BYTE_ORDER_MARK, ""))).pipe(
+  Stream.make(stripBom(text)).pipe(
     Stream.pipeThroughChannel(Csv.decodeString({ headers: true, ignoreEmptyLines: true })),
     Stream.runCollect,
     Effect.mapError(({ line, message }) =>

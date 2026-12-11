@@ -12,16 +12,28 @@ const SECONDS_PER_MINUTE = 60;
 const SECONDS_PER_HOUR = 3600;
 /** @hime5 web.providers.netflix.subjects.unreadable */
 const UNREADABLE = 0;
-/** @hime5 web.providers.netflix.subjects.clock */
-const CLOCK = /^(?<hours>\d+):(?<minutes>\d+):(?<seconds>\d+)$/u;
+/** @hime5 web.providers.netflix.subjects.clock-separator */
+const CLOCK_SEPARATOR = ":";
+/** @hime5 web.providers.netflix.subjects.clock-parts */
+const CLOCK_PARTS = 3;
+
+/** @hime5 web.providers.netflix.subjects.digits */
+const DIGITS = "0123456789";
+
+const isDigits = (text: string): boolean =>
+  Str.isNonEmpty(text) &&
+  pipe(
+    Str.split(text, ""),
+    Arr.every((char) => Str.includes(char)(DIGITS)),
+  );
 
 const secondsOf = (duration: string): number =>
   pipe(
-    Str.trim(duration),
-    (clock) => Option.fromNullishOr(CLOCK.exec(clock)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
+    Str.split(Str.trim(duration), CLOCK_SEPARATOR),
+    Option.some,
+    Option.filter((parts) => parts.length === CLOCK_PARTS && pipe(parts, Arr.every(isDigits))),
     Option.map(
-      ({ hours, minutes, seconds }) =>
+      ([hours, minutes, seconds]) =>
         Number(hours) * SECONDS_PER_HOUR + Number(minutes) * SECONDS_PER_MINUTE + Number(seconds),
     ),
     Option.getOrElse(() => UNREADABLE),

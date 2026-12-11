@@ -1,7 +1,6 @@
-import { Array as Arr, Match, Option, String as Str, pipe } from "effect";
+import { Array as Arr, DateTime, Match, Option, String as Str, pipe } from "effect";
 
 import { PROVIDER_ID, SIGNAL_KIND } from "#/config";
-import { parsedEpoch } from "#/providers/epoch";
 import { cellOf } from "#/providers/export-cell";
 import { observationsOf } from "#/providers/observe";
 import { splitTitleSubjectOf } from "#/providers/title-subject";
@@ -16,12 +15,29 @@ const SEASON = /^(?:season|staffel|saison|temporada|シーズン)\s*\d+|^第\s*\
 /** @hime5 web.providers.prime-video.subjects.separator */
 const SEPARATOR = /\s*[:：]\s*|\s+-\s+/u;
 /** @hime5 web.providers.prime-video.subjects.utc-suffix */
-const UTC_SUFFIX = /\s*UTC$/iu;
-/** @hime5 web.providers.prime-video.subjects.zoned */
-const ZONED = /(?:Z|[+-]\d{2}:?\d{2})$/u;
-/** @hime5 web.providers.prime-video.subjects.playback-hour */
-const PLAYBACK_HOUR =
-  /^(?<month>\d{1,2})\/(?<day>\d{1,2})\/(?<year>\d{4})\s+(?<hour>\d{1,2}):(?<minute>\d{2}):(?<second>\d{2})$/u;
+const UTC_SUFFIX = "utc";
+/** @hime5 web.providers.prime-video.subjects.start */
+const START = 0;
+/** @hime5 web.providers.prime-video.subjects.date-time-parts */
+const DATE_TIME_PARTS = 2;
+/** @hime5 web.providers.prime-video.subjects.date-parts */
+const DATE_PARTS = 3;
+/** @hime5 web.providers.prime-video.subjects.time-parts */
+const TIME_PARTS = 3;
+/** @hime5 web.providers.prime-video.subjects.min-short-digits */
+const MIN_SHORT_DIGITS = 1;
+/** @hime5 web.providers.prime-video.subjects.max-short-digits */
+const MAX_SHORT_DIGITS = 2;
+/** @hime5 web.providers.prime-video.subjects.year-digits */
+const YEAR_DIGITS = 4;
+/** @hime5 web.providers.prime-video.subjects.two-digits */
+const TWO_DIGITS = 2;
+/** @hime5 web.providers.prime-video.subjects.date-separator */
+const DATE_SEPARATOR = "/";
+/** @hime5 web.providers.prime-video.subjects.time-separator */
+const TIME_SEPARATOR = ":";
+/** @hime5 web.providers.prime-video.subjects.space */
+const SPACE = " ";
 /** @hime5 web.providers.prime-video.subjects.first-month */
 const FIRST_MONTH = 1;
 /** @hime5 web.providers.prime-video.subjects.unmetered */
@@ -29,19 +45,72 @@ const UNMETERED = 0;
 /** @hime5 web.providers.prime-video.subjects.series-name-parts */
 const SERIES_NAME_PARTS = 1;
 
-const zonedOf = (iso: string): string =>
-  Match.value(ZONED.test(iso)).pipe(
-    Match.when(true, () => iso),
-    Match.orElse(() => `${iso}Z`),
-  );
+const isAsciiDigit = (char: string): boolean => char >= "0" && char <= "9";
+
+const isDigitsInRange = (text: string, min: number, max: number): boolean =>
+  text.length >= min && text.length <= max && Arr.every(Str.split(text, ""), isAsciiDigit);
+
+const stripUtcSuffix = (text: string): string => {
+  const trimmed = Str.trim(text);
+  if (Str.endsWith(UTC_SUFFIX)(Str.toLowerCase(trimmed))) {
+    return Str.trim(Str.slice(START, trimmed.length - UTC_SUFFIX.length)(trimmed));
+  }
+  return trimmed;
+};
 
 const isoEpochOf = (text: string): Option.Option<number> =>
-  pipe(text, Str.replace(UTC_SUFFIX, ""), Str.replace(" ", "T"), zonedOf, Option.some, parsedEpoch);
-
-const playbackHourEpochOf = (text: string): Option.Option<number> =>
   pipe(
-    Option.fromNullishOr(PLAYBACK_HOUR.exec(text)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
+    text,
+    stripUtcSuffix,
+    Str.replace(SPACE, "T"),
+    DateTime.make,
+    Option.map(DateTime.toEpochMillis),
+  );
+
+/** @hime5 web.providers.prime-video.subjects.index-zero */
+const INDEX_ZERO = 0;
+/** @hime5 web.providers.prime-video.subjects.index-one */
+const INDEX_ONE = 1;
+/** @hime5 web.providers.prime-video.subjects.index-two */
+const INDEX_TWO = 2;
+
+const playbackHourEpochOf = (text: string): Option.Option<number> => {
+  const parts = pipe(Str.split(Str.trim(text), SPACE), Arr.filter(Str.isNonEmpty));
+  if (parts.length !== DATE_TIME_PARTS) {
+    return Option.none();
+  }
+  return pipe(
+    Option.all({
+      datePart: Arr.get(parts, INDEX_ZERO),
+      timePart: Arr.get(parts, INDEX_ONE),
+    }),
+    Option.flatMap(({ datePart, timePart }) => {
+      const dateParts = Str.split(datePart, DATE_SEPARATOR);
+      const timeParts = Str.split(timePart, TIME_SEPARATOR);
+      if (dateParts.length !== DATE_PARTS || timeParts.length !== TIME_PARTS) {
+        return Option.none();
+      }
+      return Option.all({
+        month: Option.filter(Arr.get(dateParts, INDEX_ZERO), (value) =>
+          isDigitsInRange(value, MIN_SHORT_DIGITS, MAX_SHORT_DIGITS),
+        ),
+        day: Option.filter(Arr.get(dateParts, INDEX_ONE), (value) =>
+          isDigitsInRange(value, MIN_SHORT_DIGITS, MAX_SHORT_DIGITS),
+        ),
+        year: Option.filter(Arr.get(dateParts, INDEX_TWO), (value) =>
+          isDigitsInRange(value, YEAR_DIGITS, YEAR_DIGITS),
+        ),
+        hour: Option.filter(Arr.get(timeParts, INDEX_ZERO), (value) =>
+          isDigitsInRange(value, MIN_SHORT_DIGITS, MAX_SHORT_DIGITS),
+        ),
+        minute: Option.filter(Arr.get(timeParts, INDEX_ONE), (value) =>
+          isDigitsInRange(value, TWO_DIGITS, TWO_DIGITS),
+        ),
+        second: Option.filter(Arr.get(timeParts, INDEX_TWO), (value) =>
+          isDigitsInRange(value, TWO_DIGITS, TWO_DIGITS),
+        ),
+      });
+    }),
     Option.map(({ year, month, day, hour, minute, second }) =>
       Date.UTC(
         Number(year),
@@ -54,6 +123,7 @@ const playbackHourEpochOf = (text: string): Option.Option<number> =>
     ),
     Option.filter(Number.isFinite),
   );
+};
 
 const isSession = (row: ViewingRow): row is SessionViewingRow => VIEWING_COLUMN.startedAt in row;
 
