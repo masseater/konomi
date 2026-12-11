@@ -26,7 +26,7 @@ const secondsOf = (duration: string): number =>
   pipe(
     Str.split(Str.trim(duration), CLOCK_SEPARATOR),
     Option.some,
-    Option.filter((parts) => parts.length === CLOCK_PARTS && Arr.every(parts, isDigits)),
+    Option.filter((parts) => parts.length === CLOCK_PARTS && pipe(parts, Arr.every(isDigits))),
     Option.map(
       ([hours, minutes, seconds]) =>
         Number(hours) * SECONDS_PER_HOUR + Number(minutes) * SECONDS_PER_MINUTE + Number(seconds),

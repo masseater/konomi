@@ -17,36 +17,65 @@ const STEP = 1;
 
 const isSpace = (char: string): boolean => Str.isEmpty(Str.trim(char));
 
-const tokenizeTagList = (text: string): readonly string[] => {
-  const tokens: string[] = [];
-  let cursor = START;
-  while (cursor < text.length) {
-    while (cursor < text.length && isSpace(Str.slice(cursor, cursor + STEP)(text))) {
-      cursor += STEP;
-    }
-    if (cursor >= text.length) {
-      break;
-    }
-    if (text[cursor] === QUOTE) {
-      const close = text.indexOf(QUOTE, cursor + STEP);
-      if (close > cursor + STEP) {
-        tokens.push(Str.slice(cursor + STEP, close)(text));
-        cursor = close + STEP;
-        continue;
-      }
-      if (close === cursor + STEP) {
-        cursor = close + STEP;
-        continue;
-      }
-    }
-    const tokenStart = cursor;
-    while (cursor < text.length && !isSpace(Str.slice(cursor, cursor + STEP)(text))) {
-      cursor += STEP;
-    }
-    tokens.push(Str.slice(tokenStart, cursor)(text));
+const indexOfFrom = (text: string, needle: string, from: number): Option.Option<number> =>
+  pipe(
+    Str.slice(from)(text),
+    Str.indexOf(needle),
+    Option.map((offset) => from + offset),
+  );
+
+const skipSpaces = (text: string, start: number): number => {
+  let cursor = start;
+  while (cursor < text.length && isSpace(Str.slice(cursor, cursor + STEP)(text))) {
+    cursor += STEP;
   }
-  return tokens;
+  return cursor;
 };
+
+const readWordToken = (text: string, start: number): readonly [Option.Option<string>, number] => {
+  let cursor = start;
+  while (cursor < text.length && !isSpace(Str.slice(cursor, cursor + STEP)(text))) {
+    cursor += STEP;
+  }
+  return [Option.some(Str.slice(start, cursor)(text)), cursor];
+};
+
+const readQuotedToken = (
+  text: string,
+  start: number,
+): Option.Option<readonly [Option.Option<string>, number]> =>
+  pipe(
+    indexOfFrom(text, QUOTE, start + STEP),
+    Option.map((close): readonly [Option.Option<string>, number] => {
+      if (close > start + STEP) {
+        return [Option.some(Str.slice(start + STEP, close)(text)), close + STEP];
+      }
+      return [Option.none(), close + STEP];
+    }),
+  );
+
+const nextTagStep = (
+  text: string,
+  start: number,
+): Option.Option<readonly [Option.Option<string>, number]> => {
+  const cursor = skipSpaces(text, start);
+  if (cursor >= text.length) {
+    return Option.none();
+  }
+  if (Str.slice(cursor, cursor + STEP)(text) === QUOTE) {
+    const quoted = readQuotedToken(text, cursor);
+    if (Option.isSome(quoted)) {
+      return quoted;
+    }
+  }
+  return Option.some(readWordToken(text, cursor));
+};
+
+const tokenizeTagList = (text: string): readonly string[] =>
+  pipe(
+    Arr.unfold(START, (cursor) => nextTagStep(text, cursor)),
+    Arr.getSomes,
+  );
 
 const userOf: (user: SoundcloudUser) => CreatorInput = creatorFrom({
   provider: PROVIDER_ID.soundcloud,

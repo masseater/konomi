@@ -56,6 +56,12 @@ const INDEX_ONE = 1;
 /** @hime5 web.providers.youtube.subjects.index-two */
 const INDEX_TWO = 2;
 
+const twoDigitSeconds = (parts: readonly string[], index: number): Option.Option<string> =>
+  pipe(
+    Arr.get(parts, index),
+    Option.filter((value) => value.length === SECOND_DIGITS),
+  );
+
 export const clockSecondsOf = (text: string | null | undefined): Option.Option<number> =>
   pipe(
     Option.fromNullishOr(text),
@@ -63,17 +69,14 @@ export const clockSecondsOf = (text: string | null | undefined): Option.Option<n
     Option.filter(
       (parts) =>
         (parts.length === MINUTE_SECOND_PARTS || parts.length === HOUR_MINUTE_SECOND_PARTS) &&
-        Arr.every(parts, isDigits),
+        pipe(parts, Arr.every(isDigits)),
     ),
     Option.flatMap((parts) => {
       if (parts.length === MINUTE_SECOND_PARTS) {
         return pipe(
           Option.all({
             minutes: Arr.get(parts, INDEX_ZERO),
-            seconds: Option.filter(
-              Arr.get(parts, INDEX_ONE),
-              (value) => value.length === SECOND_DIGITS,
-            ),
+            seconds: twoDigitSeconds(parts, INDEX_ONE),
           }),
           Option.map(
             ({ minutes, seconds }) => Number(minutes) * SECONDS_PER_MINUTE + Number(seconds),
@@ -84,10 +87,7 @@ export const clockSecondsOf = (text: string | null | undefined): Option.Option<n
         Option.all({
           hours: Arr.get(parts, INDEX_ZERO),
           minutes: Arr.get(parts, INDEX_ONE),
-          seconds: Option.filter(
-            Arr.get(parts, INDEX_TWO),
-            (value) => value.length === SECOND_DIGITS,
-          ),
+          seconds: twoDigitSeconds(parts, INDEX_TWO),
         }),
         Option.map(
           ({ hours, minutes, seconds }) =>

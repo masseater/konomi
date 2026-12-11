@@ -56,24 +56,39 @@ const scriptsOf = (page: string): readonly string[] =>
     Arr.reverse,
   );
 
+const indexOfFrom = (text: string, needle: string, from: number): Option.Option<number> =>
+  pipe(
+    Str.slice(from)(text),
+    Str.indexOf(needle),
+    Option.map((offset) => from + offset),
+  );
+
+const candidateAt = (script: string, found: number): Option.Option<string> => {
+  const valueStart = found + CLIENT_ID_MARKER.length;
+  const previous = Str.slice(found - STEP, found)(script);
+  if (found <= START || (previous !== "{" && previous !== ",")) {
+    return Option.none();
+  }
+  return pipe(
+    indexOfFrom(script, QUOTE, valueStart),
+    Option.filter((valueEnd) => valueEnd > valueStart),
+    Option.map((valueEnd) => Str.slice(valueStart, valueEnd)(script)),
+    Option.filter(isWord),
+  );
+};
+
 const clientIdIn = (script: string): Option.Option<string> => {
   let cursor = START;
   while (cursor < script.length) {
-    const found = script.indexOf(CLIENT_ID_MARKER, cursor);
-    if (found < START) {
+    const found = indexOfFrom(script, CLIENT_ID_MARKER, cursor);
+    if (Option.isNone(found)) {
       return Option.none();
     }
-    const valueStart = found + CLIENT_ID_MARKER.length;
-    if (found > START && (script[found - STEP] === "{" || script[found - STEP] === ",")) {
-      const valueEnd = script.indexOf(QUOTE, valueStart);
-      if (valueEnd > valueStart) {
-        const candidate = Str.slice(valueStart, valueEnd)(script);
-        if (isWord(candidate)) {
-          return Option.some(candidate);
-        }
-      }
+    const candidate = candidateAt(script, found.value);
+    if (Option.isSome(candidate)) {
+      return candidate;
     }
-    cursor = valueStart;
+    cursor = found.value + CLIENT_ID_MARKER.length;
   }
   return Option.none();
 };
