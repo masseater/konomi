@@ -17,10 +17,15 @@ const CLOCK_SEPARATOR = ":";
 /** @hime5 web.providers.netflix.subjects.clock-parts */
 const CLOCK_PARTS = 3;
 
-const isAsciiDigit = (char: string): boolean => char >= "0" && char <= "9";
+/** @hime5 web.providers.netflix.subjects.digits */
+const DIGITS = "0123456789";
 
 const isDigits = (text: string): boolean =>
-  Str.isNonEmpty(text) && Arr.every(Str.split(text, ""), isAsciiDigit);
+  Str.isNonEmpty(text) &&
+  pipe(
+    Str.split(text, ""),
+    Arr.every((char) => Str.includes(char)(DIGITS)),
+  );
 
 const secondsOf = (duration: string): number =>
   pipe(

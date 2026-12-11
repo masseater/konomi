@@ -38,14 +38,15 @@ const isAssetScriptUrl = (src: string): boolean => {
   );
 };
 
-const isAsciiWord = (char: string): boolean =>
-  (char >= "a" && char <= "z") ||
-  (char >= "A" && char <= "Z") ||
-  (char >= "0" && char <= "9") ||
-  char === "_";
+/** @hime5 web.providers.soundcloud.client-id.word-chars */
+const WORD_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
 
 const isWord = (text: string): boolean =>
-  Str.isNonEmpty(text) && Arr.every(Str.split(text, ""), isAsciiWord);
+  Str.isNonEmpty(text) &&
+  pipe(
+    Str.split(text, ""),
+    Arr.every((char) => Str.includes(char)(WORD_CHARS)),
+  );
 
 const scriptsOf = (page: string): readonly string[] =>
   pipe(
@@ -57,11 +58,7 @@ const scriptsOf = (page: string): readonly string[] =>
   );
 
 const indexOfFrom = (text: string, needle: string, from: number): Option.Option<number> =>
-  pipe(
-    Str.slice(from)(text),
-    Str.indexOf(needle),
-    Option.map((offset) => from + offset),
-  );
+  Option.map(Str.indexOf(needle)(Str.slice(from)(text)), (offset) => from + offset);
 
 const candidateAt = (script: string, found: number): Option.Option<string> => {
   const valueStart = found + CLIENT_ID_MARKER.length;
