@@ -9,66 +9,66 @@ registry: https://npm.flatt.tech/
 catalogMode: prefer
 
 catalog:
-  "@tanstack/react-router": 1.170.46
+  "@tanstack/react-router": 1.171.0
   react: 19.3.1
   react-dom: 19.3.1
   "@tailwindcss/vite": 4.3.5
   "@types/react": 19.3.3
   "@types/react-dom": 19.3.0
-  "@better-auth/drizzle-adapter": 1.7.29
+  "@better-auth/drizzle-adapter": 1.7.30
   "@tanstack/react-devtools": 0.10.15
-  "@tanstack/react-router-devtools": 1.167.4
+  "@tanstack/react-router-devtools": 1.167.5
   "@tanstack/react-router-ssr-query": 1.167.3
   class-variance-authority: 0.7.1
   clsx: 2.1.1
   scheduler: 0.28.0
-  tailwind-merge: 3.7.1
+  tailwind-merge: 3.7.3
   tw-animate-css: 1.4.0
   "@tanstack/devtools-vite": 0.8.7
-  auth: 1.7.29
+  auth: 1.7.30
   "@r_masseater/msch": 0.167.0
-  "@cloudflare/workers-types": 5.20261129.1
-  "@effect/platform-node": 4.2.0
+  "@cloudflare/workers-types": 5.20261207.1
+  "@effect/platform-node": 4.2.1
   "@types/node": 26.6.11
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
-  "@tanstack/react-query-devtools": 5.108.4
-  "@vitejs/plugin-react": 6.3.0
-  "@vitejs/plugin-rsc": 0.5.39
-  "@tanstack/intent": 0.5.6
-  jose: 6.2.18
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  "@tanstack/react-query-devtools": 5.108.7
+  "@vitejs/plugin-react": 6.3.1
+  "@vitejs/plugin-rsc": 0.5.41
+  "@tanstack/intent": 0.5.7
+  jose: 6.3.1
   otpauth: 9.6.0
-  "@better-auth/mcp": 1.7.29
-  "@better-auth/oauth-provider": 1.7.29
-  "@modelcontextprotocol/client": 2.4.0
+  "@better-auth/mcp": 1.7.30
+  "@better-auth/oauth-provider": 1.7.30
+  "@modelcontextprotocol/client": 2.5.0
   fast-xml-parser: 5.12.1
   "@nodable/entities": 3.1.0
-  node-html-parser: 9.0.7
+  node-html-parser: 9.0.17
   psn-api: 2.18.1
-  "@modelcontextprotocol/server": 2.4.0
+  "@modelcontextprotocol/server": 2.5.0
   "@r_masseater/web-vitals-flow": 0.6.0
-  "@r_masseater/workers-tracing": 0.13.0
+  "@r_masseater/workers-tracing": 0.14.0
   "@book000/pixivts": 0.64.0
   "@r_masseater/masseater-utils": 0.20.1
 catalogs:
   stack:
-    "@distilled.cloud/cloudflare": 1.0.0-rc.20
-    "@effect/atom-react": 4.2.0
+    "@distilled.cloud/cloudflare": 1.0.0-rc.23
+    "@effect/atom-react": 4.2.1
     "@effect/tsgo": 0.74.3
     "@elysiajs/eden": 1.4.9
-    "@tanstack/react-query": 5.108.4
-    "@tanstack/react-start": 1.170.0
+    "@tanstack/react-query": 5.108.7
+    "@tanstack/react-start": 1.170.1
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     "@alchemy.run/fly": 2.0.0-beta.88
     alchemy: 2.0.0-beta.88
-    better-auth: 1.7.29
+    better-auth: 1.7.30
     drizzle-kit: 1.0.0-rc.5-ab785fc
     drizzle-orm: 1.0.0-rc.5-ab785fc
     eden-tanstack-react-query: 0.5.1
-    effect: 4.2.0
+    effect: 4.2.1
     elysia: 1.4.32
     fallow: 3.51.0
     fallow-type-aware: 3.51.0
-    radix-ui: 1.8.1
+    radix-ui: 1.8.4
     tailwindcss: 4.3.5
     typescript: 7.1.0-beta
     vite-plus: 1.9.0
