@@ -46,7 +46,8 @@ catalog:
   psn-api: 2.18.1
   "@modelcontextprotocol/server": 2.5.0
   "@r_masseater/web-vitals-flow": 0.6.0
-  "@r_masseater/workers-tracing": 0.14.1
+  "@r_masseater/workers-tracing": 0.14.2
+  "@r_masseater/workers-otel": 0.10.0
   "@book000/pixivts": 0.64.0
   "@r_masseater/masseater-utils": 0.20.1
 catalogs:
@@ -84,6 +85,8 @@ permissions:
   "@r_masseater/masseater-utils":
     skills: true
   "@r_masseater/web-vitals-flow":
+    skills: true
+  "@r_masseater/workers-otel":
     skills: true
   "@r_masseater/workers-tracing":
     skills: true
