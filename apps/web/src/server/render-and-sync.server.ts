@@ -14,10 +14,13 @@ const renderPage = (request: Request): Promise<Response> =>
     ),
   );
 
+/** @hime5 web.server.sync-and-embed */
+const syncAndEmbed = syncAll.pipe(Effect.andThen(embedPendingSubjects));
+
 const worker: ExportedHandler = {
   fetch: renderPage,
   scheduled: (_controller, _env, context) => {
-    context.waitUntil(runRequest(Effect.andThen(syncAll, embedPendingSubjects)));
+    context.waitUntil(runRequest(syncAndEmbed));
   },
 };
 
