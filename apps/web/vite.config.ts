@@ -28,7 +28,7 @@ export default defineConfig({
       "deploy:production": {
         command: [
           "alchemy deploy --stage production --yes",
-          `WORKERS_TRACES_SINK=masseater-dev-trace-sink workers-traces --request https://konomi.masseater.dev/ --expect GET --expect "GET /" --wait 300`,
+          'workers-traces --request https://konomi.masseater.dev/ --expect GET --expect "GET /" --wait 300',
         ],
         cache: false,
       },

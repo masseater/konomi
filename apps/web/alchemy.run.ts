@@ -1,7 +1,7 @@
 import { D1, Vectorize, Website, Workers, providers, state } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { SECURITY_HEADERS, assetHeaders } from "@r_masseater/masseater-utils/security-headers";
-import { withWorkersTracing } from "@r_masseater/masseater-utils/workers-tracing/alchemy";
+import { withWorkersTracing } from "@r_masseater/workers-otel/workers-tracing/alchemy";
 import { RemovalPolicy, Stack, makeRandom } from "alchemy";
 import { Config, Effect, Hash, Schema } from "effect";
 import { STATIC_PAGE_HEADERS } from "security-headers";
