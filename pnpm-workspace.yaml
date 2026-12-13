@@ -46,13 +46,12 @@ catalog:
   psn-api: 2.18.1
   "@modelcontextprotocol/server": 2.5.0
   "@r_masseater/web-vitals-flow": 0.6.0
-  "@r_masseater/workers-tracing": 0.14.2
+  "@r_masseater/workers-tracing": 0.14.3
   "@r_masseater/workers-otel": 0.10.0
   "@book000/pixivts": 0.64.0
   "@r_masseater/masseater-utils": 0.20.1
 catalogs:
   stack:
-    "@distilled.cloud/cloudflare": 1.0.0-rc.23
     "@effect/atom-react": 4.2.1
     "@effect/tsgo": 0.77.1
     "@elysiajs/eden": 1.4.9
