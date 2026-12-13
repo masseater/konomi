@@ -86,8 +86,9 @@ export const readTasteNote: Effect.Effect<
       kinds: Option.none(),
       types: Option.none(),
       providers: Option.none(),
-      sinceMs: Option.some(
-        Option.match(note, { onNone: () => NEVER, onSome: ({ coversUntilMs }) => coversUntilMs }),
+      sinceMs: note.pipe(
+        Option.match({ onNone: () => NEVER, onSome: ({ coversUntilMs }) => coversUntilMs }),
+        Option.some,
       ),
       untilMs: Option.none(),
       limit: SINCE_LIMIT,

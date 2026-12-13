@@ -1,4 +1,4 @@
-import { Array as Arr, DateTime, Match, Option, String as Str, pipe } from "effect";
+import { Array as Arr, DateTime, Match, Number as Num, Option, String as Str, pipe } from "effect";
 
 import { PROVIDER_ID, SIGNAL_KIND } from "#/config";
 import { cellOf } from "#/providers/export-cell";
@@ -48,7 +48,8 @@ const SERIES_NAME_PARTS = 1;
 const isAsciiDigit = (char: string): boolean => char >= "0" && char <= "9";
 
 const isDigitsInRange = (text: string, min: number, max: number): boolean =>
-  text.length >= min && text.length <= max && Arr.every(Str.split(text, ""), isAsciiDigit);
+  Num.between(text.length, { minimum: min, maximum: max }) &&
+  Arr.every(Str.split(text, ""), isAsciiDigit);
 
 const stripUtcSuffix = (text: string): string => {
   const trimmed = Str.trim(text);

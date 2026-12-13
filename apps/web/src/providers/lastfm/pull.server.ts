@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Match, Option, pipe } from "effect";
+import { Array as Arr, Effect, Match, Number as Num, Option, pipe } from "effect";
 
 import { SIGNAL_KIND } from "#/config";
 import { cursorStateOf } from "#/providers/cursor-state";
@@ -89,7 +89,7 @@ const latestUtsOf = (
     Arr.map((track) => Option.map(Option.fromNullishOr(track.date), ({ uts }) => uts)),
     Arr.getSomes,
     Arr.appendAll(Option.toArray(previous)),
-    Arr.match({ onEmpty: Option.none, onNonEmpty: (all) => Option.some(Math.max(...all)) }),
+    Arr.match({ onEmpty: Option.none, onNonEmpty: (all) => Option.some(Arr.max(all, Num.Order)) }),
   );
 
 export const pullLastfm = pullOf({

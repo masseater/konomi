@@ -90,15 +90,7 @@ export default defineConfig({
     "philtzjp/skills": {
       commit: "424718e05b97880ba2b20d0318bd1174ae1a0144",
       root: ".agents/skills",
-      skills: [
-        "analytics",
-        "db",
-        "e2etest",
-        "errorpage",
-        "japanese",
-        "knowledge-elicitation",
-        "m4l-project",
-      ],
+      skills: ["analytics", "db", "e2e", "errorpage", "japanese", "m4l-project"],
     },
     "shadcn-ui/ui": {
       commit: "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",

@@ -1,4 +1,4 @@
-import { Array as Arr, Equivalence, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Equivalence, Number as Num, Option, String as Str, pipe } from "effect";
 
 /** @hime5 web.providers.netflix.dates.order */
 type Order = Readonly<{ year: number; month: number; day: number }>;
@@ -37,7 +37,9 @@ const calendarDayOf = ({ year, month, day }: CalendarDay): Option.Option<number>
   const nextMonth = Date.UTC(year, month, FIRST);
   return pipe(
     Option.some(epoch),
-    Option.filter(() => month >= FIRST && month <= LAST_MONTH && day >= FIRST),
+    Option.filter(
+      () => Num.between(month, { minimum: FIRST, maximum: LAST_MONTH }) && day >= FIRST,
+    ),
     Option.filter((found) => found < nextMonth),
   );
 };

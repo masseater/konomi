@@ -1,5 +1,5 @@
 import type { Schema, Option } from "effect";
-import { Array as Arr, Effect, Layer, Match, Option as Opt, Ref } from "effect";
+import { Array as Arr, Effect, Layer, Match, Number as Num, Option as Opt, Ref } from "effect";
 import type { Cookies } from "effect/http";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
@@ -34,7 +34,7 @@ const okResponse = (
       Effect.fail(ProviderUnavailable.make({ message: `${request.url} did not answer` })),
     ),
     Effect.filterOrFail(
-      ({ status }) => status >= OK_MIN && status <= OK_MAX,
+      ({ status }) => Num.between(status, { minimum: OK_MIN, maximum: OK_MAX }),
       ({ status }) => failureOf(request.url, status),
     ),
   );
