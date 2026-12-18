@@ -11,7 +11,6 @@
     "@effect/tsgo": "catalog:stack",
     "@r_masseater/msch": "catalog:",
     "@r_masseater/workers-tracing": "catalog:",
-    "@tanstack/intent": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "fallow": "catalog:stack",
@@ -27,21 +26,5 @@
   },
   "engines": {
     "node": "26.15.0"
-  },
-  "intent": {
-    "skills": [
-      "@tanstack/devtools-vite",
-      "@tanstack/react-start",
-      "drizzle-kit",
-      "@tanstack/devtools",
-      "@tanstack/devtools-event-client",
-      "@tanstack/match-sorter-utils",
-      "@tanstack/router-core",
-      "@tanstack/start-client-core",
-      "@tanstack/virtual-file-routes",
-      "@tanstack/router-plugin",
-      "@tanstack/start-server-core",
-      "fallow"
-    ]
   }
 }

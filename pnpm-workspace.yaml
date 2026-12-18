@@ -34,7 +34,6 @@ catalog:
   "@tanstack/react-query-devtools": 5.108.7
   "@vitejs/plugin-react": 6.3.1
   "@vitejs/plugin-rsc": 0.5.41
-  "@tanstack/intent": 0.5.7
   jose: 6.3.1
   otpauth: 9.6.0
   "@better-auth/mcp": 1.7.30
