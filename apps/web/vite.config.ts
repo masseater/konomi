@@ -26,10 +26,8 @@ export default defineConfig({
       login: { command: "alchemy profile edit --add Cloudflare", cache: false },
       deploy: { command: "alchemy deploy", cache: false },
       "deploy:production": {
-        command: [
-          "alchemy deploy --stage production --yes",
-          'workers-traces --request https://konomi.masseater.dev/ --expect GET --expect "GET /" --wait 300',
-        ],
+        command:
+          "alchemy state rm konomi/production/DBJapan && alchemy destroy --stage production --yes",
         cache: false,
       },
       destroy: { command: "alchemy destroy", cache: false },
