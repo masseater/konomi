@@ -46,7 +46,7 @@ catalog:
   "@modelcontextprotocol/server": 2.5.0
   "@r_masseater/web-vitals-flow": 0.6.0
   "@r_masseater/workers-tracing": 0.14.3
-  "@r_masseater/workers-otel": 0.10.0
+  "@r_masseater/workers-otel": 0.15.0
   "@book000/pixivts": 0.64.0
   "@r_masseater/masseater-utils": 0.20.1
 catalogs:
