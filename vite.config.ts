@@ -55,7 +55,7 @@ export default defineConfig({
       ],
     },
     "cloudflare/skills": {
-      commit: "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      commit: "632f781b4a1f889050af7dbf70e83375135ba1ad",
       root: "skills",
       skills: ["cloudflare", "workers-best-practices"],
     },
@@ -73,7 +73,7 @@ export default defineConfig({
       skills: ["feature-sliced-design"],
     },
     "GoogleChrome/modern-web-guidance": {
-      commit: "583b65a74d801452949eee62242c1e432b804b1e",
+      commit: "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       root: "skills",
       skills: ["modern-web-guidance"],
     },
@@ -88,12 +88,12 @@ export default defineConfig({
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "philtzjp/skills": {
-      commit: "424718e05b97880ba2b20d0318bd1174ae1a0144",
+      commit: "5525287b83089d8fd08041c28da942c80bc12071",
       root: ".agents/skills",
       skills: ["analytics", "db", "e2e", "errorpage", "japanese", "m4l-project"],
     },
     "shadcn-ui/ui": {
-      commit: "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      commit: "b37b8de86abf8da35698ac8a0249118959330ed6",
       root: "skills",
       skills: ["shadcn"],
     },
